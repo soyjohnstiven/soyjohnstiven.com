@@ -97,8 +97,8 @@
       user-select: none;
   }
   .brand-mark {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       flex-shrink: 0;
       display: block;
       transition: transform 0.22s ease;
@@ -199,7 +199,7 @@
       .header-inner { padding: 11px 14px; }
   }
   @media (max-width: 440px) {
-      .brand-mark { width: 27px; height: 27px; }
+      .brand-mark { width: 29px; height: 29px; }
       .brand-wordmark { font-size: 16px; }
       .brand-logo { gap: 7px; }
       .brand-audio-group { gap: 7px; }
@@ -213,7 +213,7 @@
   .page-container {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 32px 20px 96px 20px;
+      padding: 32px 20px 80px 20px;
       min-height: 70vh;
   }
 
@@ -255,13 +255,14 @@
       width: 96px;
       height: 96px;
       border-radius: 22px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      padding: 18px;
+      padding: 14px;
   }
   .hero-emblem-box svg {
       width: 100%;
@@ -269,10 +270,10 @@
   }
   @media (max-width: 560px) {
       .hero-emblem-box {
-          width: 68px;
-          height: 68px;
+          width: 72px;
+          height: 72px;
           border-radius: 16px;
-          padding: 12px;
+          padding: 10px;
       }
   }
 
@@ -280,7 +281,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
   }
   @media (max-width: 680px) {
       .categories-web-grid { grid-template-columns: 1fr; }
@@ -326,39 +327,24 @@
   }
   .cat-showcase.dark .cs-link { color: var(--accent); }
 
-  /* ================= EXPERIENCIAS INTERACTIVAS EN INICIO (TEST + ARMA TU VIBE) ================= */
-  .interactive-hub-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      margin-bottom: 34px;
-  }
-  @media (max-width: 720px) {
-      .interactive-hub-grid { grid-template-columns: 1fr; }
-  }
-  .ih-card {
+  /* ================= BANNER ARMA TU VIBE EN INICIO ================= */
+  .vibe-strip-card {
       border-radius: 18px;
-      padding: 24px;
-      border: 1.5px solid var(--border);
-      background: #FFFFFF;
+      padding: 24px 28px;
+      background: linear-gradient(135deg, #1A1A1A 0%, #262629 100%);
+      color: #FFFFFF;
+      border: 1px solid var(--bg-dark);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
       cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-      position: relative;
-      overflow: hidden;
+      margin-bottom: 34px;
+      transition: transform 0.2s, box-shadow 0.2s;
   }
-  .ih-card:hover {
+  .vibe-strip-card:hover {
       transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
-  }
-  .ih-card.vibe-accent {
-      background: linear-gradient(135deg, #1A1A1A 0%, #262629 100%);
-      color: #FFFFFF;
-      border-color: var(--bg-dark);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
   }
   .ih-tag {
       display: inline-flex;
@@ -369,49 +355,34 @@
       letter-spacing: 0.8px;
       text-transform: uppercase;
       color: var(--accent);
-      background: var(--accent-soft);
+      background: rgba(245, 130, 13, 0.2);
       padding: 4px 10px;
       border-radius: 100px;
       margin-bottom: 8px;
   }
-  .ih-card.vibe-accent .ih-tag {
-      background: rgba(245, 130, 13, 0.2);
-  }
   .ih-title {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.4px;
       margin-bottom: 4px;
   }
   .ih-desc {
-      font-size: 13px;
-      color: var(--text-muted);
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.76);
       line-height: 1.45;
       font-weight: 500;
   }
-  .ih-card.vibe-accent .ih-desc {
-      color: rgba(255, 255, 255, 0.74);
-  }
   .ih-cta-circle {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      background: var(--bg-subtle);
-      color: var(--text-main);
+      background: var(--accent);
+      color: #FFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 16px;
       flex-shrink: 0;
-      transition: background 0.2s, color 0.2s;
-  }
-  .ih-card:hover .ih-cta-circle {
-      background: var(--accent);
-      color: #FFF;
-  }
-  .ih-card.vibe-accent .ih-cta-circle {
-      background: var(--accent);
-      color: #FFF;
   }
 
   /* ================= VITRINA TOP VENTAS DE LA SEMANA ================= */
@@ -715,183 +686,6 @@
   .cm-send-btn:disabled { opacity: 0.35; cursor: not-allowed; }
   .cm-send-btn i { color: #25D366; font-size: 16px; }
 
-  /* ================= MODAL TEST RÁPIDO (ASESOR 30 SEGUNDOS) ================= */
-  .quiz-options-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 12px;
-  }
-  @media (max-width: 560px) {
-      .quiz-options-list { grid-template-columns: 1fr; }
-  }
-  .quiz-opt-btn {
-      background: var(--bg-subtle);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: left;
-      font-family: inherit;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      transition: border-color 0.18s, background 0.18s, transform 0.15s;
-  }
-  .quiz-opt-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      transform: translateY(-2px);
-  }
-  .quiz-opt-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: #FFF;
-      border: 1px solid var(--border);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      flex-shrink: 0;
-  }
-  .quiz-opt-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 2px;
-  }
-  .quiz-opt-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 500;
-  }
-  .quiz-step-indicator {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 14px;
-  }
-  .quiz-bar-seg {
-      height: 5px;
-      flex: 1;
-      border-radius: 100px;
-      background: var(--border);
-      transition: background 0.25s;
-  }
-  .quiz-bar-seg.active {
-      background: var(--accent);
-  }
-  .quiz-question-title {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      margin-bottom: 4px;
-  }
-  .quiz-question-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 500;
-  }
-
-  /* ================= BOTÓN FLOTANTE + MODAL COFRE SORPRESA VIP ================= */
-  .vip-chest-fab {
-      position: fixed;
-      left: 20px;
-      bottom: 20px;
-      z-index: 940;
-      background: var(--bg-dark);
-      color: #FFF;
-      border: 1.5px solid rgba(245, 130, 13, 0.55);
-      border-radius: 100px;
-      padding: 10px 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-      transition: transform 0.2s, border-color 0.2s;
-  }
-  .vip-chest-fab:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-  }
-  .vip-chest-fab i {
-      color: var(--accent);
-      font-size: 15px;
-  }
-  .vip-chest-fab .vcf-timer {
-      background: var(--accent);
-      color: #FFF;
-      padding: 2px 7px;
-      border-radius: 100px;
-      font-size: 10.5px;
-      font-weight: 800;
-  }
-  @media (max-width: 520px) {
-      .vip-chest-fab { left: 14px; bottom: 14px; padding: 9px 13px; font-size: 11px; }
-  }
-
-  .chest-modal-card {
-      background: #FFF;
-      border-radius: 22px;
-      padding: 28px 24px;
-      width: 100%;
-      max-width: 410px;
-      text-align: center;
-      position: relative;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.4);
-  }
-  .chest-badge-icon {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 16px auto;
-  }
-  .chest-code-box {
-      background: var(--bg-subtle);
-      border: 1.5px dashed var(--accent);
-      border-radius: 14px;
-      padding: 14px;
-      margin: 16px 0;
-  }
-  .chest-prize-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 4px;
-  }
-  .chest-code-pill {
-      display: inline-block;
-      background: var(--bg-dark);
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      padding: 5px 12px;
-      border-radius: 8px;
-      margin-top: 6px;
-  }
-  .chest-countdown {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-  }
-  .chest-countdown span {
-      color: var(--accent);
-      font-weight: 800;
-  }
-
   /* ================= ENCABEZADO DE CATÁLOGO ================= */
   .catalog-header {
       display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
@@ -934,46 +728,6 @@
       transition: 0.2s;
   }
   .btn-cotizar-web:hover { filter: brightness(1.05); }
-
-  /* Barra de filtros de ocasión (Idea 2) */
-  .occasion-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-  }
-  .occasion-label {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--text-muted);
-      margin-right: 4px;
-  }
-  .occ-chip {
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 7px 13px;
-      border-radius: 100px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.18s;
-  }
-  .occ-chip i { color: var(--accent); font-size: 11px; }
-  .occ-chip:hover { border-color: var(--accent); }
-  .occ-chip.active {
-      background: var(--accent);
-      color: #FFF;
-      border-color: var(--accent);
-  }
-  .occ-chip.active i { color: #FFF; }
 
   /* Barra de controles (Filtros + Buscador en línea) */
   .toolbar-web {
@@ -1402,51 +1156,6 @@
 <!-- Reproductor de audio ambiental -->
 <audio id="bgMusic" loop preload="auto"></audio>
 
-<!-- ================= MODAL TEST RÁPIDO (ASESOR 30 SEGUNDOS) ================= -->
-<div class="combo-modal-overlay" id="quizModalOverlay" onclick="closeQuizModal(event)">
-    <div class="combo-modal-card" onclick="event.stopPropagation()">
-        <div class="cm-header">
-            <div>
-                <h3 class="cm-title">Asesoría Express · 30 Segundos</h3>
-                <p class="cm-sub">Responde 3 preguntas rápidas y te muestro tus mejores opciones</p>
-            </div>
-            <button type="button" class="cm-close" onclick="closeQuizModal()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-
-        <div class="cm-body" id="quizBody"></div>
-
-        <div class="cm-footer" id="quizFooter" style="display: none;">
-            <button type="button" class="zoom-ctrl-btn" onclick="startQuiz()"><i class="fa-solid fa-rotate-left"></i> Repetir test</button>
-            <button type="button" class="cm-send-btn" id="quizSendWaBtn">
-                <i class="fa-brands fa-whatsapp"></i> Enviar resultado a John
-            </button>
-        </div>
-    </div>
-</div>
-
-<!-- ================= MODAL COFRE SORPRESA VIP ================= -->
-<div class="combo-modal-overlay" id="chestModalOverlay" onclick="closeChestModal(event)">
-    <div class="chest-modal-card" onclick="event.stopPropagation()">
-        <button type="button" class="cm-close" style="position:absolute; top:14px; right:14px;" onclick="closeChestModal()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
-        <div class="chest-badge-icon"><i class="fa-solid fa-gift"></i></div>
-        <div class="hero-eyebrow" style="margin-bottom:4px;">Beneficio Desbloqueado</div>
-        <h3 class="cm-title" style="font-size:20px;">¡Tienes un pase VIP hoy!</h3>
-        <p class="cm-sub" style="margin-top:4px;">Válido si escribes a WhatsApp antes de que expire el contador.</p>
-
-        <div class="chest-code-box">
-            <div class="chest-prize-title" id="chestPrizeTitle">Prioridad de Ruta en Medellín</div>
-            <div style="font-size:12px; color:var(--text-muted);" id="chestPrizeDesc">Tu pedido entra en el primer turno de despacho disponible.</div>
-            <div class="chest-code-pill" id="chestCodePill">JS-VIP00</div>
-        </div>
-
-        <div class="chest-countdown">Expira en <span id="chestCountdownText">15:00</span></div>
-
-        <button type="button" class="zoom-wa-btn" onclick="claimChestWhatsApp()">
-            <i class="fa-brands fa-whatsapp"></i> Reclamar beneficio en WhatsApp
-        </button>
-    </div>
-</div>
-
 <!-- ================= MODAL ARMADOR DE COMBOS / VIBE ================= -->
 <div class="combo-modal-overlay" id="comboModalOverlay" onclick="closeComboModal(event)">
     <div class="combo-modal-card" onclick="event.stopPropagation()">
@@ -1508,13 +1217,6 @@
     </div>
 </div>
 
-<!-- ================= BOTÓN FLOTANTE COFRE SORPRESA VIP ================= -->
-<button type="button" class="vip-chest-fab" id="vipChestFab" onclick="openChestModal()">
-    <i class="fa-solid fa-gift"></i>
-    <span id="vipChestFabLabel">Desbloquear beneficio hoy</span>
-    <span class="vcf-timer" id="vipChestMiniTimer" style="display:none;">15:00</span>
-</button>
-
 <!-- ================= BARRA FLOTANTE SELECCIÓN MÚLTIPLE ================= -->
 <div class="quote-bar" id="quoteBar">
     <div class="qb-info">
@@ -1540,13 +1242,17 @@
     <div class="header-inner">
         <div class="brand-audio-group">
             <div class="brand-logo" onclick="switchView('home')" title="Inicio John Stiven">
-                <!-- Monograma JS Vectorial Oficial -->
-                <svg class="brand-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <g transform="rotate(-45 50 50)">
-                        <rect x="14" y="42" width="16" height="44" rx="5" fill="#1A1A1A"/>
-                        <rect x="35" y="16" width="16" height="16" rx="4" fill="#F5820D"/>
-                        <path d="M35 38 H51 V70 C51 74.4 54.6 78 59 78 H81 C83.8 78 86 80.2 86 83 V89 C86 91.8 83.8 94 81 94 H55 C44 94 35 85 35 74 Z" fill="#1A1A1A"/>
-                        <path d="M57 16 H67 C78 16 86 24 86 35 V68 C86 70.8 83.8 73 81 73 H75 C72.2 73 70 70.8 70 68 V38 C70 33.6 66.4 30 62 30 H57 C54.2 30 52 27.8 52 25 V21 C52 18.2 54.2 16 57 16 Z" fill="#1A1A1A"/>
+                <!-- Logotipo Monograma JS Oficial (Fiel a la imagen original) -->
+                <svg class="brand-mark" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <g transform="rotate(-45 60 60)">
+                        <!-- Barra izquierda -->
+                        <rect x="14" y="46" width="19" height="46" rx="4.5" fill="#1A1A1A"/>
+                        <!-- Bloque cuadrado naranja superior -->
+                        <rect x="39" y="18" width="19" height="19" rx="4.5" fill="#F5820D"/>
+                        <!-- Trazo J central e inferior -->
+                        <path d="M39 44 H58 V78 C58 83.5 62.5 88 68 88 H97 C99.8 88 102 90.2 102 93 V100 C102 102.8 99.8 105 97 105 H64 C50.2 105 39 93.8 39 80 Z" fill="#1A1A1A"/>
+                        <!-- Trazo S superior derecho -->
+                        <path d="M65 18 H78 C91.8 18 103 29.2 103 43 V76 C103 78.8 100.8 81 98 81 H90 C87.2 81 85 78.8 85 76 V45 C85 39.5 80.5 35 75 35 H65 C62.2 35 60 32.8 60 30 V23 C60 20.2 62.2 18 65 18 Z" fill="#1A1A1A"/>
                     </g>
                 </svg>
                 <div class="brand-wordmark">JOHN<span>STIVEN</span></div>
@@ -1596,12 +1302,12 @@
             </div>
 
             <div class="hero-emblem-box" aria-hidden="true">
-                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g transform="rotate(-45 50 50)">
-                        <rect x="14" y="42" width="16" height="44" rx="5" fill="#1A1A1A"/>
-                        <rect x="35" y="16" width="16" height="16" rx="4" fill="#F5820D"/>
-                        <path d="M35 38 H51 V70 C51 74.4 54.6 78 59 78 H81 C83.8 78 86 80.2 86 83 V89 C86 91.8 83.8 94 81 94 H55 C44 94 35 85 35 74 Z" fill="#1A1A1A"/>
-                        <path d="M57 16 H67 C78 16 86 24 86 35 V68 C86 70.8 83.8 73 81 73 H75 C72.2 73 70 70.8 70 68 V38 C70 33.6 66.4 30 62 30 H57 C54.2 30 52 27.8 52 25 V21 C52 18.2 54.2 16 57 16 Z" fill="#1A1A1A"/>
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="rotate(-45 60 60)">
+                        <rect x="14" y="46" width="19" height="46" rx="4.5" fill="#1A1A1A"/>
+                        <rect x="39" y="18" width="19" height="19" rx="4.5" fill="#F5820D"/>
+                        <path d="M39 44 H58 V78 C58 83.5 62.5 88 68 88 H97 C99.8 88 102 90.2 102 93 V100 C102 102.8 99.8 105 97 105 H64 C50.2 105 39 93.8 39 80 Z" fill="#1A1A1A"/>
+                        <path d="M65 18 H78 C91.8 18 103 29.2 103 43 V76 C103 78.8 100.8 81 98 81 H90 C87.2 81 85 78.8 85 76 V45 C85 39.5 80.5 35 75 35 H65 C62.2 35 60 32.8 60 30 V23 C60 20.2 62.2 18 65 18 Z" fill="#1A1A1A"/>
                     </g>
                 </svg>
             </div>
@@ -1633,33 +1339,22 @@
             </div>
         </div>
 
-        <!-- IDEA 1 + IDEA 4: EXPERIENCIAS INTERACTIVAS (TEST 30s + ARMA TU VIBE) -->
-        <div class="interactive-hub-grid">
-            <div class="ih-card" onclick="openQuizModal()">
-                <div>
-                    <div class="ih-tag"><i class="fa-solid fa-sparkles"></i> 30 Segundos</div>
-                    <h3 class="ih-title">Encuentra tu Aroma o Pieza Ideal</h3>
-                    <p class="ih-desc">Responde 3 preguntas rápidas y te recomiendo opciones exactas de mi stock.</p>
-                </div>
-                <div class="ih-cta-circle"><i class="fa-solid fa-arrow-right"></i></div>
+        <!-- ARMA TU VIBE: PERFUME + CADENA -->
+        <div class="vibe-strip-card" onclick="openComboModal('vibe')">
+            <div>
+                <div class="ih-tag"><i class="fa-solid fa-fire"></i> Dúo Completo</div>
+                <h3 class="ih-title">Arma tu Vibe: Perfume + Cadena</h3>
+                <p class="ih-desc">Combina 1 fragancia original + 1 cadena de Oro Laminado 18k y cotiza ambos juntos.</p>
             </div>
-
-            <div class="ih-card vibe-accent" onclick="openComboModal('vibe')">
-                <div>
-                    <div class="ih-tag"><i class="fa-solid fa-fire"></i> Nuevo · Dúo Completo</div>
-                    <h3 class="ih-title">Arma tu Vibe: Perfume + Cadena</h3>
-                    <p class="ih-desc">Combina 1 fragancia original + 1 cadena de Oro Laminado 18k y cotiza ambos juntos.</p>
-                </div>
-                <div class="ih-cta-circle"><i class="fa-solid fa-plus"></i></div>
-            </div>
+            <div class="ih-cta-circle"><i class="fa-solid fa-plus"></i></div>
         </div>
 
-        <!-- IDEA 3: VITRINA LOS MÁS PEDIDOS DE LA SEMANA -->
+        <!-- VITRINA LOS MÁS PEDIDOS DE LA SEMANA (ALEATORIA EN CADA ENTRADA) -->
         <div class="weekly-top-section" id="weeklyTopSection">
             <div class="section-head-row">
                 <div>
                     <h2 class="section-head-title">Los Más Pedidos de la Semana</h2>
-                    <p class="section-head-sub">Referencias con mayor movimiento hoy en Medellín y envíos nacionales.</p>
+                    <p class="section-head-sub">Selección destacada disponible hoy en Medellín y envíos nacionales.</p>
                 </div>
                 <div class="live-pulse-pill">
                     <span class="pulse-dot"></span> Stock actualizado hoy
@@ -1761,23 +1456,6 @@
             </div>
         </div>
 
-        <!-- IDEA 2: SELECTOR DE OCASIÓN CON MENSAJE PRE-ARMADO -->
-        <div class="occasion-bar" id="joyasOccasionBar">
-            <span class="occasion-label">Intención:</span>
-            <button type="button" class="occ-chip active" onclick="setJoyaOccasion('general', this)">
-                Explorando
-            </button>
-            <button type="button" class="occ-chip" onclick="setJoyaOccasion('regalo', this)">
-                <i class="fa-solid fa-gift"></i> Para Regalo
-            </button>
-            <button type="button" class="occ-chip" onclick="setJoyaOccasion('diario', this)">
-                <i class="fa-solid fa-sun"></i> Uso Diario
-            </button>
-            <button type="button" class="occ-chip" onclick="setJoyaOccasion('noche', this)">
-                <i class="fa-solid fa-moon"></i> Salir de Noche
-            </button>
-        </div>
-
         <div class="toolbar-web">
             <div class="quick-filters" id="joyasQuickFilters">
                 <button type="button" class="filter-chip active" onclick="setJoyaFilter('todos', this)">
@@ -1824,23 +1502,6 @@
             </div>
             <button class="btn-cotizar-web" onclick="openWhatsApp('Hola, quiero cotizar estos perfumes a buen precio:\n-\n-\n-')">
                 <i class="fa-solid fa-tags"></i> Cotizar mejores precios
-            </button>
-        </div>
-
-        <!-- IDEA 2: SELECTOR DE OCASIÓN EN PERFUMERÍA -->
-        <div class="occasion-bar" id="perfumesOccasionBar">
-            <span class="occasion-label">Busco para:</span>
-            <button type="button" class="occ-chip active" onclick="setPerfumeOccasion('general', this)">
-                Todos
-            </button>
-            <button type="button" class="occ-chip" onclick="setPerfumeOccasion('regalo', this)">
-                <i class="fa-solid fa-gift"></i> Para Regalo
-            </button>
-            <button type="button" class="occ-chip" onclick="setPerfumeOccasion('diario', this)">
-                <i class="fa-solid fa-sun"></i> Uso Diario
-            </button>
-            <button type="button" class="occ-chip" onclick="setPerfumeOccasion('noche', this)">
-                <i class="fa-solid fa-moon"></i> Salir de Noche
             </button>
         </div>
 
@@ -2008,12 +1669,12 @@
     <div class="footer-inner">
         <div class="footer-brand">
             <div class="brand-logo" onclick="switchView('home')">
-                <svg class="brand-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <g transform="rotate(-45 50 50)">
-                        <rect x="14" y="42" width="16" height="44" rx="5" fill="#1A1A1A"/>
-                        <rect x="35" y="16" width="16" height="16" rx="4" fill="#F5820D"/>
-                        <path d="M35 38 H51 V70 C51 74.4 54.6 78 59 78 H81 C83.8 78 86 80.2 86 83 V89 C86 91.8 83.8 94 81 94 H55 C44 94 35 85 35 74 Z" fill="#1A1A1A"/>
-                        <path d="M57 16 H67 C78 16 86 24 86 35 V68 C86 70.8 83.8 73 81 73 H75 C72.2 73 70 70.8 70 68 V38 C70 33.6 66.4 30 62 30 H57 C54.2 30 52 27.8 52 25 V21 C52 18.2 54.2 16 57 16 Z" fill="#1A1A1A"/>
+                <svg class="brand-mark" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <g transform="rotate(-45 60 60)">
+                        <rect x="14" y="46" width="19" height="46" rx="4.5" fill="#1A1A1A"/>
+                        <rect x="39" y="18" width="19" height="19" rx="4.5" fill="#F5820D"/>
+                        <path d="M39 44 H58 V78 C58 83.5 62.5 88 68 88 H97 C99.8 88 102 90.2 102 93 V100 C102 102.8 99.8 105 97 105 H64 C50.2 105 39 93.8 39 80 Z" fill="#1A1A1A"/>
+                        <path d="M65 18 H78 C91.8 18 103 29.2 103 43 V76 C103 78.8 100.8 81 98 81 H90 C87.2 81 85 78.8 85 76 V45 C85 39.5 80.5 35 75 35 H65 C62.2 35 60 32.8 60 30 V23 C60 20.2 62.2 18 65 18 Z" fill="#1A1A1A"/>
                     </g>
                 </svg>
                 <div class="brand-wordmark">JOHN<span>STIVEN</span></div>
@@ -2043,9 +1704,8 @@
 
   let globalData = { 'perfumes-inmediata': [], 'joyas-catalogo': [] };
   let activeJoyaFilter = 'todos';
-  let activeJoyaOccasion = 'general';
-  let activePerfumeOccasion = 'general';
   let quoteList = [];
+  let weeklyTopPicks = []; // Se genera aleatorio una vez por visita
 
   // ================= MÚSICA AMBIENTAL DESDE GOOGLE SHEETS =================
   const MUSIC_START_SEC = 20;
@@ -2249,56 +1909,69 @@
       document.getElementById('board-dinamica-joyas').style.display = tipo === 'joyas' ? 'block' : 'none';
   }
 
-  // ================= IDEA 2: OCASIONES CON MENSAJE PRE-ARMADO =================
-  function setJoyaOccasion(occ, btnEl) {
-      activeJoyaOccasion = occ;
-      document.querySelectorAll('#joyasOccasionBar .occ-chip').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      filtrarCatalogo('joyas-catalogo');
+  // ================= VITRINA LOS MÁS PEDIDOS DE LA SEMANA (ALEATORIA EN CADA VISITA) =================
+  function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
   }
 
-  function setPerfumeOccasion(occ, btnEl) {
-      activePerfumeOccasion = occ;
-      document.querySelectorAll('#perfumesOccasionBar .occ-chip').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      filtrarCatalogo('perfumes-inmediata');
-  }
-
-  function buildWhatsAppMessage(tipo, productName) {
-      const occ = tipo === 'joyas' ? activeJoyaOccasion : activePerfumeOccasion;
-      if (occ === 'regalo') {
-          return `Hola John, busco asesoría para un regalo y me gustó esta opción:\n- ${productName}\n¿Qué precio tiene y cómo viene presentado?`;
-      }
-      if (occ === 'diario') {
-          return `Hola John, busco algo práctico para uso diario y me interesó:\n- ${productName}\n¿Qué precio tiene?`;
-      }
-      if (occ === 'noche') {
-          return `Hola John, busco algo llamativo para salir de noche y me interesó:\n- ${productName}\n¿Qué precio tiene?`;
-      }
-      return tipo === 'joyas'
-          ? `Hola, qué precio tiene:\n- ${productName}`
-          : `Hola, qué precio tiene hoy:\n- ${productName}`;
-  }
-
-  // ================= IDEA 3: VITRINA LOS MÁS PEDIDOS DE LA SEMANA =================
-  function renderWeeklyTopSection() {
-      const grid = document.getElementById('grid-weekly-top');
-      if (!grid) return;
-
+  function buildWeeklyTopPicks(forceRebuild = false) {
       const joyasDisp = (globalData['joyas-catalogo'] || []).filter(p => !p.estado.toLowerCase().includes('agotad'));
       const perfDisp = (globalData['perfumes-inmediata'] || []).filter(p => !p.estado.toLowerCase().includes('agotad'));
 
-      const picks = [];
-      const ribbons = ['Top Ventas Medellín', 'Más Pedido', 'Alta Demanda', 'Favorito Hoy'];
+      if (joyasDisp.length === 0 && perfDisp.length === 0) return;
 
-      if (joyasDisp[0]) picks.push({ item: joyasDisp[0], tipo: 'joyas', ribbon: ribbons[0] });
-      if (perfDisp[0]) picks.push({ item: perfDisp[0], tipo: 'perfumes', ribbon: ribbons[1] });
-      if (joyasDisp[1]) picks.push({ item: joyasDisp[1], tipo: 'joyas', ribbon: ribbons[2] });
-      if (perfDisp[1]) picks.push({ item: perfDisp[1], tipo: 'perfumes', ribbon: ribbons[3] });
+      if (weeklyTopPicks.length === 0 || forceRebuild) {
+          const ribbons = shuffleArray([
+              'Top Ventas Medellín',
+              'Más Pedido',
+              'Alta Demanda',
+              'Favorito Hoy',
+              'Tendencia',
+              'Muy Buscado'
+          ]);
 
-      if (picks.length === 0) return;
+          const randJoyas = shuffleArray(joyasDisp);
+          const randPerf = shuffleArray(perfDisp);
+          const mixed = [];
 
-      grid.innerHTML = picks.map(entry => {
+          // Mezclar 2 joyas y 2 perfumes al azar (o rellenar con lo que haya disponible)
+          const maxPairs = 2;
+          for (let i = 0; i < maxPairs; i++) {
+              if (randJoyas[i]) mixed.push({ item: randJoyas[i], tipo: 'joyas' });
+              if (randPerf[i]) mixed.push({ item: randPerf[i], tipo: 'perfumes' });
+          }
+
+          // Si alguna categoría tenía menos de 2, completar hasta 4 con el resto
+          if (mixed.length < 4) {
+              const usedNames = new Set(mixed.map(m => m.item.nombre));
+              const extras = shuffleArray([
+                  ...randJoyas.map(item => ({ item, tipo: 'joyas' })),
+                  ...randPerf.map(item => ({ item, tipo: 'perfumes' }))
+              ]).filter(x => !usedNames.has(x.item.nombre));
+              while (mixed.length < 4 && extras.length > 0) {
+                  mixed.push(extras.shift());
+              }
+          }
+
+          weeklyTopPicks = shuffleArray(mixed).slice(0, 4).map((entry, idx) => ({
+              ...entry,
+              ribbon: ribbons[idx % ribbons.length]
+          }));
+      }
+
+      renderWeeklyTopSection();
+  }
+
+  function renderWeeklyTopSection() {
+      const grid = document.getElementById('grid-weekly-top');
+      if (!grid || weeklyTopPicks.length === 0) return;
+
+      grid.innerHTML = weeklyTopPicks.map(entry => {
           const p = entry.item;
           const tipo = entry.tipo;
           const isInQuote = quoteList.includes(p.nombre);
@@ -2339,239 +2012,8 @@
       }).join('');
   }
 
-  // ================= IDEA 1: TEST RÁPIDO 30 SEGUNDOS =================
-  let quizState = { step: 0, answers: {} };
-
-  const QUIZ_QUESTIONS = [
-      {
-          key: 'linea',
-          title: '1. ¿Qué estás buscando hoy?',
-          sub: 'Elige la línea que te gustaría explorar',
-          options: [
-              { val: 'joyas', icon: 'fa-gem', title: 'Oro Laminado 18k', desc: 'Cadenas, dijes o topos con 5 años de garantía' },
-              { val: 'perfumes', icon: 'fa-droplet', title: 'Perfumería 100% Original', desc: 'Fragancias disponibles para entrega inmediata' }
-          ]
-      },
-      {
-          key: 'ocasion',
-          title: '2. ¿Para qué ocasión lo quieres?',
-          sub: 'Esto me ayuda a filtrar el estilo ideal',
-          options: [
-              { val: 'regalo', icon: 'fa-gift', title: 'Para un regalo especial', desc: 'Algo que impacte y quede bien presentado' },
-              { val: 'diario', icon: 'fa-sun', title: 'Uso diario / versátil', desc: 'Cómodo, combinable y con presencia limpia' },
-              { val: 'noche', icon: 'fa-moon', title: 'Salir de noche / evento', desc: 'Que llame la atención y destaque' },
-              { val: 'gusto', icon: 'fa-star', title: 'Capricho personal', desc: 'Simplemente quiero estrenar algo nuevo' }
-          ]
-      },
-      {
-          key: 'estilo',
-          title: '3. ¿Qué estilo prefieres?',
-          sub: 'Último paso para mostrarte tus opciones',
-          options: [
-              { val: 'sutil', icon: 'fa-feather', title: 'Sutil y elegante', desc: 'Diseños finos o aromas limpios y frescos' },
-              { val: 'llamativo', icon: 'fa-bolt', title: 'Protagonista y con fuerza', desc: 'Piezas con presencia o aromas intensos' }
-          ]
-      }
-  ];
-
-  function openQuizModal() {
-      startQuiz();
-      document.getElementById('quizModalOverlay').classList.add('active');
-      document.body.classList.add('modal-open');
-  }
-
-  function closeQuizModal(event) {
-      if (!event || event.target === document.getElementById('quizModalOverlay')) {
-          document.getElementById('quizModalOverlay').classList.remove('active');
-          document.body.classList.remove('modal-open');
-      }
-  }
-
-  function startQuiz() {
-      quizState = { step: 0, answers: {} };
-      document.getElementById('quizFooter').style.display = 'none';
-      renderQuizStep();
-  }
-
-  function answerQuiz(key, val) {
-      quizState.answers[key] = val;
-      if (quizState.step < QUIZ_QUESTIONS.length - 1) {
-          quizState.step++;
-          renderQuizStep();
-      } else {
-          renderQuizResults();
-      }
-  }
-
-  function renderQuizStep() {
-      const q = QUIZ_QUESTIONS[quizState.step];
-      const body = document.getElementById('quizBody');
-      const bars = QUIZ_QUESTIONS.map((_, idx) => `<div class="quiz-bar-seg${idx <= quizState.step ? ' active' : ''}"></div>`).join('');
-
-      body.innerHTML = `
-          <div class="quiz-step-indicator">${bars}</div>
-          <h4 class="quiz-question-title">${esc(q.title)}</h4>
-          <p class="quiz-question-sub">${esc(q.sub)}</p>
-          <div class="quiz-options-list">
-              ${q.options.map(opt => `
-                  <button type="button" class="quiz-opt-btn" onclick="answerQuiz('${esc(q.key)}', '${esc(opt.val)}')">
-                      <div class="quiz-opt-icon"><i class="fa-solid ${esc(opt.icon)}"></i></div>
-                      <div>
-                          <div class="quiz-opt-title">${esc(opt.title)}</div>
-                          <div class="quiz-opt-desc">${esc(opt.desc)}</div>
-                      </div>
-                  </button>
-              `).join('')}
-          </div>
-      `;
-  }
-
-  function renderQuizResults() {
-      const isJoyas = quizState.answers.linea === 'joyas';
-      const source = isJoyas ? (globalData['joyas-catalogo'] || []) : (globalData['perfumes-inmediata'] || []);
-      const disponibles = source.filter(p => !p.estado.toLowerCase().includes('agotad'));
-
-      // Seleccionar hasta 3 opciones variadas según el estilo elegido
-      let pool = [...disponibles];
-      if (isJoyas && quizState.answers.estilo === 'sutil') {
-          const finas = pool.filter(p => normalizeText(p.nombre).includes('delgad') || normalizeText(p.nombre).includes('topo'));
-          if (finas.length >= 2) pool = finas;
-      } else if (isJoyas && quizState.answers.estilo === 'llamativo') {
-          const gruesas = pool.filter(p => normalizeText(p.nombre).includes('cadena') || normalizeText(p.nombre).includes('dije'));
-          if (gruesas.length >= 2) pool = gruesas;
-      }
-
-      const recs = pool.slice(0, 3);
-      const body = document.getElementById('quizBody');
-      const footer = document.getElementById('quizFooter');
-
-      const lineaLabel = isJoyas ? 'Oro Laminado 18k' : 'Perfumería Original';
-      const ocLabels = { regalo: 'un regalo', diario: 'uso diario', noche: 'salir de noche', gusto: 'uso personal' };
-      const ocTxt = ocLabels[quizState.answers.ocasion] || 'mí';
-
-      if (recs.length === 0) {
-          body.innerHTML = '<div class="empty-box">Estamos actualizando stock en esta línea. Escríbeme directo y te envío fotos al instante.</div>';
-      } else {
-          body.innerHTML = `
-              <div class="hero-eyebrow" style="margin-bottom:4px;">Tu Selección Recomendada</div>
-              <h4 class="quiz-question-title">Estas 3 opciones van perfecto contigo</h4>
-              <p class="quiz-question-sub" style="margin-bottom:14px;">Elegidas de mi inventario disponible en <b>${esc(lineaLabel)}</b>.</p>
-              <div class="cm-items-grid">
-                  ${recs.map(p => {
-                      const info = isJoyas ? splitJoyaTitle(p.nombre) : { title: p.nombre, subtitle: p.estado };
-                      return `
-                          <div class="cm-item selected" style="cursor:default;">
-                              <div class="cm-item-img">
-                                  <img src="${esc(p.foto)}" onerror="this.src='${DEF_IMG}'" alt="${esc(p.nombre)}">
-                              </div>
-                              <div class="cm-item-name">${esc(info.title)}</div>
-                              ${info.subtitle ? `<div class="cm-item-sub">${esc(info.subtitle)}</div>` : ''}
-                          </div>
-                      `;
-                  }).join('')}
-              </div>
-          `;
-      }
-
-      const namesList = recs.map(r => `- ${r.nombre}`).join('\n');
-      const waText = `Hola John, hice el test en tu página buscando ${lineaLabel} para ${ocTxt} y me recomendaron:\n${namesList}\n¿Me das precios y asesoría?`;
-
-      const sendBtn = document.getElementById('quizSendWaBtn');
-      sendBtn.onclick = () => openWhatsApp(waText);
-      footer.style.display = 'flex';
-  }
-
-  // ================= IDEA 5: COFRE SORPRESA VIP (15 MINUTOS) =================
-  const CHEST_PERKS = [
-      { title: 'Prioridad de Ruta en Medellín', desc: 'Tu domicilio entra en el primer turno de despacho disponible hoy.' },
-      { title: 'Paño Limpiador de Regalo', desc: 'Incluye paño especial de mantenimiento en tu compra de Oro Laminado 18k.' },
-      { title: 'Empaque de Regalo Sin Costo', desc: 'Presentación lista para obsequiar sin valor adicional.' },
-      { title: 'Asesoría VIP Personalizada', desc: 'Te envío videos reales al detalle antes de despachar tu pedido.' },
-      { title: 'Cupo Extra en Dinámica Activa', desc: 'Al participar hoy en dinámicas activas recibes 1 número adicional.' }
-  ];
-
-  let chestState = null;
-  let chestInterval = null;
-
-  function initChestState() {
-      try {
-          const saved = JSON.parse(localStorage.getItem('js_vip_chest') || 'null');
-          if (saved && saved.expiresAt > Date.now()) {
-              chestState = saved;
-              startChestTimer();
-              return;
-          }
-      } catch (e) {}
-  }
-
-  function openChestModal() {
-      if (!chestState || chestState.expiresAt <= Date.now()) {
-          const perk = CHEST_PERKS[Math.floor(Math.random() * CHEST_PERKS.length)];
-          const randNum = Math.floor(10 + Math.random() * 89);
-          chestState = {
-              perk,
-              code: `JS-VIP${randNum}`,
-              expiresAt: Date.now() + 15 * 60 * 1000
-          };
-          try { localStorage.setItem('js_vip_chest', JSON.stringify(chestState)); } catch (e) {}
-          confetti({ particleCount: 55, spread: 55, origin: { y: 0.65 }, colors: ['#F5820D', '#1A1A1A'] });
-      }
-
-      document.getElementById('chestPrizeTitle').textContent = chestState.perk.title;
-      document.getElementById('chestPrizeDesc').textContent = chestState.perk.desc;
-      document.getElementById('chestCodePill').textContent = chestState.code;
-
-      startChestTimer();
-      document.getElementById('chestModalOverlay').classList.add('active');
-      document.body.classList.add('modal-open');
-  }
-
-  function closeChestModal(event) {
-      if (!event || event.target === document.getElementById('chestModalOverlay')) {
-          document.getElementById('chestModalOverlay').classList.remove('active');
-          document.body.classList.remove('modal-open');
-      }
-  }
-
-  function startChestTimer() {
-      if (chestInterval) clearInterval(chestInterval);
-      const update = () => {
-          if (!chestState) return;
-          const diff = chestState.expiresAt - Date.now();
-          const mini = document.getElementById('vipChestMiniTimer');
-          const label = document.getElementById('vipChestFabLabel');
-          const modalCd = document.getElementById('chestCountdownText');
-
-          if (diff <= 0) {
-              clearInterval(chestInterval);
-              chestState = null;
-              try { localStorage.removeItem('js_vip_chest'); } catch (e) {}
-              if (mini) mini.style.display = 'none';
-              if (label) label.textContent = 'Desbloquear beneficio hoy';
-              if (modalCd) modalCd.textContent = '00:00';
-              return;
-          }
-
-          const mins = String(Math.floor(diff / 60000)).padStart(2, '0');
-          const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-          const formatted = `${mins}:${secs}`;
-
-          if (mini) { mini.textContent = formatted; mini.style.display = 'inline-block'; }
-          if (label) label.textContent = 'Pase VIP activo';
-          if (modalCd) modalCd.textContent = formatted;
-      };
-      update();
-      chestInterval = setInterval(update, 1000);
-  }
-
-  function claimChestWhatsApp() {
-      if (!chestState) return;
-      openWhatsApp(`Hola John, desbloqueé el beneficio VIP "${chestState.perk.title}" con el código *${chestState.code}* en tu página y quiero aprovecharlo hoy.`);
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
       setDynamicGreeting();
-      initChestState();
   });
 
   // ================= SELECCIÓN MÚLTIPLE PARA COTIZAR =================
@@ -2945,8 +2387,6 @@
           if (e.key === 'Escape') {
               closeZoomModal();
               closeComboModal();
-              closeQuizModal();
-              closeChestModal();
           }
       });
   });
@@ -3039,7 +2479,7 @@
               return { nombre, estado, foto: formatImageLink(cols[2], 400), fotoHD: formatImageLink(cols[2], 2000) };
           }).filter(Boolean);
           filtrarCatalogo('perfumes-inmediata');
-          renderWeeklyTopSection();
+          buildWeeklyTopPicks(true);
       });
 
       cargarConCache('cache_joyas_cat', URL_JOYAS_CAT, (csv) => {
@@ -3051,7 +2491,7 @@
           }).filter(Boolean);
           updateJoyaFilterCounts(globalData['joyas-catalogo']);
           filtrarCatalogo('joyas-catalogo');
-          renderWeeklyTopSection();
+          buildWeeklyTopPicks(true);
       });
 
       cargarConCache('cache_perfumes_sorteos', URL_PERFUMES_SORTEOS, (csv) => {
@@ -3075,7 +2515,9 @@
           const isAgotado = p.estado.toLowerCase().includes('agotad');
           const isInQuote = quoteList.includes(p.nombre);
           let btnTxt = tipo === 'joyas' ? 'ME INTERESA' : 'LO QUIERO HOY';
-          let wspMsg = buildWhatsAppMessage(tipo, p.nombre);
+          let wspMsg = tipo === 'joyas'
+              ? `Hola, qué precio tiene:\n- ${p.nombre}`
+              : `Hola, qué precio tiene hoy:\n- ${p.nombre}`;
 
           if (isAgotado) btnTxt = 'AGOTADO';
 
