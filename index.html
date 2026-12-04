@@ -20,8 +20,7 @@
 <style>
   /* =========================================
      DISEÑO WEB E-COMMERCE EDITORIAL
-     IDENTIDAD ADAPTADA AL LOGO JS:
-     BLANCO PURO, NEGRO CARBÓN (#1A1A1A), NARANJA LOGO (#F5820D)
+     PALETA: BLANCO PURO, NEGRO MATE (#1A1A1A), NARANJA (#F5820D)
      TIPOGRAFÍA: PLUS JAKARTA SANS
   ========================================= */
   @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -96,15 +95,15 @@
       flex-shrink: 0;
       user-select: none;
   }
-  .brand-mark {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
+  .brand-img-original {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
       display: block;
-      transition: transform 0.22s ease;
+      transition: transform 0.2s ease;
   }
-  .brand-logo:hover .brand-mark {
-      transform: scale(1.06);
+  .brand-logo:hover .brand-img-original {
+      transform: scale(1.04);
   }
   .brand-wordmark {
       font-size: 19px;
@@ -199,7 +198,7 @@
       .header-inner { padding: 11px 14px; }
   }
   @media (max-width: 440px) {
-      .brand-mark { width: 29px; height: 29px; }
+      .brand-img-original { height: 30px; }
       .brand-wordmark { font-size: 16px; }
       .brand-logo { gap: 7px; }
       .brand-audio-group { gap: 7px; }
@@ -262,18 +261,19 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      padding: 14px;
+      padding: 12px;
   }
-  .hero-emblem-box svg {
+  .hero-emblem-box img {
       width: 100%;
       height: 100%;
+      object-fit: contain;
   }
   @media (max-width: 560px) {
       .hero-emblem-box {
           width: 72px;
           height: 72px;
           border-radius: 16px;
-          padding: 10px;
+          padding: 9px;
       }
   }
 
@@ -734,6 +734,13 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 14px; margin-bottom: 24px;
   }
+  .search-with-ask-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+  }
   .quick-filters {
       display: flex; gap: 8px; flex-wrap: wrap;
   }
@@ -782,6 +789,41 @@
       align-items: center; justify-content: center;
   }
   .search-clear.visible { display: flex; }
+
+  /* Botón Preguntar Disponibilidad al WhatsApp al lado del buscador */
+  .btn-ask-wa-inline {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      transition: background 0.2s, transform 0.15s;
+      animation: fadeUp 0.25s ease;
+  }
+  .btn-ask-wa-inline.visible {
+      display: inline-flex;
+  }
+  .btn-ask-wa-inline:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+  }
+  .btn-ask-wa-inline i {
+      color: #25D366;
+      font-size: 16px;
+  }
+  .btn-ask-wa-inline:hover i {
+      color: #FFF;
+  }
 
   /* ================= GRILLA DE PRODUCTOS WEB ================= */
   .product-grid {
@@ -1148,6 +1190,7 @@
       grid-column: 1/-1; text-align: center; padding: 40px 20px;
       background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 12px;
       color: var(--text-muted); font-size: 14px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
   }
 </style>
 </head>
@@ -1242,19 +1285,11 @@
     <div class="header-inner">
         <div class="brand-audio-group">
             <div class="brand-logo" onclick="switchView('home')" title="Inicio John Stiven">
-                <!-- Logotipo Monograma JS Oficial (Fiel a la imagen original) -->
-                <svg class="brand-mark" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <g transform="rotate(-45 60 60)">
-                        <!-- Barra izquierda -->
-                        <rect x="14" y="46" width="19" height="46" rx="4.5" fill="#1A1A1A"/>
-                        <!-- Bloque cuadrado naranja superior -->
-                        <rect x="39" y="18" width="19" height="19" rx="4.5" fill="#F5820D"/>
-                        <!-- Trazo J central e inferior -->
-                        <path d="M39 44 H58 V78 C58 83.5 62.5 88 68 88 H97 C99.8 88 102 90.2 102 93 V100 C102 102.8 99.8 105 97 105 H64 C50.2 105 39 93.8 39 80 Z" fill="#1A1A1A"/>
-                        <!-- Trazo S superior derecho -->
-                        <path d="M65 18 H78 C91.8 18 103 29.2 103 43 V76 C103 78.8 100.8 81 98 81 H90 C87.2 81 85 78.8 85 76 V45 C85 39.5 80.5 35 75 35 H65 C62.2 35 60 32.8 60 30 V23 C60 20.2 62.2 18 65 18 Z" fill="#1A1A1A"/>
-                    </g>
-                </svg>
+                <!-- Tu logotipo original sin modificaciones -->
+                <img src="logo.png"
+                     onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w400';}else{this.style.display='none';}"
+                     class="brand-img-original"
+                     alt="Logo John Stiven">
                 <div class="brand-wordmark">JOHN<span>STIVEN</span></div>
             </div>
 
@@ -1301,15 +1336,10 @@
                 <p class="hero-desc">Chismosea con calma.</p>
             </div>
 
-            <div class="hero-emblem-box" aria-hidden="true">
-                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g transform="rotate(-45 60 60)">
-                        <rect x="14" y="46" width="19" height="46" rx="4.5" fill="#1A1A1A"/>
-                        <rect x="39" y="18" width="19" height="19" rx="4.5" fill="#F5820D"/>
-                        <path d="M39 44 H58 V78 C58 83.5 62.5 88 68 88 H97 C99.8 88 102 90.2 102 93 V100 C102 102.8 99.8 105 97 105 H64 C50.2 105 39 93.8 39 80 Z" fill="#1A1A1A"/>
-                        <path d="M65 18 H78 C91.8 18 103 29.2 103 43 V76 C103 78.8 100.8 81 98 81 H90 C87.2 81 85 78.8 85 76 V45 C85 39.5 80.5 35 75 35 H65 C62.2 35 60 32.8 60 30 V23 C60 20.2 62.2 18 65 18 Z" fill="#1A1A1A"/>
-                    </g>
-                </svg>
+            <div class="hero-emblem-box">
+                <img src="logo.png"
+                     onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w400';}else{this.parentElement.style.display='none';}"
+                     alt="Logo John Stiven">
             </div>
         </div>
 
@@ -1506,10 +1536,17 @@
         </div>
 
         <div class="toolbar-web">
-            <div class="search-box">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="search-perfumes-inmediata" placeholder="Buscar perfume..." oninput="filtrarCatalogo('perfumes-inmediata')">
-                <button type="button" class="search-clear" id="clear-perfumes-inmediata" onclick="limpiarBusqueda('perfumes-inmediata')" aria-label="Limpiar"><i class="fa-solid fa-xmark"></i></button>
+            <div class="search-with-ask-row">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-perfumes-inmediata" placeholder="Buscar perfume..." oninput="filtrarCatalogo('perfumes-inmediata')">
+                    <button type="button" class="search-clear" id="clear-perfumes-inmediata" onclick="limpiarBusqueda('perfumes-inmediata')" aria-label="Limpiar"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <!-- BOTÓN PREGUNTAR DISPONIBILIDAD AL WHATSAPP CUANDO NO LO HAY -->
+                <button type="button" class="btn-ask-wa-inline" id="btnAskPerfumeWa" onclick="preguntarDisponibilidadPerfume()">
+                    <i class="fa-brands fa-whatsapp"></i> PREGUNTAR DISPONIBILIDAD AL WHATSAPP
+                </button>
             </div>
         </div>
 
@@ -1669,14 +1706,10 @@
     <div class="footer-inner">
         <div class="footer-brand">
             <div class="brand-logo" onclick="switchView('home')">
-                <svg class="brand-mark" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <g transform="rotate(-45 60 60)">
-                        <rect x="14" y="46" width="19" height="46" rx="4.5" fill="#1A1A1A"/>
-                        <rect x="39" y="18" width="19" height="19" rx="4.5" fill="#F5820D"/>
-                        <path d="M39 44 H58 V78 C58 83.5 62.5 88 68 88 H97 C99.8 88 102 90.2 102 93 V100 C102 102.8 99.8 105 97 105 H64 C50.2 105 39 93.8 39 80 Z" fill="#1A1A1A"/>
-                        <path d="M65 18 H78 C91.8 18 103 29.2 103 43 V76 C103 78.8 100.8 81 98 81 H90 C87.2 81 85 78.8 85 76 V45 C85 39.5 80.5 35 75 35 H65 C62.2 35 60 32.8 60 30 V23 C60 20.2 62.2 18 65 18 Z" fill="#1A1A1A"/>
-                    </g>
-                </svg>
+                <img src="logo.png"
+                     onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w400';}else{this.style.display='none';}"
+                     class="brand-img-original"
+                     alt="Logo John Stiven">
                 <div class="brand-wordmark">JOHN<span>STIVEN</span></div>
             </div>
             <p>Perfumería 100% Original y Oro Laminado 18k · Medellín, Colombia</p>
@@ -1705,7 +1738,7 @@
   let globalData = { 'perfumes-inmediata': [], 'joyas-catalogo': [] };
   let activeJoyaFilter = 'todos';
   let quoteList = [];
-  let weeklyTopPicks = []; // Se genera aleatorio una vez por visita
+  let weeklyTopPicks = [];
 
   // ================= MÚSICA AMBIENTAL DESDE GOOGLE SHEETS =================
   const MUSIC_START_SEC = 20;
@@ -1846,6 +1879,15 @@
       window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
   }
 
+  function preguntarDisponibilidadPerfume() {
+      const inputEl = document.getElementById('search-perfumes-inmediata');
+      const rawQuery = inputEl ? inputEl.value.trim() : '';
+      const msg = rawQuery
+          ? `Hola John, busqué el perfume "${rawQuery}" en tu página y no me apareció. ¿Lo tienes disponible o lo consigues?`
+          : 'Hola John, quiero preguntar por la disponibilidad de un perfume que no vi en la página.';
+      openWhatsApp(msg);
+  }
+
   // ================= SEPARAR TÍTULO Y SUBTÍTULO (MEDIDAS / COLORES) =================
   function splitJoyaTitle(rawName) {
       let title = String(rawName || '').trim();
@@ -1939,14 +1981,12 @@
           const randPerf = shuffleArray(perfDisp);
           const mixed = [];
 
-          // Mezclar 2 joyas y 2 perfumes al azar (o rellenar con lo que haya disponible)
           const maxPairs = 2;
           for (let i = 0; i < maxPairs; i++) {
               if (randJoyas[i]) mixed.push({ item: randJoyas[i], tipo: 'joyas' });
               if (randPerf[i]) mixed.push({ item: randPerf[i], tipo: 'perfumes' });
           }
 
-          // Si alguna categoría tenía menos de 2, completar hasta 4 con el resto
           if (mixed.length < 4) {
               const usedNames = new Set(mixed.map(m => m.item.nombre));
               const extras = shuffleArray([
@@ -2507,7 +2547,17 @@
   function renderGrid(lista, containerId, tipo) {
       const grid = document.getElementById(containerId);
       if (lista.length === 0) {
-          grid.innerHTML = '<div class="empty-box">No encontramos resultados con ese filtro.</div>';
+          if (tipo === 'perfumes') {
+              grid.innerHTML = `
+              <div class="empty-box">
+                  <span>No encontramos ese perfume en el listado de entrega inmediata.</span>
+                  <button type="button" class="btn-ask-wa-inline visible" onclick="preguntarDisponibilidadPerfume()">
+                      <i class="fa-brands fa-whatsapp"></i> PREGUNTAR DISPONIBILIDAD AL WHATSAPP
+                  </button>
+              </div>`;
+          } else {
+              grid.innerHTML = '<div class="empty-box">No encontramos resultados con ese filtro.</div>';
+          }
           return;
       }
 
@@ -2579,6 +2629,15 @@
           const okCat = dataKey === 'joyas-catalogo' ? matchesJoyaCategory(p.nombre, activeJoyaFilter) : true;
           return okText && okCat;
       });
+
+      // Mostrar el botón "PREGUNTAR DISPONIBILIDAD AL WHATSAPP" al lado del buscador si no hay resultados
+      if (dataKey === 'perfumes-inmediata') {
+          const askBtn = document.getElementById('btnAskPerfumeWa');
+          if (askBtn) {
+              askBtn.classList.toggle('visible', term.length > 0 && filtrados.length === 0);
+          }
+      }
+
       renderGrid(filtrados, 'grid-' + dataKey, dataKey.split('-')[0]);
   }
 
