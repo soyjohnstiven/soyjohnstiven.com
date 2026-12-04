@@ -1254,7 +1254,7 @@
                 <div id="zoomModalStatus" class="zoom-modal-status"></div>
             </div>
             <button type="button" class="zoom-wa-btn" onclick="askFromZoomModal()">
-                <i class="fa-brands fa-whatsapp"></i> <span id="zoomWaBtnText">ME INTERESA</span>
+                <i class="fa-brands fa-whatsapp"></i> <span id="zoomWaBtnText">PEDIR</span>
             </button>
         </div>
     </div>
@@ -2015,7 +2015,7 @@
           const p = entry.item;
           const tipo = entry.tipo;
           const isInQuote = quoteList.includes(p.nombre);
-          const btnTxt = tipo === 'joyas' ? 'ME INTERESA' : 'LO QUIERO HOY';
+          const btnTxt = 'PEDIR';
           const wspMsg = tipo === 'joyas'
               ? `Hola, qué precio tiene:\n- ${p.nombre}`
               : `Hola, qué precio tiene hoy:\n- ${p.nombre}`;
@@ -2328,7 +2328,7 @@
       statusEl.style.display = estado ? 'inline-block' : 'none';
 
       zoomState.currentWaMsg = el.getAttribute('data-wa') || '';
-      document.getElementById('zoomWaBtnText').textContent = el.getAttribute('data-btn') || 'ME INTERESA';
+      document.getElementById('zoomWaBtnText').textContent = 'PEDIR';
 
       resetZoom();
       document.getElementById('zoomModalOverlay').classList.add('active');
@@ -2564,12 +2564,10 @@
       grid.innerHTML = lista.map(p => {
           const isAgotado = p.estado.toLowerCase().includes('agotad');
           const isInQuote = quoteList.includes(p.nombre);
-          let btnTxt = tipo === 'joyas' ? 'ME INTERESA' : 'LO QUIERO HOY';
+          let btnTxt = isAgotado ? 'AGOTADO' : 'PEDIR';
           let wspMsg = tipo === 'joyas'
               ? `Hola, qué precio tiene:\n- ${p.nombre}`
               : `Hola, qué precio tiene hoy:\n- ${p.nombre}`;
-
-          if (isAgotado) btnTxt = 'AGOTADO';
 
           const btnAttr = isAgotado
               ? `disabled style="opacity:0.38; cursor:not-allowed;"`
@@ -2630,7 +2628,6 @@
           return okText && okCat;
       });
 
-      // Mostrar el botón "PREGUNTAR DISPONIBILIDAD AL WHATSAPP" al lado del buscador si no hay resultados
       if (dataKey === 'perfumes-inmediata') {
           const askBtn = document.getElementById('btnAskPerfumeWa');
           if (askBtn) {
