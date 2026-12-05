@@ -247,7 +247,7 @@
   /* ================= ENCABEZADO CATÁLOGOS CONCISO ================= */
   .catalog-header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 14px; margin-bottom: 18px; padding-bottom: 16px;
+      gap: 14px; margin-bottom: 16px; padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
   }
   .catalog-title { font-size: clamp(23px, 3.5vw, 32px); font-weight: 800; letter-spacing: -0.7px; margin-bottom: 4px; }
@@ -257,14 +257,44 @@
       background: var(--bg-subtle);
       border-left: 3px solid var(--accent);
       border-radius: 10px;
-      padding: 11px 14px;
-      margin-bottom: 20px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
       font-size: 12.5px;
       color: var(--text-main);
       line-height: 1.45;
       font-weight: 500;
   }
   .concise-note b { font-weight: 800; }
+
+  /* Aviso elegante y corto en Perfumería */
+  .perfume-pill-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      color: var(--text-main);
+  }
+  .ppn-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+  }
+  .ppn-item i {
+      color: var(--accent);
+      font-size: 13px;
+      flex-shrink: 0;
+  }
+  .ppn-item b {
+      font-weight: 800;
+  }
 
   .btn-cotizar-web {
       background: var(--accent); color: #FFF; border: none;
@@ -278,7 +308,7 @@
   /* ================= COMBOS COMPACTO (ORO LAMINADO) ================= */
   .combos-compact-row {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
   }
   @media (max-width: 820px) { .combos-compact-row { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 460px) { .combos-compact-row { grid-template-columns: 1fr; } }
@@ -322,19 +352,23 @@
 
   .search-box {
       display: flex; align-items: center; background: #FFFFFF;
-      border-radius: 10px; padding: 10px 14px;
-      border: 1px solid var(--border);
-      width: 100%; max-width: 320px;
-      transition: border-color 0.2s;
+      border-radius: 12px; padding: 11px 16px;
+      border: 1.5px solid #D8D8DF;
+      width: 100%; max-width: 360px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.2s, box-shadow 0.2s;
   }
-  .search-box:focus-within { border-color: var(--text-main); }
-  .search-box i.fa-magnifying-glass { color: var(--text-muted); font-size: 13.5px; margin-right: 9px; }
+  .search-box:focus-within {
+      border-color: var(--text-main);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+  .search-box i.fa-magnifying-glass { color: var(--text-muted); font-size: 14px; margin-right: 10px; }
   .search-box input {
       border: none; background: transparent; width: 100%;
       font-size: 13.5px; outline: none; font-weight: 600; font-family: inherit; color: var(--text-main);
   }
   .search-clear {
-      display: none; width: 20px; height: 20px; border-radius: 50%;
+      display: none; width: 22px; height: 22px; border-radius: 50%;
       background: var(--bg-subtle); border: none; color: var(--text-main);
       font-size: 10px; cursor: pointer; flex-shrink: 0;
       align-items: center; justify-content: center;
@@ -344,7 +378,7 @@
   .btn-ask-wa-inline {
       display: none; align-items: center; gap: 8px;
       background: var(--bg-dark); color: #FFFFFF; border: none;
-      padding: 11px 16px; border-radius: 10px; font-family: inherit;
+      padding: 12px 16px; border-radius: 12px; font-family: inherit;
       font-size: 11.5px; font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase;
       cursor: pointer; transition: background 0.2s;
   }
@@ -453,7 +487,7 @@
       font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center;
   }
 
-  /* ================= MODAL ARMADOR DE COMBOS / VIBE ================= */
+  /* ================= MODAL ARMADOR DE COMBOS (CORREGIDO Y LIMPIO) ================= */
   .combo-modal-overlay {
       position: fixed; inset: 0;
       background: rgba(15, 15, 18, 0.75);
@@ -471,58 +505,68 @@
   .cm-header {
       padding: 16px 20px; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-shrink: 0;
   }
-  .cm-title { font-size: 16.5px; font-weight: 800; }
+  .cm-title { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
   .cm-sub { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
   .cm-close {
-      width: 32px; height: 32px; border-radius: 8px;
+      width: 34px; height: 34px; border-radius: 9px;
       background: var(--bg-subtle); border: none; color: var(--text-main);
-      font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
   }
+
   .cm-steps-bar {
-      display: flex; gap: 8px; padding: 12px 20px;
+      display: flex; gap: 10px; padding: 12px 20px;
       background: var(--bg-subtle); border-bottom: 1px solid var(--border);
       overflow-x: auto; scrollbar-width: none;
+      flex-shrink: 0;
   }
+  .cm-steps-bar::-webkit-scrollbar { display: none; }
   .cm-step-pill {
-      flex: 1; min-width: 150px; background: #FFF; border: 1.5px solid var(--border);
-      border-radius: 10px; padding: 9px 12px; display: flex; align-items: center; gap: 9px;
+      flex: 1; min-width: 160px; background: #FFF; border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 10px 14px;
+      display: flex; align-items: center; gap: 10px;
       cursor: pointer; font-family: inherit; text-align: left;
+      transition: 0.16s;
   }
-  .cm-step-pill.active { border-color: var(--bg-dark); }
+  .cm-step-pill.active { border-color: var(--bg-dark); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); }
   .cm-step-pill.done { border-color: var(--accent); background: var(--accent-soft); }
   .cm-step-num {
-      width: 24px; height: 24px; border-radius: 50%;
+      width: 26px; height: 26px; border-radius: 50%;
       background: var(--bg-subtle); color: var(--text-muted);
-      font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 11.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .cm-step-pill.active .cm-step-num { background: var(--bg-dark); color: #FFF; }
   .cm-step-pill.done .cm-step-num { background: var(--accent); color: #FFF; }
-  .cm-step-info { overflow: hidden; }
-  .cm-step-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
-  .cm-step-val { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cm-step-info { overflow: hidden; display: flex; flex-direction: column; gap: 2px; }
+  .cm-step-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.3px; }
+  .cm-step-val { font-size: 12.5px; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .cm-body { padding: 16px 20px; overflow-y: auto; flex: 1; min-height: 0; }
   .cm-search {
-      display: flex; align-items: center; gap: 9px;
-      background: #FFF; border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 14px; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+      background: #FFF; border: 1.5px solid #D8D8DF;
+      border-radius: 12px; padding: 11px 15px; margin-bottom: 16px;
+      transition: border-color 0.2s;
   }
-  .cm-search i { color: var(--text-muted); font-size: 13.5px; }
-  .cm-search input { border: none; background: transparent; width: 100%; font-family: inherit; font-size: 13px; font-weight: 600; outline: none; }
+  .cm-search:focus-within { border-color: var(--text-main); }
+  .cm-search i { color: var(--text-muted); font-size: 14px; }
+  .cm-search input { border: none; background: transparent; width: 100%; font-family: inherit; font-size: 13.5px; font-weight: 600; outline: none; color: var(--text-main); }
 
-  .cm-items-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cm-items-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   @media (max-width: 600px) { .cm-items-grid { grid-template-columns: repeat(2, 1fr); } }
 
   .cm-item {
       background: #FFF; border: 1.5px solid var(--border);
-      border-radius: 11px; padding: 8px; cursor: pointer;
+      border-radius: 12px; padding: 9px; cursor: pointer;
       display: flex; flex-direction: column; gap: 6px; position: relative;
+      transition: border-color 0.16s;
   }
   .cm-item:hover { border-color: var(--text-main); }
   .cm-item.selected { border-color: var(--accent); background: var(--accent-soft); }
   .cm-item-check {
-      position: absolute; top: 7px; right: 7px; width: 20px; height: 20px;
+      position: absolute; top: 8px; right: 8px; width: 22px; height: 22px;
       border-radius: 50%; background: var(--accent); color: #FFF;
       font-size: 10px; display: none; align-items: center; justify-content: center;
   }
@@ -532,12 +576,13 @@
       border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center;
   }
   .cm-item-img img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
-  .cm-item-name { font-size: 12px; font-weight: 700; line-height: 1.25; }
-  .cm-item-sub { font-size: 10.5px; font-weight: 600; color: var(--text-muted); }
+  .cm-item-name { font-size: 12.5px; font-weight: 700; line-height: 1.25; }
+  .cm-item-sub { font-size: 11px; font-weight: 600; color: var(--text-muted); }
 
   .cm-footer {
       padding: 13px 20px; border-top: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-shrink: 0;
   }
   .cm-progress-txt { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
   .cm-progress-txt b { color: var(--text-main); }
@@ -741,7 +786,7 @@
 
 <audio id="bgMusic" loop preload="auto"></audio>
 
-<!-- ================= MODAL ARMADOR DE COMBOS / VIBE ================= -->
+<!-- ================= MODAL ARMADOR DE COMBOS ================= -->
 <div class="combo-modal-overlay" id="comboModalOverlay" onclick="closeComboModal(event)">
     <div class="combo-modal-card" onclick="event.stopPropagation()">
         <div class="cm-header">
@@ -892,9 +937,9 @@
             </div>
         </div>
 
-        <div class="vibe-strip-card" onclick="openComboModal('vibe')">
+        <div class="vibe-strip-card" onclick="openComboModal('combo-mixto')">
             <div>
-                <h3 class="ih-title"><span>Arma tu Vibe:</span> Perfume + Cadena</h3>
+                <h3 class="ih-title"><span>Arma tu Combo:</span> Perfume + Cadena</h3>
                 <p class="ih-desc">Elige 1 perfume original + 1 cadena 18k y cotiza ambos juntos.</p>
             </div>
             <div class="ih-cta-circle"><i class="fa-solid fa-plus"></i></div>
@@ -918,28 +963,28 @@
         <div class="combos-compact-row">
             <button type="button" class="combo-pill-card" onclick="openComboModal('cadena-dije')">
                 <div>
-                    <div class="cpc-sub">Combo 2 piezas</div>
+                    <div class="cpc-sub">Arma tu Combo · 2 piezas</div>
                     <div class="cpc-title">Cadena + Dije</div>
                 </div>
                 <i class="fa-solid fa-arrow-right"></i>
             </button>
             <button type="button" class="combo-pill-card" onclick="openComboModal('cadena-aretes')">
                 <div>
-                    <div class="cpc-sub">Combo 2 piezas</div>
+                    <div class="cpc-sub">Arma tu Combo · 2 piezas</div>
                     <div class="cpc-title">Cadena + Aretes</div>
                 </div>
                 <i class="fa-solid fa-arrow-right"></i>
             </button>
             <button type="button" class="combo-pill-card" onclick="openComboModal('completo')">
                 <div>
-                    <div class="cpc-sub">Set 3 piezas</div>
+                    <div class="cpc-sub">Arma tu Combo · 3 piezas</div>
                     <div class="cpc-title">Cadena + Dije + Aretes</div>
                 </div>
                 <i class="fa-solid fa-arrow-right"></i>
             </button>
-            <button type="button" class="combo-pill-card" onclick="openComboModal('vibe')">
+            <button type="button" class="combo-pill-card" onclick="openComboModal('combo-mixto')">
                 <div>
-                    <div class="cpc-sub">Dúo Mixto</div>
+                    <div class="cpc-sub">Arma tu Combo · Dúo</div>
                     <div class="cpc-title">Perfume + Cadena</div>
                 </div>
                 <i class="fa-solid fa-fire"></i>
@@ -977,9 +1022,9 @@
             </button>
         </div>
 
-        <div class="concise-note">
-            <b>MANEJAMOS MÁS DE 1.500 REFERENCIAS.</b> Las que ves aquí son las más vendidas por el momento.<br>
-            <b>Mejores precios:</b> Aplican únicamente por <b>envío por Interrapidísimo</b> (incluso en Medellín). Envíos hasta las 6:00 p.m.
+        <div class="perfume-pill-notice">
+            <span class="ppn-item"><i class="fa-solid fa-sparkles"></i> <span><b>+1.500 referencias disponibles</b> (aquí ves las más vendidas).</span></span>
+            <span class="ppn-item"><i class="fa-solid fa-truck-fast"></i> <span><b>Mejores precios:</b> solo por Interrapidísimo (hasta 6:00 p.m.).</span></span>
         </div>
 
         <div class="toolbar-web">
@@ -1111,6 +1156,16 @@
   let globalData = { 'perfumes-inmediata': [], 'joyas-catalogo': [] };
   let activeJoyaFilter = 'todos';
   let quoteList = [];
+
+  // ================= MEZCLAR CATÁLOGO EN CADA ENTRADA (FISHER-YATES) =================
+  function shuffleItems(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+  }
 
   // ================= MÚSICA AMBIENTAL =================
   const MUSIC_START_SEC = 20;
@@ -1331,10 +1386,10 @@
       openWhatsApp(`Hola, qué precio tiene:\n${lines}`);
   }
 
-  // ================= ARMADOR DE COMBOS / VIBE =================
+  // ================= ARMADOR DE COMBOS =================
   const COMBO_PRESETS = {
       'cadena-dije': {
-          title: 'Combo: Cadena + Dije',
+          title: 'Arma tu Combo: Cadena + Dije',
           sub: 'Elige cada pieza a tu gusto',
           steps: [
               { key: 'cadenas', source: 'joyas', label: 'Cadena' },
@@ -1342,7 +1397,7 @@
           ]
       },
       'cadena-aretes': {
-          title: 'Combo: Cadena + Aretes',
+          title: 'Arma tu Combo: Cadena + Aretes',
           sub: 'Elige cada pieza a tu gusto',
           steps: [
               { key: 'cadenas', source: 'joyas', label: 'Cadena' },
@@ -1350,7 +1405,7 @@
           ]
       },
       'completo': {
-          title: 'Combo: Cadena + Dije + Aretes',
+          title: 'Arma tu Combo: Cadena + Dije + Aretes',
           sub: 'Elige cada pieza a tu gusto',
           steps: [
               { key: 'cadenas', source: 'joyas', label: 'Cadena' },
@@ -1358,8 +1413,8 @@
               { key: 'topos', source: 'joyas', label: 'Aretes / Topos' }
           ]
       },
-      'vibe': {
-          title: 'Arma tu Vibe: Perfume + Cadena',
+      'combo-mixto': {
+          title: 'Arma tu Combo: Perfume + Cadena',
           sub: 'Combina fragancia original + Oro Laminado 18k',
           steps: [
               { key: 'perfumes', source: 'perfumes', label: 'Perfume Original' },
@@ -1479,9 +1534,9 @@
       if (!preset) return;
       const lines = preset.steps.map(s => comboState.selections[s.key]).filter(Boolean).map(name => `- ${name}`).join('\n');
       if (!lines) return;
-      const header = comboState.presetKey === 'vibe'
-          ? 'Hola John, armé este vibe (Perfume + Cadena) en tu página y quiero cotizar ambos:'
-          : 'Hola, qué precio tiene:';
+      const header = comboState.presetKey === 'combo-mixto'
+          ? 'Hola John, armé este combo (Perfume + Cadena) en tu página y quiero cotizar ambos:'
+          : 'Hola, qué precio tiene este combo:';
       openWhatsApp(`${header}\n${lines}`);
   }
 
@@ -1730,22 +1785,24 @@
       cargarConCache('cache_perfumes_inm', URL_PERFUMES_INM, (csv) => {
           const rows = parseCSV(csv);
           setupBgMusicFromCSV(rows);
-          globalData['perfumes-inmediata'] = rows.slice(1).map(cols => {
+          const parsedPerfumes = rows.slice(1).map(cols => {
               if (!cols || cols.length < 2) return null;
               let nombre = String(cols[0] || '').replace(/"/g, '').trim(); if (!nombre) return null;
               let estado = String(cols[1] || '').replace(/"/g, '').trim();
               return { nombre, estado, foto: formatImageLink(cols[2], 400), fotoHD: formatImageLink(cols[2], 2000) };
           }).filter(Boolean);
+          globalData['perfumes-inmediata'] = shuffleItems(parsedPerfumes);
           filtrarCatalogo('perfumes-inmediata');
       });
 
       cargarConCache('cache_joyas_cat', URL_JOYAS_CAT, (csv) => {
-          globalData['joyas-catalogo'] = parseCSV(csv).slice(1).map(cols => {
+          const parsedJoyas = parseCSV(csv).slice(1).map(cols => {
               if (!cols || cols.length < 2) return null;
               let nombre = String(cols[0] || '').replace(/"/g, '').trim(); if (!nombre) return null;
               let estado = String(cols[1] || '').replace(/"/g, '').trim();
               return { nombre, estado, foto: formatImageLink(cols[2], 400), fotoHD: formatImageLink(cols[2], 2000) };
           }).filter(Boolean);
+          globalData['joyas-catalogo'] = shuffleItems(parsedJoyas);
           updateJoyaFilterCounts(globalData['joyas-catalogo']);
           filtrarCatalogo('joyas-catalogo');
       });
