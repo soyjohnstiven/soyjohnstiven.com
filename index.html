@@ -190,7 +190,7 @@
   }
 
   .categories-web-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 34px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 30px;
   }
   @media (max-width: 680px) { .categories-web-grid { grid-template-columns: 1fr; } }
 
@@ -227,100 +227,25 @@
   }
   .cat-showcase.dark .cs-link { color: var(--accent); }
 
-  /* ================= SECCIÓN COMBOS QUE TE PUEDEN GUSTAR (INICIO) ================= */
-  .featured-combos-section {
+  /* ================= COMBOS QUE TE PUEDEN GUSTAR (INICIO) ================= */
+  .home-combos-section {
       margin-bottom: 26px;
   }
-  .fcs-header {
-      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-      gap: 10px; margin-bottom: 16px;
+  .hc-sec-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
   }
-  .fcs-eyebrow {
-      font-size: 10.5px; font-weight: 800; letter-spacing: 1.4px;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+  .hc-sec-title {
+      font-size: clamp(19px, 2.8vw, 24px);
+      font-weight: 800; letter-spacing: -0.4px; color: var(--text-main);
   }
-  .fcs-title {
-      font-size: clamp(20px, 3vw, 25px);
-      font-weight: 800; letter-spacing: -0.5px; color: var(--text-main);
+  .hc-sec-sub {
+      font-size: 12px; font-weight: 600; color: var(--text-muted);
   }
-  .fcs-sub {
-      font-size: 12.5px; font-weight: 600; color: var(--text-muted);
-  }
-
-  .featured-combos-grid {
+  .home-combos-grid {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
   }
-  @media (max-width: 900px) { .featured-combos-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
-  @media (max-width: 440px) { .featured-combos-grid { grid-template-columns: repeat(2, 1fr); gap: 11px; } }
-
-  .combo-featured-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 11px;
-      display: flex; flex-direction: column;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-  }
-  .combo-featured-card:hover {
-      transform: translateY(-3px);
-      border-color: #D2D2DA;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
-  }
-
-  /* Foto 100% Cuadrada (1:1) */
-  .cfc-img-square {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: var(--bg-subtle);
-      border-radius: 12px;
-      overflow: hidden;
-      position: relative;
-      margin-bottom: 11px;
-      cursor: pointer;
-  }
-  .cfc-img-square img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-  }
-  .combo-featured-card:hover .cfc-img-square img {
-      transform: scale(1.04);
-  }
-  .cfc-badge {
-      position: absolute; top: 8px; left: 8px;
-      background: rgba(26, 26, 26, 0.86);
-      backdrop-filter: blur(4px);
-      color: #FFFFFF;
-      font-size: 9px; font-weight: 800; letter-spacing: 0.5px;
-      text-transform: uppercase;
-      padding: 4px 8px; border-radius: 100px;
-      display: inline-flex; align-items: center; gap: 4px;
-      z-index: 1;
-  }
-  .cfc-badge i { color: var(--accent); font-size: 8.5px; }
-
-  .cfc-title {
-      font-size: 13.5px; font-weight: 800; line-height: 1.3;
-      color: var(--text-main); margin-bottom: 4px;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .cfc-status {
-      font-size: 11.5px; font-weight: 600; color: var(--text-muted);
-      margin-bottom: 11px;
-  }
-  .cfc-btn {
-      margin-top: auto;
-      width: 100%; padding: 10px 10px;
-      border-radius: 10px; border: none;
-      background: var(--bg-dark); color: #FFFFFF;
-      font-family: inherit; font-size: 11px; font-weight: 800;
-      text-transform: uppercase; letter-spacing: 0.4px;
-      cursor: pointer; transition: background 0.2s;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  }
-  .cfc-btn:hover { background: var(--accent); }
+  @media (max-width: 900px) { .home-combos-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
 
   .vibe-strip-card {
       border-radius: 16px; padding: 20px 24px;
@@ -361,6 +286,7 @@
   }
   .concise-note b { font-weight: 800; }
 
+  /* Aviso elegante y corto en Perfumería */
   .perfume-pill-notice {
       display: flex;
       flex-wrap: wrap;
@@ -386,7 +312,9 @@
       font-size: 13px;
       flex-shrink: 0;
   }
-  .ppn-item b { font-weight: 800; }
+  .ppn-item b {
+      font-weight: 800;
+  }
 
   .btn-cotizar-web {
       background: var(--accent); color: #FFF; border: none;
@@ -479,7 +407,7 @@
   .btn-ask-wa-inline i { color: #25D366; font-size: 15px; }
   .btn-ask-wa-inline:hover i { color: #FFF; }
 
-  /* ================= GRILLA DE PRODUCTOS (FOTOS 100% CUADRADAS 1:1) ================= */
+  /* ================= GRILLA DE PRODUCTOS (FOTOS 100% CUADRADAS) ================= */
   .product-grid {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
   }
@@ -495,21 +423,12 @@
   .prod-card:hover { border-color: #D0D0D6; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04); }
 
   .prod-img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: var(--bg-subtle);
-      border-radius: 11px;
-      display: flex; align-items: center; justify-content: center;
+      width: 100%; aspect-ratio: 1 / 1; background: var(--bg-subtle);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
       margin-bottom: 10px; overflow: hidden; position: relative; cursor: pointer;
   }
-  .prod-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
-  }
-  .prod-card:hover .prod-img img { transform: scale(1.04); }
+  .prod-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease; }
+  .prod-card:hover .prod-img img { transform: scale(1.03); }
 
   .btn-zoom-pill {
       position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
@@ -670,14 +589,13 @@
       position: absolute; top: 8px; right: 8px; width: 22px; height: 22px;
       border-radius: 50%; background: var(--accent); color: #FFF;
       font-size: 10px; display: none; align-items: center; justify-content: center;
-      z-index: 2;
   }
   .cm-item.selected .cm-item-check { display: flex; }
   .cm-item-img {
       width: 100%; aspect-ratio: 1 / 1; background: var(--bg-subtle);
       border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center;
   }
-  .cm-item-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cm-item-img img { width: 100%; height: 100%; object-fit: cover; }
   .cm-item-name { font-size: 12.5px; font-weight: 700; line-height: 1.25; }
   .cm-item-sub { font-size: 11px; font-weight: 600; color: var(--text-muted); }
 
@@ -756,10 +674,7 @@
       background: var(--bg-subtle); border: 1px solid var(--border);
       border-radius: 14px; padding: 20px;
   }
-  .sorteo-banner-img {
-      width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
-      border-radius: 12px; margin-bottom: 14px; display: block;
-  }
+  .sorteo-banner-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; margin-bottom: 14px; display: block; }
 
   .urgency-box {
       background: #FFF; border: 1px solid var(--border);
@@ -821,7 +736,7 @@
   .zoom-modal-overlay.active { opacity: 1; pointer-events: auto; }
   .zoom-modal-card {
       background: #FFF; border-radius: 16px; padding: 15px;
-      width: 100%; max-width: 460px; text-align: center;
+      width: 100%; max-width: 480px; text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       display: flex; flex-direction: column; gap: 11px;
   }
@@ -838,7 +753,7 @@
       display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
   .zoom-stage {
-      width: 100%; aspect-ratio: 1 / 1; max-height: 430px;
+      width: 100%; aspect-ratio: 1 / 1; max-height: 420px;
       background: var(--bg-subtle); border-radius: 12px; border: 1px solid var(--border);
       overflow: hidden; position: relative;
       display: flex; align-items: center; justify-content: center;
@@ -1042,16 +957,16 @@
             </div>
         </div>
 
-        <!-- COMBOS DESTACADOS DEL SHEET EN EL INICIO -->
-        <div class="featured-combos-section" id="homeFeaturedCombosSection">
-            <div class="fcs-header">
+        <!-- COMBOS PUBLICADOS EN EL SHEET -->
+        <div class="home-combos-section" id="homeCombosSection" style="display: none;">
+            <div class="hc-sec-header">
                 <div>
-                    <div class="fcs-eyebrow">Selección Exclusiva</div>
-                    <h2 class="fcs-title">Combos que te pueden gustar</h2>
+                    <div class="hero-eyebrow" style="margin-bottom: 2px;">Selección Especial</div>
+                    <h2 class="hc-sec-title">Combos que te pueden gustar</h2>
                 </div>
-                <span class="fcs-sub">Toca la foto para ver en detalle o pedir</span>
+                <span class="hc-sec-sub">Toca la foto para ver en grande</span>
             </div>
-            <div class="featured-combos-grid" id="grid-home-combos"></div>
+            <div class="home-combos-grid" id="grid-home-combos"></div>
         </div>
 
         <div class="vibe-strip-card" onclick="openComboModal('combo-mixto')">
@@ -1184,7 +1099,7 @@
         <div id="board-dinamica-joyas" style="display: none;"></div>
     </section>
 
-    <!-- 5. INFORMACIÓN -->
+    <!-- 5. INFORMACIÓN (ULTRA RESUMIDA) -->
     <section id="view-info" class="view-section">
         <div class="catalog-header">
             <div>
@@ -1262,7 +1177,7 @@
 
 <script>
   const PHONE = "573245706274";
-  const DEF_IMG = 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=400&q=80';
+  const DEF_IMG = 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=300&q=80';
 
   const SHEET_PUB_BASE = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQlEU_5RcCDy9eUMUupjhGSTr1AwbN7ZxUTQOb9IiDZH8rbxayJ-o17nEXxGGwi7rgmUpCOoc9DlMel/pub';
   const URL_PERFUMES_INM = `${SHEET_PUB_BASE}?gid=0&single=true&output=csv`;
@@ -1282,56 +1197,6 @@
           [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
-  }
-
-  // ================= IDENTIFICAR COMBOS PUBLICADOS EN EL SHEET =================
-  function isSheetComboItem(nombre) {
-      const n = normalizeText(nombre).trim();
-      return n.startsWith('combo') || n.startsWith('duo ') || n === 'duo perfecto';
-  }
-
-  function renderHomeFeaturedCombos(combosList) {
-      const section = document.getElementById('homeFeaturedCombosSection');
-      const grid = document.getElementById('grid-home-combos');
-      if (!section || !grid) return;
-
-      if (!combosList || combosList.length === 0) {
-          section.style.display = 'none';
-          return;
-      }
-
-      section.style.display = 'block';
-      // Mostrar los primeros 4 combos disponibles (o los 4 publicados en el Sheet)
-      const disponibles = combosList.filter(c => !c.estado.toLowerCase().includes('agotad'));
-      const visibles = (disponibles.length > 0 ? disponibles : combosList).slice(0, 4);
-
-      grid.innerHTML = visibles.map(c => {
-          const isAgotado = c.estado.toLowerCase().includes('agotad');
-          const wspMsg = `Hola John, me interesa este combo:\n- ${c.nombre}`;
-          return `
-          <div class="combo-featured-card">
-              <div class="cfc-img-square"
-                   data-img="${esc(c.foto)}"
-                   data-img-hd="${esc(c.fotoHD)}"
-                   data-title="${esc(c.nombre)}"
-                   data-estado="${esc(c.estado)}"
-                   data-wa="${esc(wspMsg)}"
-                   onclick="${isAgotado ? '' : 'openZoomModal(this)'}">
-                  <span class="cfc-badge"><i class="fa-solid fa-sparkles"></i> Combo</span>
-                  ${isAgotado
-                      ? `<div class="overlay-soldout"><i class="fa-solid fa-xmark"></i><div class="badge-soldout">AGOTADO</div></div>`
-                      : `<button type="button" class="btn-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> VER GRANDE</button>`}
-                  <img src="${esc(c.foto)}" onerror="this.src='${DEF_IMG}'" loading="lazy" decoding="async" alt="${esc(c.nombre)}">
-              </div>
-              <div class="cfc-title">${esc(c.nombre)}</div>
-              <div class="cfc-status">${esc(c.estado || 'Disponible')}</div>
-              <button type="button"
-                      class="cfc-btn"
-                      ${isAgotado ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : `data-wa="${esc(wspMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))"`}>
-                  <i class="fa-brands fa-whatsapp"></i> ${isAgotado ? 'Agotado' : 'Pedir Combo'}
-              </button>
-          </div>`;
-      }).join('');
   }
 
   // ================= MÚSICA AMBIENTAL =================
@@ -1892,7 +1757,7 @@
     return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
-  function formatImageLink(fotoStr, size = 600) {
+  function formatImageLink(fotoStr, size = 400) {
     let url = String(fotoStr || '').trim();
     if (!url) return DEF_IMG;
     if (url.includes('drive.google.com')) {
@@ -1925,6 +1790,22 @@
     filtrarCatalogo('joyas-catalogo');
   }
 
+  function isComboPublished(nombre) {
+    const n = normalizeText(nombre).trim();
+    return n.startsWith('combo') || n === 'duo perfecto' || n.startsWith('duo ');
+  }
+
+  function renderHomeCombos(combos) {
+    const sec = document.getElementById('homeCombosSection');
+    if (!sec) return;
+    if (!combos || combos.length === 0) {
+        sec.style.display = 'none';
+        return;
+    }
+    sec.style.display = 'block';
+    renderGrid(combos.slice(0, 4), 'grid-home-combos', 'joyas');
+  }
+
   function cargarConCache(cacheKey, url, onData) {
       try {
           const cached = localStorage.getItem(cacheKey);
@@ -1946,7 +1827,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-      renderSkeletons('grid-home-combos', 4);
       renderSkeletons('grid-perfumes-inmediata', 8);
       renderSkeletons('grid-joyas-catalogo', 8);
 
@@ -1957,27 +1837,26 @@
               if (!cols || cols.length < 2) return null;
               let nombre = String(cols[0] || '').replace(/"/g, '').trim(); if (!nombre) return null;
               let estado = String(cols[1] || '').replace(/"/g, '').trim();
-              return { nombre, estado, foto: formatImageLink(cols[2], 600), fotoHD: formatImageLink(cols[2], 2000) };
+              return { nombre, estado, foto: formatImageLink(cols[2], 400), fotoHD: formatImageLink(cols[2], 2000) };
           }).filter(Boolean);
           globalData['perfumes-inmediata'] = shuffleItems(parsedPerfumes);
           filtrarCatalogo('perfumes-inmediata');
       });
 
       cargarConCache('cache_joyas_cat', URL_JOYAS_CAT, (csv) => {
-          const allRows = parseCSV(csv).slice(1).map(cols => {
+          const parsedJoyas = parseCSV(csv).slice(1).map(cols => {
               if (!cols || cols.length < 2) return null;
               let nombre = String(cols[0] || '').replace(/"/g, '').trim(); if (!nombre) return null;
               let estado = String(cols[1] || '').replace(/"/g, '').trim();
-              return { nombre, estado, foto: formatImageLink(cols[2], 600), fotoHD: formatImageLink(cols[2], 2000) };
+              return { nombre, estado, foto: formatImageLink(cols[2], 400), fotoHD: formatImageLink(cols[2], 2000) };
           }).filter(Boolean);
 
-          // Separar los 4 combos publicados en el Sheet para mostrarlos en el Inicio
-          const sheetCombos = allRows.filter(item => isSheetComboItem(item.nombre));
-          const individualJoyas = allRows.filter(item => !isSheetComboItem(item.nombre));
+          const combosInicio = parsedJoyas.filter(p => isComboPublished(p.nombre));
+          const joyasNormales = parsedJoyas.filter(p => !isComboPublished(p.nombre));
 
-          renderHomeFeaturedCombos(sheetCombos);
+          renderHomeCombos(combosInicio);
 
-          globalData['joyas-catalogo'] = shuffleItems(individualJoyas);
+          globalData['joyas-catalogo'] = shuffleItems(joyasNormales);
           updateJoyaFilterCounts(globalData['joyas-catalogo']);
           filtrarCatalogo('joyas-catalogo');
       });
@@ -1993,6 +1872,7 @@
 
   function renderGrid(lista, containerId, tipo) {
       const grid = document.getElementById(containerId);
+      if (!grid) return;
       if (lista.length === 0) {
           if (tipo === 'perfumes') {
               grid.innerHTML = `
@@ -2125,4 +2005,65 @@
       }).filter(Boolean);
 
       let ocupadosCount = 0;
-      let gridHtml =
+      let gridHtml = '';
+
+      for (let i = 1; i <= 30; i++) {
+          let p = pData.find(x => x.id === i.toString());
+          let estado = p ? p.estado : 'libre';
+          let numText = p && p.numeros.length > 0 ? p.numeros.join(' - ') : '---';
+
+          if (estado === 'ocupado') {
+              ocupadosCount++;
+              gridHtml += `
+              <div class="puesto-box ocupado">
+                  <div class="pb-label">Puesto</div>
+                  <div class="pb-id">#${i}</div>
+                  <div class="pb-nums">VENDIDO</div>
+              </div>`;
+          } else {
+              let tipoMsg = tipo === 'joyas' ? 'Oro Laminado 18k' : 'Perfumería';
+              let act = `onclick="openWhatsApp('Hola John, quiero separar el puesto #${i} de la dinámica de ${tipoMsg}.')"`;
+              gridHtml += `
+              <div class="puesto-box ${estado}" ${act}>
+                  <div class="pb-label">Puesto</div>
+                  <div class="pb-id">#${i}</div>
+                  <div class="pb-nums">${numText}</div>
+              </div>`;
+          }
+      }
+
+      let libres = 30 - ocupadosCount;
+      let porcentaje = Math.round((ocupadosCount / 30) * 100);
+
+      return `
+        <div class="sorteo-layout">
+            <div class="sorteo-info-card">
+                ${fotoHtml}
+                <div style="font-size: 19px; font-weight: 800; margin-bottom: 6px;">${esc(title)}</div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.45;">${esc(desc)}</div>
+                <div style="font-size: 26px; font-weight: 800; color: var(--accent); margin-bottom: 8px;">${esc(price)}</div>
+                <p style="font-size: 12.5px; font-weight: 700;">Cada puesto incluye <b>3 números</b>.</p>
+            </div>
+
+            <div>
+                <div class="urgency-box">
+                    <div class="urgency-top">
+                        <span class="u-left">Quedan ${libres} de 30 puestos disponibles</span>
+                        <span>${porcentaje}% vendido</span>
+                    </div>
+                    <div class="urgency-track">
+                        <div class="urgency-fill" style="width: ${porcentaje}%;"></div>
+                    </div>
+                </div>
+
+                <div class="puestos-grid">${gridHtml}</div>
+                <div style="text-align: center; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-top: 14px;">
+                    Toca cualquier puesto disponible para separarlo por WhatsApp.
+                </div>
+            </div>
+        </div>
+      `;
+  }
+</script>
+</body>
+</html>
