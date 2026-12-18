@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>John Stiven · Dinámica 50 Puestos</title>
+<title>John Stiven · Dinámica Perfumería 50 Puestos</title>
 
 <link rel="preconnect" href="https://docs.google.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -50,18 +50,6 @@
     border-radius: 24px; padding: 22px;
     box-shadow: 0 12px 30px -18px rgba(15,42,36,0.15);
   }
-
-  .mode-switch {
-    background: var(--sand); border: 1px solid var(--line);
-    padding: 4px; border-radius: 999px; display: flex; gap: 4px; margin-bottom: 16px;
-  }
-  .mode-btn {
-    flex: 1; border: none; background: transparent; color: var(--muted);
-    padding: 8px 10px; border-radius: 999px; font-family: inherit;
-    font-size: 11.5px; font-weight: 800; cursor: pointer; transition: 0.2s var(--ease);
-    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-  }
-  .mode-btn.active { background: var(--forest); color: #FFF; }
 
   .premio-tag {
     display: inline-flex; align-items: center; gap: 6px;
@@ -221,16 +209,11 @@
 <script>
   const TOTAL_SLOTS = 50;
   const PHONE = "573245706274";
-
   const SHEET_PUB_BASE = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQlEU_5RcCDy9eUMUupjhGSTr1AwbN7ZxUTQOb9IiDZH8rbxayJ-o17nEXxGGwi7rgmUpCOoc9DlMel/pub';
-  const URLS = {
-    perfumes: `${SHEET_PUB_BASE}?gid=1378134320&single=true&output=csv`,
-    joyas: `${SHEET_PUB_BASE}?gid=1408527128&single=true&output=csv`
-  };
+  const URL_PERFUME = `${SHEET_PUB_BASE}?gid=1378134320&single=true&output=csv`;
 
-  let currentMode = 'perfumes';
   let statusFilter = 'all';
-  let boards = { perfumes: null, joyas: null };
+  let board = null;
 
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
@@ -245,10 +228,10 @@
     return rows;
   }
 
-  function parseBoard(csv, mode) {
+  function parseBoard(csv) {
     const rows = parseCSV(csv).slice(1);
-    const title = rows[0]?.[3]?.trim() || (mode === 'joyas' ? 'Combo Oro Laminado 18k' : 'Fragancia Original de Lujo');
-    const desc = rows[0]?.[4]?.trim() || 'Los 10 primeros en separar su puesto reciben 1 número extra de regalo.';
+    const title = rows[0]?.[3]?.trim() || 'Fragancia Original de Lujo';
+    const desc = rows[0]?.[4]?.trim() || 'Cada puesto tiene 2 posibilidades de ganar.';
     const price = rows[0]?.[6]?.trim() || 'Consultar valor';
 
     const map = new Map();
@@ -275,11 +258,6 @@
     return { title, desc, price, slots };
   }
 
-  function switchMode(mode) {
-    currentMode = mode;
-    renderBoard();
-  }
-
   function setStatusFilter(f, btn) {
     statusFilter = f;
     document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
@@ -288,23 +266,14 @@
   }
 
   function renderBoard() {
-    const board = boards[currentMode];
     if (!board) return;
 
     document.getElementById('prizeCard').innerHTML = `
-      <div class="mode-switch">
-        <button type="button" class="mode-btn ${currentMode === 'perfumes' ? 'active' : ''}" onclick="switchMode('perfumes')">
-          <i class="fa-solid fa-droplet"></i> Perfumería
-        </button>
-        <button type="button" class="mode-btn ${currentMode === 'joyas' ? 'active' : ''}" onclick="switchMode('joyas')">
-          <i class="fa-solid fa-gem"></i> Oro 18k
-        </button>
-      </div>
-      <div class="premio-tag"><i class="fa-solid fa-crown"></i> ${currentMode === 'joyas' ? 'Oro Laminado 18k' : 'Perfumería Original'}</div>
+      <div class="premio-tag"><i class="fa-solid fa-droplet"></i> Perfumería Original</div>
       <h1 class="premio-title">${esc(board.title)}</h1>
       <p class="premio-desc">${esc(board.desc)}</p>
       <div class="premio-price">${esc(board.price)}</div>
-      <div class="premio-note">Dinámica de ${TOTAL_SLOTS} puestos · 3 números por puesto</div>
+      <div class="premio-note">Dinámica de ${TOTAL_SLOTS} puestos · Cada puesto tiene 2 posibilidades de ganar</div>
     `;
 
     const occupied = board.slots.filter(s => s.estado === 'ocupado').length;
@@ -352,7 +321,6 @@
   }
 
   function openReserve(id) {
-    const board = boards[currentMode];
     const slot = board?.slots.find(s => s.id === id);
     const puestoTxt = `#${String(id).padStart(2, '0')}`;
     const numerosTxt = (slot && slot.nums && slot.nums.length) ? slot.nums.join(' - ') : 'Por asignar';
@@ -373,32 +341,30 @@
 
   function closeModal() { document.getElementById('reserveModal').classList.remove('active'); }
 
-  function loadMode(mode) {
-    const cacheKey = 'js_dyn50_' + mode;
+  function loadPerfumeBoard() {
+    const cacheKey = 'js_dyn50_perfumes_only';
     try {
       const cached = localStorage.getItem(cacheKey);
-      if (cached) { boards[mode] = parseBoard(cached, mode); renderBoard(); }
+      if (cached) { board = parseBoard(cached); renderBoard(); }
     } catch (e) {}
 
-    fetch(URLS[mode] + '&t=' + Date.now())
+    fetch(URL_PERFUME + '&t=' + Date.now())
       .then(r => r.text())
       .then(csv => {
         if (!csv || csv.length < 10) return;
         try { localStorage.setItem(cacheKey, csv); } catch (e) {}
-        boards[mode] = parseBoard(csv, mode);
+        board = parseBoard(csv);
         renderBoard();
       })
       .catch(() => {
-        if (!boards[mode]) { boards[mode] = parseBoard('', mode); renderBoard(); }
+        if (!board) { board = parseBoard(''); renderBoard(); }
       });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    boards.perfumes = parseBoard('', 'perfumes');
-    boards.joyas = parseBoard('', 'joyas');
+    board = parseBoard('');
     renderBoard();
-    loadMode('perfumes');
-    loadMode('joyas');
+    loadPerfumeBoard();
     if (typeof confetti === 'function') {
       confetti({ particleCount: 65, spread: 60, origin: { y: 0.55 }, colors: ['#C69356', '#0F2A24', '#FAF8F3'] });
     }
