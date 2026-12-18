@@ -119,7 +119,7 @@
   .slot:hover { transform: translateY(-3px); border-color: var(--copper); box-shadow: 0 10px 20px -12px rgba(198,147,86,0.6); }
   .slot .lbl { font-size: 8.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
   .slot .num { font-size: 17px; font-weight: 800; color: var(--forest); margin: 2px 0; }
-  .slot .st { font-size: 9px; font-weight: 800; color: var(--ok); text-transform: uppercase; }
+  .slot .st { font-size: 8.5px; font-weight: 800; color: var(--ok); text-transform: uppercase; }
 
   .slot.pendiente { background: #FFFBEB; border-style: dashed; border-color: var(--pend); }
   .slot.pendiente .st { color: var(--pend); }
@@ -173,9 +173,9 @@
       <div class="controls-bar">
         <div class="filters">
           <button type="button" class="f-btn active" onclick="setStatusFilter('all', this)">Todos (50)</button>
-          <button type="button" class="f-btn" onclick="setStatusFilter('libre', this)">Libres</button>
+          <button type="button" class="f-btn" onclick="setStatusFilter('libre', this)">Disponible</button>
           <button type="button" class="f-btn" onclick="setStatusFilter('pendiente', this)">Pendientes</button>
-          <button type="button" class="f-btn" onclick="setStatusFilter('ocupado', this)">Vendidos</button>
+          <button type="button" class="f-btn" onclick="setStatusFilter('ocupado', this)">Ocupado</button>
         </div>
         <div class="search-box">
           <i class="fa-solid fa-magnifying-glass" style="color:var(--muted);"></i>
@@ -186,9 +186,9 @@
       <div class="grid-50" id="slotsGrid"></div>
 
       <div class="legend">
-        <span><i style="background:var(--ok);"></i>Libre</span>
+        <span><i style="background:var(--ok);"></i>Disponible</span>
         <span><i style="background:var(--pend);"></i>Pendiente</span>
-        <span><i style="background:var(--forest);"></i>Vendido</span>
+        <span><i style="background:var(--forest);"></i>Ocupado</span>
       </div>
     </main>
   </div>
@@ -278,19 +278,19 @@
 
     const occupied = board.slots.filter(s => s.estado === 'ocupado').length;
     const pending = board.slots.filter(s => s.estado === 'pendiente').length;
-    const free = TOTAL_SLOTS - occupied - pending;
+    const available = TOTAL_SLOTS - occupied - pending;
     const pct = Math.round((occupied / TOTAL_SLOTS) * 100);
 
     document.getElementById('progressCard').innerHTML = `
       <div class="prog-top">
-        <div class="prog-main">Progreso del tablero: <span>${occupied} / ${TOTAL_SLOTS} puestos vendidos</span> · Quedan ${free + pending}</div>
-        <div class="prog-pct">${pct}% completado</div>
+        <div class="prog-main">Progreso del tablero: <span>${occupied} / ${TOTAL_SLOTS} ocupados</span> · Quedan ${available + pending}</div>
+        <div class="prog-pct">${pct}% ocupado</div>
       </div>
       <div class="prog-track"><div class="prog-fill" style="width:${pct}%;"></div></div>
       <div class="prog-stats">
-        <div class="stat-pill"><strong style="color:var(--ok);">${free}</strong><small>Libres</small></div>
+        <div class="stat-pill"><strong style="color:var(--ok);">${available}</strong><small>Disponible</small></div>
         <div class="stat-pill"><strong style="color:var(--pend);">${pending}</strong><small>Pendientes</small></div>
-        <div class="stat-pill"><strong style="color:var(--forest);">${occupied}</strong><small>Vendidos</small></div>
+        <div class="stat-pill"><strong style="color:var(--forest);">${occupied}</strong><small>Ocupado</small></div>
       </div>
     `;
 
@@ -308,7 +308,7 @@
     }
 
     grid.innerHTML = visibleSlots.map(s => {
-      const label = s.estado === 'ocupado' ? 'Vendido' : (s.estado === 'pendiente' ? 'Pendiente' : 'Libre');
+      const label = s.estado === 'ocupado' ? 'Ocupado' : (s.estado === 'pendiente' ? 'Pendiente' : 'Disponible');
       const clickAttr = s.estado === 'ocupado' ? '' : `onclick="openReserve(${s.id})"`;
       return `
         <div class="slot ${s.estado}" ${clickAttr}>
