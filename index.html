@@ -3,2158 +3,459 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>John Stiven · Oro Laminado 18k & Perfumería 100% Original</title>
+<title>John Stiven · Dinámica 50 Puestos</title>
 
-<!-- Preconexión para acelerar la carga desde Google -->
 <link rel="preconnect" href="https://docs.google.com" crossorigin>
 <link rel="preconnect" href="https://drive.google.com" crossorigin>
-<link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
-
-<meta property="og:title" content="John Stiven">
-<meta property="og:description" content="Oro Laminado 18k con 5 años de garantía y Perfumería 100% Original.">
-<meta property="og:type" content="website">
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
   :root {
-    --bg-canvas: #FAF9F6;
-    --bg-surface: #FFFFFF;
-    --bg-onyx: #0A0A0D;
-    --bg-onyx-soft: #15151B;
-    --text-primary: #0A0A0D;
-    --text-secondary: #63636E;
-    --orange: #FF5500;
-    --orange-dark: #E04B00;
-    --orange-tint: rgba(255, 85, 0, 0.1);
-    --gold: #D4A853;
-    --line: #E6E4DF;
-    --spring: cubic-bezier(0.16, 1, 0.3, 1);
-    --max-w: 1260px;
+    --forest: #0F2A24;
+    --forest-2: #173C33;
+    --sand: #F3EFE6;
+    --ivory: #FAF8F3;
+    --surface: #FFFFFF;
+    --copper: #C69356;
+    --copper-dark: #9F6F37;
+    --ink: #16201D;
+    --muted: #5C6663;
+    --ok: #16A34A;
+    --pend: #D97706;
+    --line: rgba(15, 42, 36, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-  html, body {
-    width: 100%; min-height: 100%;
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+  body {
+    min-height: 100vh;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(198, 147, 86, 0.18), transparent 36%),
+      radial-gradient(circle at 88% 92%, rgba(15, 42, 36, 0.12), transparent 40%),
+      var(--sand);
+    color: var(--ink);
+    padding: 20px 16px 54px;
   }
 
-  body.modal-open { overflow: hidden; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
 
-  h1, h2, h3, .font-display {
-    font-family: 'Space Grotesk', sans-serif;
-  }
-
-  /* ================= BARRA EXPRESS SUPERIOR ================= */
-  .express-bar {
-    background: var(--bg-onyx);
-    color: #FFFFFF;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 8px 16px;
+  /* Encabezado exclusivo de dinámica */
+  .top-banner {
+    background: var(--forest);
+    color: var(--ivory);
+    border-radius: 26px;
+    padding: 22px 26px;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    letter-spacing: 0.2px;
-    text-align: center;
-  }
-  .express-tag {
-    background: var(--orange);
-    color: #FFF;
-    font-size: 9.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    border-radius: 100px;
-    letter-spacing: 0.6px;
-    flex-shrink: 0;
-  }
-  .express-bar b { color: #FFB38A; font-weight: 700; }
-
-  /* ================= NAVBAR ISLA FLOTANTE ================= */
-  .nav-shell {
-    position: sticky;
-    top: 10px;
-    z-index: 1000;
-    padding: 0 16px;
-    margin-top: 12px;
-  }
-  .nav-island {
-    max-width: var(--max-w);
-    margin: 0 auto;
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(10, 10, 13, 0.08);
-    border-radius: 100px;
-    padding: 9px 14px 9px 20px;
-    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    box-shadow: 0 12px 32px -12px rgba(10, 10, 13, 0.1);
-  }
-
-  .brand-cluster { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-  .brand-trigger {
-    display: inline-flex; align-items: center; gap: 10px;
-    cursor: pointer; user-select: none;
-  }
-  .brand-logo-img { height: 32px; width: auto; object-fit: contain; display: block; }
-  .brand-name {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 18px; font-weight: 700; letter-spacing: -0.6px;
-    text-transform: uppercase; color: var(--text-primary);
-  }
-  .brand-name span { color: var(--orange); }
-
-  .audio-dot-btn {
-    width: 30px; height: 30px; border-radius: 50%;
-    border: 1px solid var(--line); background: var(--bg-canvas);
-    color: var(--text-primary); font-size: 11px;
-    display: inline-flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: 0.2s;
-  }
-  .audio-dot-btn.playing {
-    background: var(--orange); border-color: var(--orange); color: #FFF;
-    animation: pulseAudio 1.8s infinite;
-  }
-  @keyframes pulseAudio {
-    0% { box-shadow: 0 0 0 0 rgba(255, 85, 0, 0.45); }
-    70% { box-shadow: 0 0 0 8px rgba(255, 85, 0, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(255, 85, 0, 0); }
-  }
-
-  .nav-menu { display: flex; align-items: center; gap: 4px; }
-  .nav-pill {
-    border: none; background: transparent;
-    font-family: inherit; font-size: 13px; font-weight: 700;
-    color: var(--text-secondary); padding: 8px 15px; border-radius: 100px;
-    cursor: pointer; transition: all 0.22s var(--spring); white-space: nowrap;
-  }
-  .nav-pill:hover { color: var(--text-primary); background: rgba(10, 10, 13, 0.04); }
-  .nav-pill.active { background: var(--bg-onyx); color: #FFFFFF; }
-
-  .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .btn-raffle-mini {
-    border: 1px solid rgba(255, 85, 0, 0.25); background: var(--orange-tint);
-    color: var(--orange); padding: 8px 14px; border-radius: 100px;
-    font-family: inherit; font-size: 11.5px; font-weight: 800;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    transition: 0.2s;
-  }
-  .btn-raffle-mini:hover { background: var(--orange); color: #FFF; }
-
-  .btn-cart-main {
-    border: none; background: var(--orange); color: #FFFFFF;
-    padding: 9px 16px; border-radius: 100px;
-    font-family: inherit; font-size: 12.5px; font-weight: 800;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
-    box-shadow: 0 8px 20px -4px rgba(255, 85, 0, 0.4);
-    transition: transform 0.2s var(--spring), background 0.2s;
-  }
-  .btn-cart-main:hover { background: var(--orange-dark); transform: translateY(-1px); }
-  .cart-bubble {
-    background: var(--bg-onyx); color: #FFF;
-    font-size: 11px; font-weight: 800; min-width: 20px; height: 20px;
-    padding: 0 6px; border-radius: 100px;
-    display: inline-flex; align-items: center; justify-content: center;
-  }
-
-  .mobile-tabs-bar {
-    display: none; max-width: var(--max-w); margin: 8px auto 0 auto;
-    gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 4px;
-  }
-  .mobile-tabs-bar::-webkit-scrollbar { display: none; }
-
-  @media (max-width: 960px) {
-    .nav-menu { display: none; }
-    .mobile-tabs-bar { display: flex; }
-    .btn-raffle-mini span { display: none; }
-  }
-  @media (max-width: 480px) {
-    .brand-name { font-size: 15.5px; }
-    .brand-logo-img { height: 26px; }
-    .nav-island { padding: 8px 10px 8px 14px; }
-  }
-
-  /* ================= CONTENEDOR VISTAS ================= */
-  .app-main {
-    max-width: var(--max-w);
-    margin: 0 auto;
-    padding: 20px 16px 80px 16px;
-    min-height: 78vh;
-  }
-
-  .view-section { display: none; }
-  .view-section.active {
-    display: block;
-    animation: viewFade 0.45s var(--spring) forwards;
-  }
-  @keyframes viewFade {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ================= 1. PORTADA DIVIDIDA ARQUITECTÓNICA ================= */
-  .split-stage-wrap {
-    position: relative;
-    margin-bottom: 20px;
-  }
-
-  .center-vs-badge {
-    position: absolute;
-    left: 50%; top: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 25;
-    background: var(--bg-surface);
-    color: var(--text-primary);
-    border: 1px solid var(--line);
-    padding: 10px 16px;
-    border-radius: 100px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
-    pointer-events: none;
-    white-space: nowrap;
-  }
-  .center-vs-badge span { color: var(--orange); }
-  @media (max-width: 860px) { .center-vs-badge { display: none; } }
-
-  .split-hero {
-    display: flex;
     gap: 16px;
-    min-height: 510px;
+    box-shadow: 0 22px 48px -22px rgba(15, 42, 36, 0.5);
+    margin-bottom: 18px;
   }
-  @media (max-width: 860px) {
-    .split-hero { flex-direction: column; min-height: auto; }
+  .brand-row { display: flex; align-items: center; gap: 12px; }
+  .brand-logo {
+    width: 46px; height: 46px; border-radius: 14px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(198,147,86,0.45);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; line-height: 1; }
+  .brand-name em { color: var(--copper); font-style: italic; }
+  .brand-sub { font-size: 11.5px; color: rgba(250,248,243,0.75); font-weight: 600; margin-top: 3px; }
+
+  .mode-switch {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    padding: 4px; border-radius: 999px; display: flex; gap: 4px;
+  }
+  .mode-btn {
+    border: none; background: transparent; color: rgba(250,248,243,0.78);
+    padding: 9px 16px; border-radius: 999px; font-family: inherit;
+    font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.2s var(--ease);
+  }
+  .mode-btn.active { background: var(--copper); color: #FFF; box-shadow: 0 6px 18px rgba(198,147,86,0.35); }
+
+  /* Layout principal */
+  .layout { display: grid; grid-template-columns: 330px 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 24px; padding: 20px;
+    box-shadow: 0 12px 30px -18px rgba(15,42,36,0.15);
   }
 
-  .split-card {
-    flex: 1;
-    position: relative;
-    border-radius: 32px;
-    padding: 36px;
-    overflow: hidden;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: flex 0.65s var(--spring), transform 0.45s var(--spring), box-shadow 0.45s var(--spring);
+  .premio-img {
+    width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+    border-radius: 18px; background: var(--ivory); margin-bottom: 14px; display: block;
   }
-  @media (min-width: 861px) {
-    .split-hero:hover .split-card { flex: 0.85; }
-    .split-hero .split-card:hover { flex: 1.35; transform: translateY(-3px); }
+  .premio-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(198,147,86,0.14); color: var(--copper-dark);
+    font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px;
+    padding: 5px 11px; border-radius: 999px; margin-bottom: 8px;
   }
-  @media (max-width: 860px) {
-    .split-card { min-height: 290px; padding: 26px 24px; border-radius: 26px; }
-  }
+  .premio-title { font-family: 'Cormorant Garamond', serif; font-size: 29px; font-weight: 700; line-height: 1.05; color: var(--forest); }
+  .premio-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 8px 0 14px; }
+  .premio-price { font-size: 28px; font-weight: 800; color: var(--copper-dark); letter-spacing: -0.6px; }
+  .premio-note { font-size: 12px; font-weight: 700; color: var(--forest); margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
 
-  /* LADO 1: ORO LAMINADO 18K */
-  .split-oro {
-    background: var(--bg-onyx);
-    color: #FFFFFF;
-    box-shadow: 0 24px 50px -20px rgba(10, 10, 13, 0.5);
+  /* Barra de progreso 0/50 */
+  .progress-card { margin-bottom: 14px; }
+  .prog-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .prog-main { font-size: 14px; font-weight: 800; color: var(--forest); }
+  .prog-main span { color: var(--copper-dark); }
+  .prog-pct { font-size: 12px; font-weight: 800; background: var(--sand); padding: 4px 10px; border-radius: 999px; }
+  .prog-track {
+    width: 100%; height: 14px; background: var(--sand);
+    border-radius: 999px; overflow: hidden; border: 1px solid var(--line);
   }
-  .split-oro::after {
-    content: '18K';
-    position: absolute; right: -15px; bottom: -35px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 190px; font-weight: 700; line-height: 1;
-    color: rgba(255, 255, 255, 0.035);
-    pointer-events: none;
-    transition: transform 0.6s var(--spring);
+  .prog-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--forest) 0%, var(--copper) 100%);
+    border-radius: 999px; transition: width 0.65s var(--ease);
   }
-  .split-oro:hover::after { transform: translateX(-12px) scale(1.04); }
+  .prog-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px;
+  }
+  .stat-pill {
+    background: var(--ivory); border: 1px solid var(--line); border-radius: 14px;
+    padding: 9px 10px; text-align: center;
+  }
+  .stat-pill strong { display: block; font-size: 17px; font-weight: 800; }
+  .stat-pill small { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
 
-  /* LADO 2: PERFUMERÍA 100% ORIGINAL */
-  .split-perfume {
-    background: var(--bg-surface);
-    color: var(--text-primary);
-    border: 1.5px solid var(--line);
-    box-shadow: 0 24px 50px -24px rgba(10, 10, 13, 0.09);
-  }
-  .split-perfume:hover { border-color: var(--orange); }
-  .split-perfume::after {
-    content: '100%';
-    position: absolute; right: -15px; bottom: -30px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 160px; font-weight: 700; line-height: 1;
-    color: rgba(10, 10, 13, 0.035);
-    pointer-events: none;
-    transition: transform 0.6s var(--spring);
-  }
-  .split-perfume:hover::after { transform: translateX(-12px) scale(1.04); }
-
-  .split-head {
-    position: relative; z-index: 3;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  }
-  .split-index {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 12px; font-weight: 700; letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 7px 14px; border-radius: 100px;
-  }
-  .split-oro .split-index { background: rgba(255, 255, 255, 0.1); color: var(--gold); }
-  .split-perfume .split-index { background: var(--bg-canvas); color: var(--text-primary); border: 1px solid var(--line); }
-
-  .split-arrow-circle {
-    width: 46px; height: 46px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px; transition: all 0.35s var(--spring);
-  }
-  .split-oro .split-arrow-circle { background: var(--orange); color: #FFF; }
-  .split-perfume .split-arrow-circle { background: var(--bg-onyx); color: #FFF; }
-  .split-card:hover .split-arrow-circle { transform: rotate(45deg) scale(1.08); }
-  .split-perfume:hover .split-arrow-circle { background: var(--orange); }
-
-  /* Vitrina Flotante de Producto en Portada */
-  .split-vitrine {
-    position: absolute;
-    right: 34px; top: 50%;
-    transform: translateY(-54%);
-    width: 195px; height: 235px;
-    border-radius: 100px;
-    overflow: hidden;
-    z-index: 2;
-    transition: all 0.6s var(--spring);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
-  }
-  .split-oro .split-vitrine { border: 2px solid rgba(212, 168, 83, 0.35); }
-  .split-perfume .split-vitrine { border: 2px solid var(--line); }
-  .split-vitrine img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--spring); }
-  .split-card:hover .split-vitrine { transform: translateY(-56%) scale(1.05); }
-  .split-card:hover .split-vitrine img { transform: scale(1.08); }
-
-  @media (max-width: 1060px) {
-    .split-vitrine { width: 140px; height: 170px; right: 20px; opacity: 0.32; }
-  }
-  @media (max-width: 560px) {
-    .split-vitrine { width: 110px; height: 135px; right: 16px; top: 56%; opacity: 0.25; }
-  }
-
-  .split-body {
-    position: relative; z-index: 3;
-    max-width: 340px;
-    margin-top: auto;
-  }
-  .split-kicker {
-    font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
-    text-transform: uppercase; color: var(--orange); margin-bottom: 8px;
-  }
-  .split-oro .split-kicker { color: var(--gold); }
-  .split-heading {
-    font-size: clamp(30px, 3.6vw, 44px);
-    font-weight: 700; letter-spacing: -1.2px; line-height: 1.02;
-    margin-bottom: 12px;
-  }
-  .split-copy {
-    font-size: 14px; line-height: 1.5; opacity: 0.78;
-    margin-bottom: 22px; font-weight: 500;
-  }
-  .split-btn-pill {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 13px 22px; border-radius: 100px;
-    font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
-    transition: 0.25s var(--spring);
-  }
-  .split-oro .split-btn-pill { background: var(--orange); color: #FFF; }
-  .split-perfume .split-btn-pill { background: var(--bg-onyx); color: #FFF; }
-  .split-perfume:hover .split-btn-pill { background: var(--orange); }
-
-  /* BARRA INFERIOR ESTILO TRACKER INTERRAPIDÍSIMO */
-  .service-dock {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin-bottom: 22px;
-  }
-  @media (max-width: 820px) { .service-dock { grid-template-columns: 1fr; } }
-
-  .dock-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 18px 20px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    transition: transform 0.2s var(--spring), border-color 0.2s;
-  }
-  .dock-card.clickable { cursor: pointer; background: var(--bg-onyx); color: #FFF; border-color: var(--bg-onyx); }
-  .dock-card.clickable:hover { transform: translateY(-2px); border-color: var(--orange); }
-  .dock-icon {
-    width: 44px; height: 44px; border-radius: 14px;
-    background: var(--orange-tint); color: var(--orange);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px; flex-shrink: 0;
-  }
-  .dock-card.clickable .dock-icon { background: var(--orange); color: #FFF; }
-  .dock-title { font-size: 13.5px; font-weight: 800; }
-  .dock-desc { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-  .dock-card.clickable .dock-desc { color: rgba(255, 255, 255, 0.72); }
-
-  /* COMBOS PUBLICADOS EN INICIO */
-  .home-combos-wrap { margin-top: 24px; display: none; }
-  .home-combos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 12px; }
-  @media (max-width: 900px) { .home-combos-grid { grid-template-columns: repeat(2, 1fr); } }
-
-  /* ================= ENCABEZADO Y CONTROLES DE CATÁLOGO ================= */
-  .section-bar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 14px; margin-bottom: 16px;
-  }
-  .btn-back-home {
-    border: 1px solid var(--line); background: var(--bg-surface); color: var(--text-primary);
-    padding: 7px 14px; border-radius: 100px; font-family: inherit;
-    font-size: 12px; font-weight: 700; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px;
-    transition: 0.2s;
-  }
-  .btn-back-home:hover { background: var(--bg-onyx); color: #FFF; border-color: var(--bg-onyx); }
-  .section-h1 { font-size: clamp(24px, 3.4vw, 34px); font-weight: 700; letter-spacing: -0.9px; }
-  .section-h1 span { color: var(--orange); }
-
-  .combos-strip {
-    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
-    padding-bottom: 4px; margin-bottom: 16px;
-  }
-  .combos-strip::-webkit-scrollbar { display: none; }
-  .combo-chip-btn {
-    flex-shrink: 0; border: 1px solid var(--line); background: var(--bg-surface);
-    color: var(--text-primary); padding: 9px 15px; border-radius: 100px;
-    font-family: inherit; font-size: 12px; font-weight: 800;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
-    transition: 0.2s;
-  }
-  .combo-chip-btn i { color: var(--orange); }
-  .combo-chip-btn:hover { background: var(--bg-onyx); color: #FFF; border-color: var(--bg-onyx); }
-
-  .filter-search-bar {
+  /* Controles */
+  .controls-bar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 10px; margin-bottom: 14px;
   }
-  .cat-chips { display: flex; gap: 6px; flex-wrap: wrap; }
-  .cat-chip {
-    border: 1px solid var(--line); background: var(--bg-surface);
-    color: var(--text-primary); padding: 8px 14px; border-radius: 100px;
-    font-family: inherit; font-size: 12px; font-weight: 700;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .f-btn {
+    border: 1px solid var(--line); background: var(--ivory); color: var(--ink);
+    padding: 7px 13px; border-radius: 999px; font-family: inherit;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; transition: 0.18s;
   }
-  .cat-chip span {
-    font-size: 10px; font-weight: 800; background: var(--bg-canvas);
-    color: var(--text-secondary); padding: 1px 7px; border-radius: 100px;
+  .f-btn.active { background: var(--forest); color: var(--ivory); border-color: var(--forest); }
+  .search-box {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--ivory); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 14px; width: 210px; max-width: 100%;
   }
-  .cat-chip.active { background: var(--bg-onyx); color: #FFF; border-color: var(--bg-onyx); }
-  .cat-chip.active span { background: var(--orange); color: #FFF; }
+  .search-box input { border: none; background: transparent; width: 100%; font-family: inherit; font-size: 12.5px; font-weight: 600; outline: none; }
 
-  .search-and-mode { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
-  .pill-search {
-    display: flex; align-items: center; background: var(--bg-surface);
-    border: 1.5px solid var(--line); border-radius: 100px;
-    padding: 8px 15px; width: 260px; max-width: 100%; transition: 0.2s;
+  /* Grilla de 50 puestos */
+  .grid-50 {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
   }
-  .pill-search:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-tint); }
-  .pill-search i { color: var(--text-secondary); font-size: 13px; margin-right: 8px; }
-  .pill-search input {
-    border: none; background: transparent; width: 100%;
-    font-family: inherit; font-size: 13px; font-weight: 600; outline: none; color: var(--text-primary);
-  }
-  .clear-x {
-    display: none; width: 20px; height: 20px; border-radius: 50%;
-    border: none; background: var(--bg-canvas); font-size: 10px;
-    cursor: pointer; align-items: center; justify-content: center;
-  }
-  .clear-x.visible { display: flex; }
+  @media (max-width: 1024px) { .grid-50 { grid-template-columns: repeat(5, 1fr); } }
+  @media (max-width: 520px) { .grid-50 { grid-template-columns: repeat(4, 1fr); gap: 6px; } }
 
-  .mode-switch {
-    background: var(--bg-surface); border: 1px solid var(--line);
-    border-radius: 100px; padding: 3px; display: inline-flex;
+  .slot {
+    background: var(--ivory); border: 1.5px solid var(--line);
+    border-radius: 14px; padding: 10px 4px; text-align: center;
+    cursor: pointer; transition: transform 0.2s var(--ease), border-color 0.2s, box-shadow 0.2s;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 76px;
   }
-  .mode-btn {
-    border: none; background: transparent; padding: 6px 13px; border-radius: 100px;
-    font-family: inherit; font-size: 11.5px; font-weight: 800;
-    color: var(--text-secondary); cursor: pointer; transition: 0.2s;
-  }
-  .mode-btn.active { background: var(--bg-onyx); color: #FFF; }
+  .slot:hover { transform: translateY(-3px); border-color: var(--copper); box-shadow: 0 10px 20px -12px rgba(198,147,86,0.6); }
+  .slot .lbl { font-size: 8.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .slot .num { font-size: 17px; font-weight: 800; color: var(--forest); margin: 2px 0; }
+  .slot .st { font-size: 9px; font-weight: 800; color: var(--ok); text-transform: uppercase; }
 
-  /* ================= CARRUSEL 3D CENTER-STAGE REAL ================= */
-  .stage-3d-section {
-    position: relative;
-    padding: 12px 0 18px 0;
-    user-select: none;
-  }
+  .slot.pendiente { background: #FFFBEB; border-style: dashed; border-color: var(--pend); }
+  .slot.pendiente .st { color: var(--pend); }
 
-  .stage-3d-viewport {
-    position: relative;
-    width: 100%;
-    height: 555px;
-    perspective: 1400px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    touch-action: pan-y;
-  }
-  @media (max-width: 640px) {
-    .stage-3d-viewport { height: 505px; }
-  }
+  .slot.ocupado { background: var(--forest); border-color: var(--forest); cursor: not-allowed; }
+  .slot.ocupado .lbl { color: rgba(255,255,255,0.45); }
+  .slot.ocupado .num { color: rgba(255,255,255,0.35); text-decoration: line-through; }
+  .slot.ocupado .st { color: var(--copper); }
 
-  /* TARJETA EN EL CARRUSEL 3D */
-  .stage-card {
-    position: absolute;
-    width: 375px;
-    max-width: 82vw;
-    background: var(--bg-surface);
-    border: 1.5px solid var(--line);
-    border-radius: 28px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    transform-style: preserve-3d;
-    will-change: transform, opacity;
-    transition:
-      transform 0.58s var(--spring),
-      opacity 0.45s ease,
-      box-shadow 0.45s ease,
-      border-color 0.35s ease;
-    cursor: pointer;
+  .legend {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+    margin-top: 14px; font-size: 11.5px; font-weight: 700; color: var(--muted);
   }
-  @media (max-width: 640px) {
-    .stage-card { width: 305px; padding: 14px; border-radius: 24px; }
-  }
+  .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 5px; }
 
-  /* TARJETA CENTRAL SELECCIONADA (GIGANTE Y MÁS VISIBLE) */
-  .stage-card[data-pos="0"] {
-    transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
-    opacity: 1;
-    z-index: 30;
-    cursor: default;
-    border-color: rgba(255, 85, 0, 0.45);
-    box-shadow:
-      0 30px 70px -20px rgba(10, 10, 13, 0.22),
-      0 0 0 4px rgba(255, 85, 0, 0.08);
+  /* Modal de confirmación */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(15, 42, 36, 0.65); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 16px;
   }
-
-  /* VECINOS INMEDIATOS IZQUIERDA Y DERECHA */
-  .stage-card[data-pos="-1"] {
-    transform: translate3d(-345px, 14px, -160px) scale(0.75) rotateY(16deg);
-    opacity: 0.72;
-    z-index: 20;
-    box-shadow: 0 16px 34px -14px rgba(10, 10, 13, 0.12);
+  .modal-bg.active { display: flex; }
+  .modal-card {
+    background: var(--surface); border-radius: 24px; width: 100%; max-width: 390px;
+    padding: 24px; text-align: center; box-shadow: 0 28px 60px rgba(0,0,0,0.35);
   }
-  .stage-card[data-pos="1"] {
-    transform: translate3d(345px, 14px, -160px) scale(0.75) rotateY(-16deg);
-    opacity: 0.72;
-    z-index: 20;
-    box-shadow: 0 16px 34px -14px rgba(10, 10, 13, 0.12);
+  .modal-msg {
+    background: var(--sand); border-left: 4px solid var(--copper);
+    border-radius: 14px; padding: 14px; font-size: 13px; font-weight: 600;
+    text-align: left; white-space: pre-line; margin: 14px 0 18px;
   }
-  .stage-card[data-pos="-1"]:hover {
-    transform: translate3d(-335px, 8px, -140px) scale(0.78) rotateY(13deg);
-    opacity: 0.92;
+  .btn-wa {
+    width: 100%; border: none; background: #1FA855; color: #FFF;
+    padding: 13px; border-radius: 14px; font-family: inherit; font-size: 13px; font-weight: 800;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px;
   }
-  .stage-card[data-pos="1"]:hover {
-    transform: translate3d(335px, 8px, -140px) scale(0.78) rotateY(-13deg);
-    opacity: 0.92;
+  .btn-cancel {
+    width: 100%; border: 1px solid var(--line); background: transparent; color: var(--muted);
+    padding: 10px; border-radius: 12px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
   }
-
-  /* SEGUNDO NIVEL LATERAL EN CARRUSEL */
-  .stage-card[data-pos="-2"] {
-    transform: translate3d(-595px, 26px, -310px) scale(0.56) rotateY(24deg);
-    opacity: 0.36;
-    z-index: 10;
-  }
-  .stage-card[data-pos="2"] {
-    transform: translate3d(595px, 26px, -310px) scale(0.56) rotateY(-24deg);
-    opacity: 0.36;
-    z-index: 10;
-  }
-
-  /* TARJETAS FUERA DE ESCENA */
-  .stage-card[data-pos="far-left"] {
-    transform: translate3d(-780px, 35px, -450px) scale(0.4);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .stage-card[data-pos="far-right"] {
-    transform: translate3d(780px, 35px, -450px) scale(0.4);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  @media (max-width: 820px) {
-    .stage-card[data-pos="-1"] { transform: translate3d(-220px, 12px, -150px) scale(0.74) rotateY(12deg); opacity: 0.55; }
-    .stage-card[data-pos="1"] { transform: translate3d(220px, 12px, -150px) scale(0.74) rotateY(-12deg); opacity: 0.55; }
-    .stage-card[data-pos="-2"], .stage-card[data-pos="2"] { opacity: 0; pointer-events: none; }
-  }
-
-  .sc-img-box {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: 20px;
-    overflow: hidden;
-    background: var(--bg-canvas);
-    position: relative;
-    margin-bottom: 14px;
-  }
-  .sc-img-box img {
-    width: 100%; height: 100%; object-fit: cover;
-    display: block; transition: transform 0.5s var(--spring);
-  }
-  .stage-card[data-pos="0"] .sc-img-box:hover img { transform: scale(1.04); }
-
-  .sc-zoom-badge {
-    position: absolute; bottom: 10px; right: 10px;
-    background: rgba(10, 10, 13, 0.82); backdrop-filter: blur(8px);
-    color: #FFF; border: none; padding: 7px 12px; border-radius: 100px;
-    font-family: inherit; font-size: 10.5px; font-weight: 800;
-    display: inline-flex; align-items: center; gap: 5px;
-    cursor: pointer; opacity: 0; transform: translateY(6px);
-    transition: all 0.25s ease;
-  }
-  .stage-card[data-pos="0"] .sc-zoom-badge { opacity: 1; transform: translateY(0); }
-  .sc-zoom-badge:hover { background: var(--orange); }
-
-  .sc-featured-tag {
-    position: absolute; top: 10px; left: 10px;
-    background: var(--orange); color: #FFF;
-    font-size: 9.5px; font-weight: 800; text-transform: uppercase;
-    letter-spacing: 0.6px; padding: 4px 10px; border-radius: 100px;
-    opacity: 0; transition: opacity 0.25s ease;
-  }
-  .stage-card[data-pos="0"] .sc-featured-tag { opacity: 1; }
-
-  .sc-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 18px; font-weight: 700; line-height: 1.2;
-    letter-spacing: -0.4px; color: var(--text-primary);
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    margin-bottom: 4px;
-  }
-  .sc-sub {
-    font-size: 12px; font-weight: 600; color: var(--text-secondary);
-    margin-bottom: 8px; min-height: 16px;
-  }
-  .sc-status {
-    font-size: 13px; font-weight: 800; color: var(--orange);
-    margin-bottom: 12px;
-  }
-
-  .sc-actions {
-    display: flex; gap: 8px;
-    opacity: 0.25; pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-  .stage-card[data-pos="0"] .sc-actions {
-    opacity: 1; pointer-events: auto;
-  }
-
-  .btn-sc-add {
-    flex: 1; padding: 13px 14px; border-radius: 14px; border: none;
-    background: var(--orange); color: #FFFFFF;
-    font-family: inherit; font-size: 12px; font-weight: 800;
-    text-transform: uppercase; letter-spacing: 0.4px;
-    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    box-shadow: 0 10px 22px -6px rgba(255, 85, 0, 0.45);
-    transition: transform 0.2s, background 0.2s;
-  }
-  .btn-sc-add:hover { background: var(--orange-dark); transform: translateY(-1px); }
-
-  .btn-sc-now {
-    padding: 13px 15px; border-radius: 14px;
-    border: none; background: var(--bg-onyx); color: #FFF;
-    font-family: inherit; font-size: 12px; font-weight: 800;
-    text-transform: uppercase; cursor: pointer; transition: 0.2s;
-  }
-  .btn-sc-now:hover { opacity: 0.88; }
-
-  /* FLECHAS FLOTANTES Y BARRA DE CONTROL DEL CARRUSEL */
-  .stage-nav-btn {
-    position: absolute; top: 47%; transform: translateY(-50%);
-    z-index: 40; width: 52px; height: 52px; border-radius: 50%;
-    border: 1px solid var(--line); background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(10px); color: var(--text-primary);
-    font-size: 16px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
-    transition: all 0.22s var(--spring);
-  }
-  .stage-nav-btn:hover { background: var(--bg-onyx); color: #FFF; border-color: var(--bg-onyx); transform: translateY(-50%) scale(1.08); }
-  .stage-nav-btn.prev { left: 12px; }
-  .stage-nav-btn.next { right: 12px; }
-  @media (max-width: 640px) {
-    .stage-nav-btn { width: 42px; height: 42px; font-size: 14px; }
-    .stage-nav-btn.prev { left: 4px; }
-    .stage-nav-btn.next { right: 4px; }
-  }
-
-  .stage-footer-bar {
-    display: flex; align-items: center; justify-content: center; gap: 14px;
-    margin-top: 4px;
-  }
-  .stage-counter {
-    background: var(--bg-surface); border: 1px solid var(--line);
-    padding: 6px 16px; border-radius: 100px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 12.5px; font-weight: 700; color: var(--text-primary);
-  }
-  .stage-counter span { color: var(--orange); }
-  .stage-hint { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
-  @media (max-width: 560px) { .stage-hint { display: none; } }
-
-  /* VISTA CUADRÍCULA SECUNDARIA */
-  .catalog-grid {
-    display: none;
-    grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 12px;
-  }
-  .catalog-grid.visible { display: grid; }
-  @media (max-width: 960px) { .catalog-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 640px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
-
-  .grid-card {
-    background: var(--bg-surface); border: 1px solid var(--line);
-    border-radius: 20px; padding: 11px; display: flex; flex-direction: column;
-    transition: transform 0.22s var(--spring), box-shadow 0.22s;
-  }
-  .grid-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.06); }
-  .gc-img {
-    width: 100%; aspect-ratio: 1 / 1; border-radius: 14px;
-    overflow: hidden; background: var(--bg-canvas); margin-bottom: 10px; cursor: pointer; position: relative;
-  }
-  .gc-img img { width: 100%; height: 100%; object-fit: cover; }
-  .gc-title { font-size: 13px; font-weight: 800; line-height: 1.3; margin-bottom: 3px; }
-  .gc-sub { font-size: 11px; color: var(--text-secondary); margin-bottom: 5px; }
-  .gc-price { font-size: 12px; font-weight: 800; color: var(--orange); margin-bottom: 10px; }
-  .gc-btn {
-    margin-top: auto; width: 100%; padding: 10px; border-radius: 11px;
-    border: none; background: var(--bg-onyx); color: #FFF;
-    font-family: inherit; font-size: 11px; font-weight: 800;
-    text-transform: uppercase; cursor: pointer; transition: 0.2s;
-  }
-  .gc-btn:hover { background: var(--orange); }
-
-  /* ================= CARRITO LATERAL (ENVÍO VS DOMICILIO) ================= */
-  .drawer-backdrop {
-    position: fixed; inset: 0; z-index: 12000;
-    background: rgba(10, 10, 13, 0.65);
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
-    display: flex; justify-content: flex-end;
-  }
-  .drawer-backdrop.active { opacity: 1; pointer-events: auto; }
-
-  .cart-panel {
-    width: 100%; max-width: 440px; height: 100%;
-    background: var(--bg-surface);
-    display: flex; flex-direction: column;
-    transform: translateX(100%);
-    transition: transform 0.38s var(--spring);
-    box-shadow: -20px 0 50px rgba(0, 0, 0, 0.25);
-  }
-  .drawer-backdrop.active .cart-panel { transform: translateX(0); }
-
-  .cp-header {
-    padding: 20px 22px; border-bottom: 1px solid var(--line);
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  .cp-header h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
-  .cp-close {
-    width: 36px; height: 36px; border-radius: 50%; border: none;
-    background: var(--bg-canvas); cursor: pointer; font-size: 14px;
-  }
-
-  .cp-body {
-    flex: 1; overflow-y: auto; padding: 18px 22px;
-    display: flex; flex-direction: column; gap: 16px;
-  }
-  .cp-list { display: flex; flex-direction: column; gap: 10px; }
-  .cp-item {
-    display: flex; align-items: center; gap: 12px;
-    background: var(--bg-canvas); border: 1px solid var(--line);
-    padding: 10px; border-radius: 16px;
-  }
-  .cp-item img { width: 54px; height: 54px; border-radius: 11px; object-fit: cover; background: #FFF; flex-shrink: 0; }
-  .cp-info { flex: 1; min-width: 0; }
-  .cp-name { font-size: 12.5px; font-weight: 800; line-height: 1.25; margin-bottom: 2px; }
-  .cp-meta { font-size: 11px; font-weight: 700; color: var(--orange); }
-  .cp-qty {
-    display: flex; align-items: center; gap: 6px;
-    background: #FFF; border: 1px solid var(--line); border-radius: 100px; padding: 3px 7px;
-  }
-  .cp-qty button { border: none; background: transparent; width: 20px; height: 20px; font-weight: 800; cursor: pointer; }
-  .cp-qty span { font-size: 12px; font-weight: 800; min-width: 14px; text-align: center; }
-
-  .delivery-box {
-    background: var(--bg-canvas); border: 1.5px solid var(--line);
-    border-radius: 20px; padding: 15px;
-  }
-  .db-title {
-    font-size: 11.5px; font-weight: 800; text-transform: uppercase;
-    letter-spacing: 0.6px; margin-bottom: 10px;
-    display: flex; align-items: center; gap: 7px;
-  }
-  .db-title i { color: var(--orange); }
-  .db-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .db-opt {
-    border: 2px solid var(--line); background: var(--bg-surface);
-    border-radius: 15px; padding: 12px 10px; text-align: center;
-    cursor: pointer; font-family: inherit; transition: 0.2s var(--spring);
-  }
-  .db-opt i { font-size: 18px; color: var(--text-secondary); display: block; margin-bottom: 5px; }
-  .db-opt strong { font-size: 12.5px; font-weight: 800; display: block; color: var(--text-primary); }
-  .db-opt small { font-size: 10.5px; color: var(--text-secondary); font-weight: 600; }
-  .db-opt.selected { border-color: var(--orange); background: #FFF6F2; }
-  .db-opt.selected i { color: var(--orange); }
-
-  .cp-footer { padding: 16px 22px; border-top: 1px solid var(--line); background: var(--bg-surface); }
-  .btn-order-submit {
-    width: 100%; padding: 16px; border-radius: 16px; border: none;
-    background: var(--orange); color: #FFFFFF;
-    font-family: inherit; font-size: 13.5px; font-weight: 800;
-    text-transform: uppercase; letter-spacing: 0.6px;
-    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px;
-    box-shadow: 0 12px 26px -6px rgba(255, 85, 0, 0.45);
-    transition: transform 0.2s, background 0.2s;
-  }
-  .btn-order-submit:hover { background: var(--orange-dark); transform: translateY(-1px); }
-
-  /* ================= MODAL MENSAJE PREVIO A WHATSAPP ================= */
-  .priority-modal-bg {
-    position: fixed; inset: 0; z-index: 13500;
-    background: rgba(10, 10, 13, 0.78);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    display: flex; align-items: center; justify-content: center;
-    padding: 18px; opacity: 0; pointer-events: none; transition: opacity 0.24s ease;
-  }
-  .priority-modal-bg.active { opacity: 1; pointer-events: auto; }
-  .priority-card {
-    background: var(--bg-surface); border-radius: 26px;
-    width: 100%; max-width: 450px; padding: 26px 24px;
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
-    transform: scale(0.95); transition: transform 0.28s var(--spring);
-  }
-  .priority-modal-bg.active .priority-card { transform: scale(1); }
-  .pri-chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: var(--orange-tint); color: var(--orange);
-    font-size: 11px; font-weight: 800; text-transform: uppercase;
-    padding: 5px 12px; border-radius: 100px; margin-bottom: 10px;
-  }
-  .pri-msg-frame {
-    background: var(--bg-canvas);
-    border-left: 4px solid var(--orange);
-    border-radius: 14px;
-    padding: 16px 18px;
-    font-size: 13.5px;
-    line-height: 1.6;
-    font-weight: 600;
-    color: var(--text-primary);
-    white-space: pre-line;
-    margin: 14px 0 20px 0;
-  }
-  .btn-wa-confirm {
-    width: 100%; padding: 15px; border-radius: 15px; border: none;
-    background: #25D366; color: #FFFFFF;
-    font-family: inherit; font-size: 13.5px; font-weight: 800;
-    text-transform: uppercase; letter-spacing: 0.4px;
-    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px;
-    box-shadow: 0 12px 24px -6px rgba(37, 211, 102, 0.45);
-    margin-bottom: 8px;
-  }
-  .btn-pri-cancel {
-    width: 100%; padding: 11px; border-radius: 12px;
-    border: 1px solid var(--line); background: transparent;
-    color: var(--text-secondary); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
-  }
-
-  /* ================= BARRA FLOTANTE DE CARRITO ================= */
-  .float-bag {
-    position: fixed; right: 20px; bottom: 20px; z-index: 950;
-    background: var(--bg-onyx); color: #FFF;
-    padding: 12px 18px; border-radius: 100px;
-    display: flex; align-items: center; gap: 10px;
-    cursor: pointer; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
-    transform: translateY(110px); opacity: 0; pointer-events: none;
-    transition: all 0.32s var(--spring);
-  }
-  .float-bag.visible { transform: translateY(0); opacity: 1; pointer-events: auto; }
-  .float-bag:hover { background: var(--orange); }
-
-  /* ================= MODALES COMBOS, ZOOM, DINÁMICAS E INFO ================= */
-  .modal-layer {
-    position: fixed; inset: 0; z-index: 12800;
-    background: rgba(10, 10, 13, 0.8); backdrop-filter: blur(8px);
-    display: flex; align-items: center; justify-content: center;
-    padding: 16px; opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
-  }
-  .modal-layer.active { opacity: 1; pointer-events: auto; }
-
-  .combo-box {
-    background: var(--bg-surface); border-radius: 24px;
-    width: 100%; max-width: 720px; max-height: 88vh;
-    display: flex; flex-direction: column; overflow: hidden;
-  }
-  .cb-head { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
-  .cb-steps { display: flex; gap: 10px; padding: 12px 20px; background: var(--bg-canvas); border-bottom: 1px solid var(--line); overflow-x: auto; }
-  .cb-step {
-    flex: 1; min-width: 155px; background: #FFF; border: 1.5px solid var(--line);
-    border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; gap: 10px;
-    cursor: pointer; font-family: inherit; text-align: left;
-  }
-  .cb-step.active { border-color: var(--bg-onyx); }
-  .cb-step.done { border-color: var(--orange); background: #FFF6F2; }
-  .cb-num { width: 26px; height: 26px; border-radius: 50%; background: var(--bg-canvas); font-size: 11.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .cb-step.active .cb-num { background: var(--bg-onyx); color: #FFF; }
-  .cb-step.done .cb-num { background: var(--orange); color: #FFF; }
-  .cb-body { padding: 16px 20px; overflow-y: auto; flex: 1; }
-  .cb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  @media (max-width: 600px) { .cb-grid { grid-template-columns: repeat(2, 1fr); } }
-  .cb-card { border: 1.5px solid var(--line); border-radius: 16px; padding: 9px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
-  .cb-card.selected { border-color: var(--orange); background: #FFF6F2; }
-  .cb-card-img { width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; background: var(--bg-canvas); }
-  .cb-card-img img { width: 100%; height: 100%; object-fit: cover; }
-  .cb-foot { padding: 14px 20px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-
-  .zoom-box {
-    background: var(--bg-surface); border-radius: 24px; padding: 16px;
-    width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 12px;
-  }
-  .zoom-stage {
-    width: 100%; aspect-ratio: 1 / 1; max-height: 410px;
-    background: var(--bg-canvas); border-radius: 16px; overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-    touch-action: none; cursor: zoom-in;
-  }
-  .zoom-img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.18s ease-out; pointer-events: none; }
-  .zoom-ctrls { display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .z-btn { height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg-canvas); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
-
-  /* SORTEOS E INFO */
-  .sorteo-layout { display: grid; grid-template-columns: 340px 1fr; gap: 22px; align-items: start; }
-  @media (max-width: 860px) { .sorteo-layout { grid-template-columns: 1fr; } }
-  .sorteo-card { background: var(--bg-surface); border: 1px solid var(--line); border-radius: 24px; padding: 20px; }
-  .sorteo-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; margin-bottom: 14px; }
-  .urgency-bar { background: var(--bg-surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 16px; }
-  .puestos-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-  .puesto-box { background: var(--bg-surface); border: 1px solid var(--line); border-radius: 14px; padding: 11px 4px; text-align: center; cursor: pointer; transition: 0.16s; }
-  .puesto-box:hover { border-color: var(--orange); }
-  .puesto-box.pendiente { border: 1.5px dashed var(--orange); background: #FFF6F2; }
-  .puesto-box.ocupado { background: var(--bg-onyx); border-color: var(--bg-onyx); color: #666; cursor: not-allowed; }
-
-  .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  @media (max-width: 720px) { .info-grid { grid-template-columns: 1fr; } }
-  .info-panel { background: var(--bg-surface); border: 1px solid var(--line); border-radius: 24px; padding: 24px; }
-  .info-panel.dark { background: var(--bg-onyx); color: #FFF; grid-column: 1 / -1; }
-  .info-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.5; margin-top: 12px; }
-  .info-list li { display: flex; gap: 10px; }
-  .info-list i { color: var(--orange); margin-top: 4px; }
-
-  .empty-state {
-    text-align: center; padding: 40px 20px; background: var(--bg-surface);
-    border: 1px solid var(--line); border-radius: 24px; color: var(--text-secondary); font-weight: 600;
-  }
-
-  .toast-pill {
-    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(80px);
-    background: var(--bg-onyx); color: #FFF; padding: 11px 20px; border-radius: 100px;
-    font-size: 12.5px; font-weight: 700; z-index: 15000; opacity: 0; pointer-events: none;
-    transition: all 0.3s var(--spring); display: flex; align-items: center; gap: 8px; white-space: nowrap;
-  }
-  .toast-pill.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-  .toast-pill i { color: var(--orange); }
-
-  .footer-clean {
-    border-top: 1px solid var(--line); background: var(--bg-surface);
-    padding: 28px 20px;
-  }
-  .footer-wrap {
-    max-width: var(--max-w); margin: 0 auto;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-  }
-  .social-pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--bg-canvas); border: 1px solid var(--line);
-    padding: 10px 16px; border-radius: 100px; text-decoration: none;
-    color: var(--text-primary); font-size: 12.5px; font-weight: 700; transition: 0.2s;
-  }
-  .social-pill:hover { border-color: var(--bg-onyx); }
 </style>
 </head>
 <body>
 
-<audio id="bgMusic" loop preload="auto"></audio>
-
-<div class="toast-pill" id="toastPill">
-  <i class="fa-solid fa-circle-check"></i> <span id="toastTxt">Agregado al carrito</span>
-</div>
-
-<!-- ================= BARRA EXPRESS SUPERIOR ================= -->
-<div class="express-bar">
-  <span class="express-tag">Despacho Hoy</span>
-  <span>Envíos nacionales por <b>Interrapidísimo</b> (corte 6:00 p.m.) · Domicilios Medellín hasta 10:00 p.m.</span>
-</div>
-
-<!-- ================= NAVBAR ISLA FLOTANTE ================= -->
-<header class="nav-shell">
-  <div class="nav-island">
-    <div class="brand-cluster">
-      <div class="brand-trigger" onclick="switchView('home')">
-        <img src="logo.png"
-             onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w400';}else{this.style.display='none';}"
-             class="brand-logo-img" alt="John Stiven">
-        <div class="brand-name">JOHN<span>STIVEN</span></div>
+<div class="wrap">
+  <header class="top-banner">
+    <div class="brand-row">
+      <div class="brand-logo">
+        <img src="logo.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w400';}else{this.style.display='none';}" alt="John Stiven">
       </div>
-      <button type="button" class="audio-dot-btn" id="musicToggleBtn" onclick="toggleBgMusic()" aria-label="Música">
-        <i class="fa-solid fa-music" id="musicPlayIcon"></i>
+      <div>
+        <div class="brand-name">John <em>Stiven</em> · Dinámica</div>
+        <div class="brand-sub">Tablero exclusivo · 50 puestos disponibles</div>
+      </div>
+    </div>
+
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" id="modePerf" onclick="switchMode('perfumes')">
+        <i class="fa-solid fa-droplet"></i> Perfumería
+      </button>
+      <button type="button" class="mode-btn" id="modeJoyas" onclick="switchMode('joyas')">
+        <i class="fa-solid fa-gem"></i> Oro Laminado 18k
       </button>
     </div>
+  </header>
 
-    <nav class="nav-menu">
-      <button type="button" class="nav-pill active" data-view="home" onclick="switchView('home')">Inicio</button>
-      <button type="button" class="nav-pill" data-view="joyeria" onclick="switchView('joyeria')">Oro Laminado 18k</button>
-      <button type="button" class="nav-pill" data-view="perfumes" onclick="switchView('perfumes')">Perfumería 100% Original</button>
-      <button type="button" class="nav-pill" data-view="sorteos" onclick="switchView('sorteos')">Dinámicas</button>
-      <button type="button" class="nav-pill" data-view="info" onclick="switchView('info')">Garantía y Envíos</button>
-    </nav>
+  <div class="layout">
+    <aside class="card" id="prizeCard"></aside>
 
-    <div class="nav-right">
-      <button type="button" class="btn-raffle-mini" onclick="switchView('sorteos')">
-        <i class="fa-solid fa-gift"></i> <span>Sorteo</span>
-      </button>
-      <button type="button" class="btn-cart-main" onclick="toggleCart(true)">
-        <i class="fa-solid fa-bag-shopping"></i>
-        <span>Carrito</span>
-        <span class="cart-bubble" id="headerCartCount">0</span>
-      </button>
-    </div>
-  </div>
+    <main class="card">
+      <div class="progress-card" id="progressCard"></div>
 
-  <div class="mobile-tabs-bar">
-    <button type="button" class="nav-pill active" data-view="home" onclick="switchView('home')">Inicio</button>
-    <button type="button" class="nav-pill" data-view="joyeria" onclick="switchView('joyeria')">Oro 18k</button>
-    <button type="button" class="nav-pill" data-view="perfumes" onclick="switchView('perfumes')">Perfumería</button>
-    <button type="button" class="nav-pill" data-view="sorteos" onclick="switchView('sorteos')">Dinámicas</button>
-    <button type="button" class="nav-pill" data-view="info" onclick="switchView('info')">Info</button>
-  </div>
-</header>
-
-<!-- ================= CONTENIDO PRINCIPAL ================= -->
-<main class="app-main">
-
-  <!-- 1. INICIO DIVIDIDO EN 2 OPCIONES -->
-  <section id="view-home" class="view-section active">
-    <div class="split-stage-wrap">
-      <div class="center-vs-badge">ELIGE TU <span>EXPERIENCIA</span></div>
-
-      <div class="split-hero">
-        <!-- OPCIÓN 1: ORO LAMINADO 18K -->
-        <div class="split-card split-oro" onclick="switchView('joyeria')">
-          <div class="split-head">
-            <span class="split-index"><i class="fa-solid fa-gem"></i> 01 · Joyería 18k</span>
-            <div class="split-arrow-circle"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-          </div>
-
-          <div class="split-vitrine">
-            <img id="heroImgOro" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" alt="Oro Laminado 18k">
-          </div>
-
-          <div class="split-body">
-            <div class="split-kicker">5 Años de Garantía Escrita</div>
-            <h1 class="split-heading">Oro Laminado 18k</h1>
-            <p class="split-copy">Cadenas, topos, dijes y combos con acabado de alta joyería listos para envío o domicilio.</p>
-            <div class="split-btn-pill">Explorar Oro 18k <i class="fa-solid fa-arrow-right"></i></div>
-          </div>
+      <div class="controls-bar">
+        <div class="filters">
+          <button type="button" class="f-btn active" onclick="setStatusFilter('all', this)">Todos (50)</button>
+          <button type="button" class="f-btn" onclick="setStatusFilter('libre', this)">Libres</button>
+          <button type="button" class="f-btn" onclick="setStatusFilter('pendiente', this)">Pendientes</button>
+          <button type="button" class="f-btn" onclick="setStatusFilter('ocupado', this)">Vendidos</button>
         </div>
-
-        <!-- OPCIÓN 2: PERFUMERÍA 100% ORIGINAL -->
-        <div class="split-card split-perfume" onclick="switchView('perfumes')">
-          <div class="split-head">
-            <span class="split-index"><i class="fa-solid fa-droplet"></i> 02 · +1.500 Referencias</span>
-            <div class="split-arrow-circle"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-          </div>
-
-          <div class="split-vitrine">
-            <img id="heroImgPerfume" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80" alt="Perfumería 100% Original">
-          </div>
-
-          <div class="split-body">
-            <div class="split-kicker">Autenticidad Garantizada</div>
-            <h2 class="split-heading">Perfumería 100% Original</h2>
-            <p class="split-copy">Árabes, diseñador y nicho con entrega inmediata en Medellín y envíos por Interrapidísimo.</p>
-            <div class="split-btn-pill">Explorar Perfumería <i class="fa-solid fa-arrow-right"></i></div>
-          </div>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass" style="color:var(--muted);"></i>
+          <input type="text" id="slotSearch" placeholder="Buscar puesto #1 - #50..." oninput="renderBoard()">
         </div>
       </div>
-    </div>
 
-    <!-- DOCK LOGÍSTICO INFERIOR -->
-    <div class="service-dock">
-      <div class="dock-card">
-        <div class="dock-icon"><i class="fa-solid fa-truck-fast"></i></div>
-        <div>
-          <div class="dock-title">Todo Envío por Interrapidísimo</div>
-          <div class="dock-desc">Despacho el mismo día pidiendo antes de las 6:00 p.m.</div>
-        </div>
+      <div class="grid-50" id="slotsGrid"></div>
+
+      <div class="legend">
+        <span><i style="background:var(--ok);"></i>Libre</span>
+        <span><i style="background:var(--pend);"></i>Pendiente</span>
+        <span><i style="background:var(--forest);"></i>Vendido</span>
       </div>
-      <div class="dock-card">
-        <div class="dock-icon"><i class="fa-solid fa-motorcycle"></i></div>
-        <div>
-          <div class="dock-title">Domicilios en Medellín</div>
-          <div class="dock-desc">Rutas rápidas hasta las 10:00 p.m. o recogida personal.</div>
-        </div>
-      </div>
-      <div class="dock-card clickable" onclick="openComboModal('combo-mixto')">
-        <div class="dock-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-        <div>
-          <div class="dock-title">Arma tu Combo: Perfume + Cadena</div>
-          <div class="dock-desc">Personaliza tu dúo favorito y agrégalo al carrito →</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- COMBOS DESTACADOS DEL GOOGLE SHEET (SI EXISTEN) -->
-    <div class="home-combos-wrap" id="homeCombosSection">
-      <div style="display:flex; justify-content:space-between; align-items:baseline;">
-        <h3 style="font-size:20px; font-weight:700;">Combos Recomendados</h3>
-        <span style="font-size:12px; color:var(--text-secondary); font-weight:600;">Listos para pedir</span>
-      </div>
-      <div class="home-combos-grid" id="grid-home-combos"></div>
-    </div>
-  </section>
-
-  <!-- 2. ORO LAMINADO 18K (CARRUSEL 3D CON TARJETA CENTRAL GIGANTE) -->
-  <section id="view-joyeria" class="view-section">
-    <div class="section-bar">
-      <div>
-        <button type="button" class="btn-back-home" onclick="switchView('home')"><i class="fa-solid fa-arrow-left"></i> Cambiar línea</button>
-        <h2 class="section-h1">Oro Laminado <span>18k</span></h2>
-      </div>
-    </div>
-
-    <div class="combos-strip">
-      <button type="button" class="combo-chip-btn" onclick="openComboModal('cadena-dije')"><i class="fa-solid fa-layer-group"></i> Armar Cadena + Dije</button>
-      <button type="button" class="combo-chip-btn" onclick="openComboModal('cadena-aretes')"><i class="fa-solid fa-layer-group"></i> Armar Cadena + Aretes</button>
-      <button type="button" class="combo-chip-btn" onclick="openComboModal('completo')"><i class="fa-solid fa-crown"></i> Combo 3 Piezas</button>
-      <button type="button" class="combo-chip-btn" onclick="openComboModal('combo-mixto')"><i class="fa-solid fa-fire"></i> Perfume + Cadena</button>
-    </div>
-
-    <div class="filter-search-bar">
-      <div class="cat-chips" id="joyasQuickFilters">
-        <button type="button" class="cat-chip active" onclick="setJoyaFilter('todos', this)">Todos <span id="count-todos">0</span></button>
-        <button type="button" class="cat-chip" onclick="setJoyaFilter('cadenas', this)">Cadenas <span id="count-cadenas">0</span></button>
-        <button type="button" class="cat-chip" onclick="setJoyaFilter('topos', this)">Topos <span id="count-topos">0</span></button>
-        <button type="button" class="cat-chip" onclick="setJoyaFilter('dijes', this)">Dijes <span id="count-dijes">0</span></button>
-      </div>
-
-      <div class="search-and-mode">
-        <div class="pill-search">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="search-joyas-catalogo" placeholder="Buscar joya..." oninput="filtrarCatalogo('joyas-catalogo')">
-          <button type="button" class="clear-x" id="clear-joyas-catalogo" onclick="limpiarBusqueda('joyas-catalogo')"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="mode-switch">
-          <button type="button" class="mode-btn active" id="mode-3d-joyas" onclick="setViewFormat('joyas-catalogo', '3d')">Carrusel</button>
-          <button type="button" class="mode-btn" id="mode-grid-joyas" onclick="setViewFormat('joyas-catalogo', 'grid')">Cuadrícula</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ESCENARIO 3D JOYAS -->
-    <div class="stage-3d-section" id="stageWrap-joyas-catalogo">
-      <button type="button" class="stage-nav-btn prev" onclick="stepStage('joyas-catalogo', -1)" aria-label="Anterior"><i class="fa-solid fa-arrow-left"></i></button>
-      <div class="stage-3d-viewport" id="viewport-joyas-catalogo"></div>
-      <button type="button" class="stage-nav-btn next" onclick="stepStage('joyas-catalogo', 1)" aria-label="Siguiente"><i class="fa-solid fa-arrow-right"></i></button>
-
-      <div class="stage-footer-bar">
-        <div class="stage-counter" id="counter-joyas-catalogo"><span>0</span> / 0</div>
-        <div class="stage-hint">Toca las tarjetas de los lados o desliza para girar el carrusel</div>
-      </div>
-    </div>
-
-    <div id="grid-joyas-catalogo" class="catalog-grid"></div>
-  </section>
-
-  <!-- 3. PERFUMERÍA 100% ORIGINAL (CARRUSEL 3D CON TARJETA CENTRAL GIGANTE) -->
-  <section id="view-perfumes" class="view-section">
-    <div class="section-bar">
-      <div>
-        <button type="button" class="btn-back-home" onclick="switchView('home')"><i class="fa-solid fa-arrow-left"></i> Cambiar línea</button>
-        <h2 class="section-h1">Perfumería <span>100% Original</span></h2>
-      </div>
-      <button type="button" class="combo-chip-btn" onclick="openWhatsApp('Hola John, quiero cotizar mejores precios por envío Interrapidísimo:\n- ')">
-        <i class="fa-brands fa-whatsapp" style="color:#25D366; font-size:15px;"></i> Cotizar entre +1.500 referencias
-      </button>
-    </div>
-
-    <div class="filter-search-bar">
-      <div style="font-size:12.5px; color:var(--text-secondary); font-weight:600;">
-        <i class="fa-solid fa-bolt" style="color:var(--orange);"></i> Entrega inmediata en Medellín · Mejores precios exclusivos por envío <b>Interrapidísimo</b>.
-      </div>
-
-      <div class="search-and-mode">
-        <div class="pill-search">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="search-perfumes-inmediata" placeholder="Buscar perfume..." oninput="filtrarCatalogo('perfumes-inmediata')">
-          <button type="button" class="clear-x" id="clear-perfumes-inmediata" onclick="limpiarBusqueda('perfumes-inmediata')"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="mode-switch">
-          <button type="button" class="mode-btn active" id="mode-3d-perfumes" onclick="setViewFormat('perfumes-inmediata', '3d')">Carrusel</button>
-          <button type="button" class="mode-btn" id="mode-grid-perfumes" onclick="setViewFormat('perfumes-inmediata', 'grid')">Cuadrícula</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ESCENARIO 3D PERFUMES -->
-    <div class="stage-3d-section" id="stageWrap-perfumes-inmediata">
-      <button type="button" class="stage-nav-btn prev" onclick="stepStage('perfumes-inmediata', -1)" aria-label="Anterior"><i class="fa-solid fa-arrow-left"></i></button>
-      <div class="stage-3d-viewport" id="viewport-perfumes-inmediata"></div>
-      <button type="button" class="stage-nav-btn next" onclick="stepStage('perfumes-inmediata', 1)" aria-label="Siguiente"><i class="fa-solid fa-arrow-right"></i></button>
-
-      <div class="stage-footer-bar">
-        <div class="stage-counter" id="counter-perfumes-inmediata"><span>0</span> / 0</div>
-        <div class="stage-hint">Toca cualquier perfume lateral o desliza para centrarlo en grande</div>
-      </div>
-    </div>
-
-    <div id="grid-perfumes-inmediata" class="catalog-grid"></div>
-  </section>
-
-  <!-- 4. DINÁMICAS -->
-  <section id="view-sorteos" class="view-section">
-    <div class="section-bar">
-      <div>
-        <button type="button" class="btn-back-home" onclick="switchView('home')"><i class="fa-solid fa-arrow-left"></i> Volver al Inicio</button>
-        <h2 class="section-h1">Dinámicas <span>Activas</span></h2>
-      </div>
-    </div>
-
-    <div style="display:flex; gap:8px; margin-bottom:18px;">
-      <button type="button" class="cat-chip active" id="seg-perfumes" onclick="switchSorteoType('perfumes')"><i class="fa-solid fa-droplet"></i> Perfumería</button>
-      <button type="button" class="cat-chip" id="seg-joyas" onclick="switchSorteoType('joyas')"><i class="fa-solid fa-gem"></i> Oro Laminado 18k</button>
-    </div>
-
-    <div id="board-dinamica-perfumes"></div>
-    <div id="board-dinamica-joyas" style="display:none;"></div>
-  </section>
-
-  <!-- 5. INFORMACIÓN Y GARANTÍA -->
-  <section id="view-info" class="view-section">
-    <div class="section-bar">
-      <div>
-        <button type="button" class="btn-back-home" onclick="switchView('home')"><i class="fa-solid fa-arrow-left"></i> Volver al Inicio</button>
-        <h2 class="section-h1">Envíos, Domicilios y <span>Garantía</span></h2>
-      </div>
-    </div>
-
-    <div class="info-grid">
-      <div class="info-panel dark">
-        <h3 style="font-size:19px;"><i class="fa-solid fa-award" style="color:var(--orange); margin-right:8px;"></i> Garantía Oro Laminado 18k · 5 Años</h3>
-        <ul class="info-list">
-          <li><i class="fa-solid fa-check"></i><span><b>Cubre:</b> Cambio de color anormal, imperfectos de fábrica, broches o caída de circones sin golpes.</span></li>
-          <li><i class="fa-solid fa-xmark"></i><span><b>No cubre:</b> Golpes, tirones, cadenas reventadas, químicos directos o arreglos externos.</span></li>
-          <li><i class="fa-solid fa-sparkles"></i><span><b>Cuidado:</b> Aplica perfume 5 minutos antes de ponerte la joya y guárdala por separado.</span></li>
-        </ul>
-      </div>
-      <div class="info-panel">
-        <h3 style="font-size:18px;"><i class="fa-solid fa-truck-fast" style="color:var(--orange); margin-right:8px;"></i> Envíos por Interrapidísimo</h3>
-        <ul class="info-list">
-          <li><i class="fa-solid fa-circle"></i><span>Todo pedido de envío se despacha por <b>Interrapidísimo</b> (pedidos antes de las 6:00 p.m. salen el mismo día).</span></li>
-          <li><i class="fa-solid fa-circle"></i><span>Los precios especiales de cotización en perfumería aplican únicamente por envío Interrapidísimo.</span></li>
-        </ul>
-      </div>
-      <div class="info-panel">
-        <h3 style="font-size:18px;"><i class="fa-solid fa-motorcycle" style="color:var(--orange); margin-right:8px;"></i> Domicilios en Medellín</h3>
-        <ul class="info-list">
-          <li><i class="fa-solid fa-circle"></i><span>Entregas hasta las <b>10:00 p.m.</b> o recogida personal coordinando por WhatsApp.</span></li>
-          <li><i class="fa-solid fa-circle"></i><span>En Oro Laminado 18k los domicilios tienen costo adicional según zona.</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- ================= DRAWER DEL CARRITO ================= -->
-<div class="drawer-backdrop" id="cartOverlay" onclick="if(event.target===this)toggleCart(false)">
-  <div class="cart-panel">
-    <div class="cp-header">
-      <div>
-        <h3>Tu Pedido</h3>
-        <p style="font-size:12px; color:var(--text-secondary); font-weight:600;">Elige abajo si es para envío o domicilio</p>
-      </div>
-      <button type="button" class="cp-close" onclick="toggleCart(false)"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-
-    <div class="cp-body">
-      <div id="cartItemsList" class="cp-list"></div>
-
-      <div class="delivery-box" id="deliveryBox" style="display:none;">
-        <div class="db-title"><i class="fa-solid fa-location-dot"></i> Selecciona modalidad de entrega</div>
-        <div class="db-options">
-          <button type="button" class="db-opt selected" id="btnModeEnvio" onclick="setDelivery('envio')">
-            <i class="fa-solid fa-box-open"></i>
-            <strong>Por Envío</strong>
-            <small>Interrapidísimo</small>
-          </button>
-          <button type="button" class="db-opt" id="btnModeDomicilio" onclick="setDelivery('domicilio')">
-            <i class="fa-solid fa-motorcycle"></i>
-            <strong>Para Domicilio</strong>
-            <small>Medellín</small>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="cp-footer" id="cartFooter" style="display:none;">
-      <button type="button" class="btn-order-submit" onclick="openPriorityPreview()">
-        <i class="fa-brands fa-whatsapp" style="font-size:17px;"></i> REALIZAR PEDIDO
-      </button>
-    </div>
+    </main>
   </div>
 </div>
 
-<!-- ================= MODAL MENSAJE PREVIO ANTES DE ABRIR WHATSAPP ================= -->
-<div class="priority-modal-bg" id="priorityModal" onclick="if(event.target===this)closePriorityPreview()">
-  <div class="priority-card">
-    <div class="pri-chip"><i class="fa-solid fa-bolt"></i> Atención Prioritaria</div>
-    <h3 style="font-size:21px; font-weight:700; letter-spacing:-0.5px;">Antes de ir a WhatsApp</h3>
-    <p style="font-size:12.5px; color:var(--text-secondary); margin-top:3px; font-weight:600;">Ten listos estos datos en el chat para despachar tu pedido más rápido:</p>
-
-    <div class="pri-msg-frame" id="priorityMsgText"></div>
-
-    <button type="button" class="btn-wa-confirm" onclick="launchWhatsAppOrder()">
-      <i class="fa-brands fa-whatsapp" style="font-size:18px;"></i> Continuar a WhatsApp
+<div class="modal-bg" id="reserveModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-card">
+    <div class="premio-tag" style="margin:0 auto 8px;"><i class="fa-solid fa-ticket"></i> Separar Puesto</div>
+    <h3 class="premio-title" id="modalTitle">Puesto #1</h3>
+    <div class="modal-msg" id="modalMsg"></div>
+    <button type="button" class="btn-wa" id="modalWaBtn">
+      <i class="fa-brands fa-whatsapp" style="font-size:17px;"></i> Enviar a WhatsApp
     </button>
-    <button type="button" class="btn-pri-cancel" onclick="closePriorityPreview()">Volver al carrito</button>
+    <button type="button" class="btn-cancel" onclick="closeModal()">Cancelar</button>
   </div>
 </div>
-
-<!-- ================= BOTÓN FLOTANTE CARRITO ================= -->
-<div class="float-bag" id="floatBag" onclick="toggleCart(true)">
-  <i class="fa-solid fa-bag-shopping" style="color:var(--orange);"></i>
-  <span style="font-size:12.5px; font-weight:800;"><span id="floatBagCount">0</span> en tu carrito</span>
-  <span style="background:var(--orange); padding:3px 10px; border-radius:100px; font-size:11px; font-weight:800;">PEDIR</span>
-</div>
-
-<!-- ================= MODAL ARMADOR DE COMBOS ================= -->
-<div class="modal-layer" id="comboModalOverlay" onclick="if(event.target===this)closeComboModal()">
-  <div class="combo-box">
-    <div class="cb-head">
-      <div>
-        <h3 id="comboModalTitle" style="font-size:18px;">Arma tu Combo</h3>
-        <p id="comboModalSub" style="font-size:12px; color:var(--text-secondary); font-weight:600;">Elige cada pieza</p>
-      </div>
-      <button type="button" class="cp-close" onclick="closeComboModal()"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <div class="cb-steps" id="comboStepsBar"></div>
-    <div class="cb-body">
-      <div class="pill-search" style="width:100%; margin-bottom:14px;">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="comboSearchInput" placeholder="Buscar referencia..." oninput="renderComboStepItems()">
-      </div>
-      <div class="cb-grid" id="comboItemsGrid"></div>
-    </div>
-    <div class="cb-foot">
-      <div id="comboProgressTxt" style="font-size:12.5px; font-weight:700;">Selecciona tus piezas</div>
-      <button type="button" class="btn-cart-main" id="comboSendBtn" onclick="addComboToCart()" disabled>
-        <i class="fa-solid fa-plus"></i> Agregar Combo al Carrito
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- ================= MODAL ZOOM HD ================= -->
-<div class="modal-layer" id="zoomModalOverlay" onclick="if(event.target===this)closeZoomModal()">
-  <div class="zoom-box">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span style="font-size:11.5px; font-weight:700; color:var(--text-secondary);"><i class="fa-solid fa-magnifying-glass-plus" style="color:var(--orange);"></i> Doble toque o arrastra</span>
-      <button type="button" class="cp-close" onclick="closeZoomModal()"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <div class="zoom-stage" id="zoomStage">
-      <img id="zoomModalImg" class="zoom-img" src="" alt="Zoom HD">
-    </div>
-    <div class="zoom-ctrls">
-      <button type="button" class="z-btn" onclick="stepZoom(-1)"><i class="fa-solid fa-minus"></i></button>
-      <span id="zoomLevelText" style="font-size:12px; font-weight:800; min-width:50px; text-align:center;">100%</span>
-      <button type="button" class="z-btn" onclick="stepZoom(1)"><i class="fa-solid fa-plus"></i> Zoom</button>
-      <button type="button" class="z-btn" onclick="resetZoom()"><i class="fa-solid fa-rotate-left"></i></button>
-    </div>
-    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-      <strong id="zoomModalTitle" style="font-size:13.5px;"></strong>
-      <button type="button" class="btn-cart-main" onclick="addZoomItemToCart()"><i class="fa-solid fa-plus"></i> Al Carrito</button>
-    </div>
-  </div>
-</div>
-
-<!-- ================= FOOTER ================= -->
-<footer class="footer-clean">
-  <div class="footer-wrap">
-    <div>
-      <div class="brand-name" style="cursor:pointer;" onclick="switchView('home')">JOHN<span>STIVEN</span></div>
-      <p style="font-size:12.5px; color:var(--text-secondary); margin-top:4px; font-weight:600;">Medellín, Colombia · Envíos Nacionales por Interrapidísimo</p>
-    </div>
-    <div style="display:flex; gap:10px; flex-wrap:wrap;">
-      <a href="https://wa.me/573245706274?text=Hola,%20agr%C3%A9game%20para%20ver%20los%20estados" class="social-pill" target="_blank">
-        <i class="fa-brands fa-whatsapp" style="color:#25D366; font-size:16px;"></i> Estados de WhatsApp
-      </a>
-      <a href="https://www.tiktok.com/@soyjohnstiven" class="social-pill" target="_blank">
-        <i class="fa-brands fa-tiktok"></i> @soyjohnstiven
-      </a>
-    </div>
-  </div>
-</footer>
 
 <script>
+  const TOTAL_SLOTS = 50;
   const PHONE = "573245706274";
   const DEF_IMG = 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80';
 
   const SHEET_PUB_BASE = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQlEU_5RcCDy9eUMUupjhGSTr1AwbN7ZxUTQOb9IiDZH8rbxayJ-o17nEXxGGwi7rgmUpCOoc9DlMel/pub';
-  const URL_PERFUMES_INM = `${SHEET_PUB_BASE}?gid=0&single=true&output=csv`;
-  const URL_PERFUMES_SORTEOS = `${SHEET_PUB_BASE}?gid=1378134320&single=true&output=csv`;
-  const URL_JOYAS_CAT = `${SHEET_PUB_BASE}?gid=1835000586&single=true&output=csv`;
-  const URL_JOYAS_SORTEOS = `${SHEET_PUB_BASE}?gid=1408527128&single=true&output=csv`;
-
-  let globalData = { 'perfumes-inmediata': [], 'joyas-catalogo': [] };
-  let stageItems = { 'perfumes-inmediata': [], 'joyas-catalogo': [] };
-  let stageIndex = { 'perfumes-inmediata': 0, 'joyas-catalogo': 0 };
-  let activeJoyaFilter = 'todos';
-
-  // ================= CARRITO Y MENSAJE DE PRIORIDAD =================
-  let cart = JSON.parse(localStorage.getItem('js_cart_v3') || '[]');
-  let deliveryType = 'envio'; // 'envio' | 'domicilio'
-
-  function saveCart() {
-    try { localStorage.setItem('js_cart_v3', JSON.stringify(cart)); } catch (e) {}
-    const qty = cart.reduce((sum, i) => sum + i.qty, 0);
-    document.getElementById('headerCartCount').textContent = qty;
-    document.getElementById('floatBagCount').textContent = qty;
-    document.getElementById('floatBag').classList.toggle('visible', qty > 0);
-  }
-
-  function showToast(txt) {
-    const el = document.getElementById('toastPill');
-    document.getElementById('toastTxt').textContent = txt;
-    el.classList.add('show');
-    clearTimeout(window._tTimer);
-    window._tTimer = setTimeout(() => el.classList.remove('show'), 2100);
-  }
-
-  function addToCart(nombre, foto, estado, openDrawerNow = false) {
-    const found = cart.find(i => i.nombre === nombre);
-    if (found) found.qty += 1;
-    else cart.push({ nombre, foto: foto || DEF_IMG, estado: estado || 'Disponible', qty: 1 });
-    saveCart();
-    renderCart();
-    if (openDrawerNow) toggleCart(true);
-    else showToast(`Agregado: ${splitJoyaTitle(nombre).title}`);
-  }
-
-  function updateQty(idx, delta) {
-    if (!cart[idx]) return;
-    cart[idx].qty += delta;
-    if (cart[idx].qty <= 0) cart.splice(idx, 1);
-    saveCart();
-    renderCart();
-  }
-
-  function toggleCart(open) {
-    if (open) renderCart();
-    document.getElementById('cartOverlay').classList.toggle('active', open);
-    document.body.classList.toggle('modal-open', open);
-  }
-
-  function setDelivery(mode) {
-    deliveryType = mode;
-    document.getElementById('btnModeEnvio').classList.toggle('selected', mode === 'envio');
-    document.getElementById('btnModeDomicilio').classList.toggle('selected', mode === 'domicilio');
-  }
-
-  function renderCart() {
-    const listEl = document.getElementById('cartItemsList');
-    const delBox = document.getElementById('deliveryBox');
-    const foot = document.getElementById('cartFooter');
-
-    if (cart.length === 0) {
-      listEl.innerHTML = `<div class="empty-state" style="margin-top:24px;">Tu carrito está vacío.<br>Selecciona productos del carrusel para comenzar.</div>`;
-      delBox.style.display = 'none';
-      foot.style.display = 'none';
-      return;
-    }
-
-    delBox.style.display = 'block';
-    foot.style.display = 'block';
-
-    listEl.innerHTML = cart.map((item, idx) => `
-      <div class="cp-item">
-        <img src="${esc(item.foto)}" onerror="this.src='${DEF_IMG}'" alt="${esc(item.nombre)}">
-        <div class="cp-info">
-          <div class="cp-name">${esc(item.nombre)}</div>
-          <div class="cp-meta">${esc(item.estado)}</div>
-        </div>
-        <div class="cp-qty">
-          <button type="button" onclick="updateQty(${idx}, -1)">−</button>
-          <span>${item.qty}</span>
-          <button type="button" onclick="updateQty(${idx}, 1)">+</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function buildPriorityPreviewText() {
-    if (deliveryType === 'envio') {
-      return `HOLA, para darle prioridad a tu pedido, envíame tus datos:\n\nPor envío:\n- Nombre:\n- Cédula:\n- Celular:\n- Ciudad:\n- Dirección:\n- Barrio:\n• Todo se envía por Interrapidísimo.`;
-    }
-    return `HOLA, para darle prioridad a tu pedido, envíame tus datos:\n\nPara domicilio:\n- ¿Quién recibe?:\n- Dirección:\n- Barrio:\n- Celular:`;
-  }
-
-  function openPriorityPreview() {
-    if (cart.length === 0) return;
-    document.getElementById('priorityMsgText').textContent = buildPriorityPreviewText();
-    document.getElementById('priorityModal').classList.add('active');
-  }
-
-  function closePriorityPreview() {
-    document.getElementById('priorityModal').classList.remove('active');
-  }
-
-  function launchWhatsAppOrder() {
-    const prodLines = cart.map(i => `• ${i.qty}x ${i.nombre}`).join('\n');
-    const datosTxt = deliveryType === 'envio'
-      ? `HOLA, para darle prioridad a mi pedido, envío mis datos (Envío por Interrapidísimo):\n- Nombre: \n- Cédula: \n- Celular: \n- Ciudad: \n- Dirección: \n- Barrio: `
-      : `HOLA, para darle prioridad a mi pedido, envío mis datos (Para Domicilio):\n- ¿Quién recibe?: \n- Dirección: \n- Barrio: \n- Celular: `;
-
-    const msg = `Hola John, quiero realizar este pedido:\n${prodLines}\n\n${datosTxt}`;
-    closePriorityPreview();
-    toggleCart(false);
-    openWhatsApp(msg);
-  }
-
-  // ================= NAVEGACIÓN DE VISTAS =================
-  function openWhatsApp(msg) {
-    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
-  }
-
-  function switchView(viewName) {
-    document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.nav-pill').forEach(b => {
-      b.classList.toggle('active', b.getAttribute('data-view') === viewName);
-    });
-    const target = document.getElementById('view-' + viewName);
-    if (target) target.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    if (viewName === 'sorteos' && typeof confetti === 'function') {
-      confetti({ particleCount: 65, spread: 60, origin: { y: 0.6 }, colors: ['#FF5500', '#0A0A0D', '#D4A853'] });
-    }
-  }
-
-  function setViewFormat(dataKey, format) {
-    const isJoyas = dataKey === 'joyas-catalogo';
-    document.getElementById(isJoyas ? 'mode-3d-joyas' : 'mode-3d-perfumes').classList.toggle('active', format === '3d');
-    document.getElementById(isJoyas ? 'mode-grid-joyas' : 'mode-grid-perfumes').classList.toggle('active', format === 'grid');
-    document.getElementById('stageWrap-' + dataKey).style.display = format === '3d' ? 'block' : 'none';
-    document.getElementById('grid-' + dataKey).classList.toggle('visible', format === 'grid');
-  }
-
-  // ================= CARRUSEL 3D REAL (TRANSICIÓN SUAVE DE TARJETAS) =================
-  function mountStageCards(dataKey) {
-    const viewport = document.getElementById('viewport-' + dataKey);
-    const grid = document.getElementById('grid-' + dataKey);
-    const list = stageItems[dataKey] || [];
-    const isJoyas = dataKey === 'joyas-catalogo';
-
-    if (list.length === 0) {
-      const term = document.getElementById('search-' + dataKey)?.value.trim() || '';
-      const askWa = (!isJoyas && term)
-        ? `<div style="margin-top:14px;"><button type="button" class="btn-cart-main" onclick="openWhatsApp('Hola John, busqué el perfume \\'${esc(term)}\\' y quiero saber si está disponible.')"><i class="fa-brands fa-whatsapp"></i> Preguntar por "${esc(term)}" en WhatsApp</button></div>`
-        : '';
-      viewport.innerHTML = `<div class="empty-state">No encontramos resultados para tu búsqueda.${askWa}</div>`;
-      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No encontramos resultados.${askWa}</div>`;
-      document.getElementById('counter-' + dataKey).innerHTML = `<span>0</span> / 0`;
-      return;
-    }
-
-    viewport.innerHTML = list.map((p, i) => {
-      const isAgotado = p.estado.toLowerCase().includes('agotad');
-      const info = isJoyas ? splitJoyaTitle(p.nombre) : { title: p.nombre, subtitle: 'Perfumería 100% Original' };
-      return `
-        <article class="stage-card" data-idx="${i}" data-pos="far-right" onclick="handleStageCardClick('${dataKey}', ${i})">
-          <div class="sc-img-box">
-            <span class="sc-featured-tag">${isAgotado ? 'Agotado' : 'Seleccionado'}</span>
-            <img data-src="${esc(p.fotoHD || p.foto)}" data-fallback="${esc(p.foto)}" alt="${esc(p.nombre)}">
-            <button type="button" class="sc-zoom-badge"
-                    data-img="${esc(p.foto)}" data-img-hd="${esc(p.fotoHD)}" data-title="${esc(p.nombre)}" data-estado="${esc(p.estado)}"
-                    onclick="event.stopPropagation(); openZoomModal(this)">
-              <i class="fa-solid fa-expand"></i> Zoom HD
-            </button>
-          </div>
-          <h3 class="sc-title">${esc(info.title)}</h3>
-          <div class="sc-sub">${esc(info.subtitle || (isJoyas ? 'Oro Laminado 18k · 5 Años Garantía' : 'Fragancia Original'))}</div>
-          <div class="sc-status">${esc(p.estado || 'Disponible')}</div>
-          <div class="sc-actions" onclick="event.stopPropagation()">
-            ${isAgotado ? `
-              <button type="button" class="btn-sc-add" disabled style="opacity:0.4; cursor:not-allowed;">Llega Pronto</button>
-            ` : `
-              <button type="button" class="btn-sc-add"
-                      data-name="${esc(p.nombre)}" data-foto="${esc(p.foto)}" data-estado="${esc(p.estado)}"
-                      onclick="addToCart(this.dataset.name, this.dataset.foto, this.dataset.estado, false)">
-                <i class="fa-solid fa-bag-shopping"></i> Agregar al Carrito
-              </button>
-              <button type="button" class="btn-sc-now"
-                      data-name="${esc(p.nombre)}" data-foto="${esc(p.foto)}" data-estado="${esc(p.estado)}"
-                      onclick="addToCart(this.dataset.name, this.dataset.foto, this.dataset.estado, true)">
-                Pedir
-              </button>
-            `}
-          </div>
-        </article>
-      `;
-    }).join('');
-
-    grid.innerHTML = list.map((p, i) => {
-      const isAgotado = p.estado.toLowerCase().includes('agotad');
-      const info = isJoyas ? splitJoyaTitle(p.nombre) : { title: p.nombre, subtitle: '' };
-      return `
-        <div class="grid-card">
-          <div class="gc-img" onclick="setViewFormat('${dataKey}', '3d'); goToStageIndex('${dataKey}', ${i}); window.scrollTo({top:100, behavior:'smooth'});">
-            <img src="${esc(p.foto)}" onerror="this.src='${DEF_IMG}'" loading="lazy" alt="${esc(p.nombre)}">
-          </div>
-          <div class="gc-title">${esc(info.title)}</div>
-          ${info.subtitle ? `<div class="gc-sub">${esc(info.subtitle)}</div>` : ''}
-          <div class="gc-price">${esc(p.estado)}</div>
-          <button type="button" class="gc-btn" ${isAgotado ? 'disabled style="opacity:0.4;"' : `data-name="${esc(p.nombre)}" data-foto="${esc(p.foto)}" data-estado="${esc(p.estado)}" onclick="addToCart(this.dataset.name, this.dataset.foto, this.dataset.estado, false)"`}>
-            ${isAgotado ? 'Agotado' : '+ Agregar al Carrito'}
-          </button>
-        </div>
-      `;
-    }).join('');
-
-    updateStagePositions(dataKey);
-  }
-
-  function updateStagePositions(dataKey) {
-    const viewport = document.getElementById('viewport-' + dataKey);
-    const list = stageItems[dataKey] || [];
-    const N = list.length;
-    if (!viewport || N === 0) return;
-
-    const active = stageIndex[dataKey];
-    const cards = viewport.querySelectorAll('.stage-card');
-
-    cards.forEach((card, i) => {
-      let diff = i - active;
-      if (N >= 6) {
-        if (diff > N / 2) diff -= N;
-        if (diff < -N / 2) diff += N;
-      }
-
-      let pos = 'far-right';
-      if (diff === 0) pos = '0';
-      else if (diff === -1) pos = '-1';
-      else if (diff === 1) pos = '1';
-      else if (diff === -2) pos = '-2';
-      else if (diff === 2) pos = '2';
-      else if (diff < -2) pos = 'far-left';
-      else pos = 'far-right';
-
-      card.setAttribute('data-pos', pos);
-
-      if (Math.abs(diff) <= 3) {
-        const img = card.querySelector('img');
-        if (img && !img.getAttribute('src')) {
-          const hd = img.getAttribute('data-src');
-          const fb = img.getAttribute('data-fallback');
-          img.onerror = function() { this.src = this.src !== fb ? fb : DEF_IMG; };
-          img.src = diff === 0 ? hd : fb;
-        }
-      }
-    });
-
-    document.getElementById('counter-' + dataKey).innerHTML = `<span>${active + 1}</span> / ${N}`;
-  }
-
-  function handleStageCardClick(dataKey, idx) {
-    if (stageIndex[dataKey] !== idx) {
-      goToStageIndex(dataKey, idx);
-    }
-  }
-
-  function goToStageIndex(dataKey, idx) {
-    const N = (stageItems[dataKey] || []).length;
-    if (N === 0) return;
-    stageIndex[dataKey] = ((idx % N) + N) % N;
-    updateStagePositions(dataKey);
-  }
-
-  function stepStage(dataKey, dir) {
-    goToStageIndex(dataKey, stageIndex[dataKey] + dir);
-  }
-
-  function attachStageGestures(dataKey) {
-    const el = document.getElementById('viewport-' + dataKey);
-    if (!el) return;
-    let startX = 0, startY = 0, dragging = false;
-
-    el.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      dragging = true;
-    }, { passive: true });
-
-    el.addEventListener('touchend', (e) => {
-      if (!dragging) return;
-      dragging = false;
-      const dx = e.changedTouches[0].clientX - startX;
-      const dy = e.changedTouches[0].clientY - startY;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-        stepStage(dataKey, dx < 0 ? 1 : -1);
-      }
-    }, { passive: true });
-  }
-
-  // ================= FILTROS Y TEXTO =================
-  function splitJoyaTitle(rawName) {
-    let title = String(rawName || '').trim();
-    let details = [];
-    title = title.replace(/\(([^)]+)\)/g, (_, inside) => { if (inside.trim()) details.push(inside.trim()); return ''; });
-    title = title.replace(/\b\d+(?:[.,]\d+)?\s*(?:cm|mm)\b/gi, (m) => { details.push(m.trim()); return ''; });
-    const colorRegex = /(?:[-/|,]\s*|\b)(dorado|plateado|oro rosa|tricolor|blanco|negro|azul|verde|rojo|esmeralda|rosado|morado|tornasol|fucsia|turquesa)\b/gi;
-    title = title.replace(colorRegex, (_, c) => { details.push(c.charAt(0).toUpperCase() + c.slice(1).toLowerCase()); return ''; });
-    title = title.replace(/[\s\-/|]+$/g, '').replace(/\s{2,}/g, ' ').trim();
-    return { title: title || rawName, subtitle: details.join(' · ') };
-  }
-
-  function matchesJoyaCategory(nombre, filterKey) {
-    if (filterKey === 'todos') return true;
-    const n = normalizeText(nombre);
-    if (filterKey === 'cadenas') return n.includes('cadena');
-    if (filterKey === 'topos') return n.includes('topo') || n.includes('arete');
-    if (filterKey === 'dijes') return n.includes('dije');
-    return true;
-  }
-
-  function updateJoyaFilterCounts(lista) {
-    document.getElementById('count-todos').textContent = lista.length;
-    document.getElementById('count-cadenas').textContent = lista.filter(p => matchesJoyaCategory(p.nombre, 'cadenas')).length;
-    document.getElementById('count-topos').textContent = lista.filter(p => matchesJoyaCategory(p.nombre, 'topos')).length;
-    document.getElementById('count-dijes').textContent = lista.filter(p => matchesJoyaCategory(p.nombre, 'dijes')).length;
-  }
-
-  function setJoyaFilter(filterKey, btnEl) {
-    activeJoyaFilter = filterKey;
-    document.querySelectorAll('#joyasQuickFilters .cat-chip').forEach(el => el.classList.remove('active'));
-    if (btnEl) btnEl.classList.add('active');
-    filtrarCatalogo('joyas-catalogo');
-  }
-
-  function filtrarCatalogo(dataKey) {
-    const inputEl = document.getElementById('search-' + dataKey);
-    const clearBtn = document.getElementById('clear-' + dataKey);
-    const term = inputEl ? normalizeText(inputEl.value.trim()) : '';
-    if (clearBtn) clearBtn.classList.toggle('visible', term.length > 0);
-
-    const pool = globalData[dataKey] || [];
-    stageItems[dataKey] = pool.filter(p => {
-      const okText = !term || normalizeText(p.nombre).includes(term);
-      const okCat = dataKey === 'joyas-catalogo' ? matchesJoyaCategory(p.nombre, activeJoyaFilter) : true;
-      return okText && okCat;
-    });
-
-    stageIndex[dataKey] = 0;
-    mountStageCards(dataKey);
-  }
-
-  function limpiarBusqueda(dataKey) {
-    const inputEl = document.getElementById('search-' + dataKey);
-    if (inputEl) { inputEl.value = ''; inputEl.focus(); }
-    filtrarCatalogo(dataKey);
-  }
-
-  // ================= ARMADOR DE COMBOS =================
-  const COMBO_PRESETS = {
-    'cadena-dije': { title: 'Arma tu Combo: Cadena + Dije', sub: 'Elige cada pieza a tu gusto', steps: [{ key: 'cadenas', source: 'joyas', label: 'Cadena' }, { key: 'dijes', source: 'joyas', label: 'Dije' }] },
-    'cadena-aretes': { title: 'Arma tu Combo: Cadena + Aretes', sub: 'Elige cada pieza a tu gusto', steps: [{ key: 'cadenas', source: 'joyas', label: 'Cadena' }, { key: 'topos', source: 'joyas', label: 'Aretes / Topos' }] },
-    'completo': { title: 'Combo 3 Piezas: Cadena + Dije + Aretes', sub: 'Elige cada pieza a tu gusto', steps: [{ key: 'cadenas', source: 'joyas', label: 'Cadena' }, { key: 'dijes', source: 'joyas', label: 'Dije' }, { key: 'topos', source: 'joyas', label: 'Aretes / Topos' }] },
-    'combo-mixto': { title: 'Arma tu Dúo: Perfume + Cadena', sub: 'Perfume 100% Original + Oro Laminado 18k', steps: [{ key: 'perfumes', source: 'perfumes', label: 'Perfume Original' }, { key: 'cadenas', source: 'joyas', label: 'Cadena 18k' }] }
+  const URLS = {
+    perfumes: `${SHEET_PUB_BASE}?gid=1378134320&single=true&output=csv`,
+    joyas: `${SHEET_PUB_BASE}?gid=1408527128&single=true&output=csv`
   };
-  let comboState = { presetKey: null, activeStep: 0, selections: {} };
 
-  function openComboModal(presetKey) {
-    const preset = COMBO_PRESETS[presetKey];
-    if (!preset) return;
-    comboState = { presetKey, activeStep: 0, selections: {} };
-    document.getElementById('comboModalTitle').textContent = preset.title;
-    document.getElementById('comboModalSub').textContent = preset.sub;
-    document.getElementById('comboSearchInput').value = '';
-    renderComboModal();
-    document.getElementById('comboModalOverlay').classList.add('active');
-    document.body.classList.add('modal-open');
-  }
+  let currentMode = 'perfumes';
+  let statusFilter = 'all';
+  let boards = { perfumes: null, joyas: null };
 
-  function closeComboModal() {
-    document.getElementById('comboModalOverlay').classList.remove('active');
-    document.body.classList.remove('modal-open');
-  }
+  const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
-  function setComboStep(idx) {
-    comboState.activeStep = idx;
-    document.getElementById('comboSearchInput').value = '';
-    renderComboModal();
-  }
-
-  function selectComboItem(stepKey, nombre, foto) {
-    const preset = COMBO_PRESETS[comboState.presetKey];
-    comboState.selections[stepKey] = { nombre, foto };
-    const nextEmpty = preset.steps.findIndex(s => !comboState.selections[s.key]);
-    if (nextEmpty !== -1) { comboState.activeStep = nextEmpty; document.getElementById('comboSearchInput').value = ''; }
-    renderComboModal();
-  }
-
-  function renderComboModal() {
-    const preset = COMBO_PRESETS[comboState.presetKey];
-    if (!preset) return;
-    document.getElementById('comboStepsBar').innerHTML = preset.steps.map((s, idx) => {
-      const picked = comboState.selections[s.key];
-      const cls = (idx === comboState.activeStep ? ' active' : '') + (picked ? ' done' : '');
-      return `
-        <button type="button" class="cb-step${cls}" onclick="setComboStep(${idx})">
-          <div class="cb-num">${picked ? '<i class="fa-solid fa-check"></i>' : (idx + 1)}</div>
-          <div style="overflow:hidden;">
-            <div style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">${esc(s.label)}</div>
-            <div style="font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(picked ? splitJoyaTitle(picked.nombre).title : 'Sin elegir')}</div>
-          </div>
-        </button>`;
-    }).join('');
-    const count = preset.steps.filter(s => comboState.selections[s.key]).length;
-    document.getElementById('comboProgressTxt').innerHTML = `<b>${count} de ${preset.steps.length}</b> seleccionados`;
-    document.getElementById('comboSendBtn').disabled = count < preset.steps.length;
-    renderComboStepItems();
-  }
-
-  function renderComboStepItems() {
-    const preset = COMBO_PRESETS[comboState.presetKey];
-    if (!preset) return;
-    const step = preset.steps[comboState.activeStep];
-    const term = normalizeText(document.getElementById('comboSearchInput').value.trim());
-    const pool = step.source === 'perfumes' ? (globalData['perfumes-inmediata'] || []) : (globalData['joyas-catalogo'] || []);
-    const list = pool.filter(p => !p.estado.toLowerCase().includes('agotad') && (step.source === 'perfumes' || matchesJoyaCategory(p.nombre, step.key)) && (!term || normalizeText(p.nombre).includes(term)));
-
-    const grid = document.getElementById('comboItemsGrid');
-    if (!list.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">Sin resultados disponibles.</div>'; return; }
-    const sel = comboState.selections[step.key];
-    grid.innerHTML = list.map(p => `
-      <div class="cb-card${sel && sel.nombre === p.nombre ? ' selected' : ''}"
-           data-step="${esc(step.key)}" data-name="${esc(p.nombre)}" data-foto="${esc(p.foto)}"
-           onclick="selectComboItem(this.dataset.step, this.dataset.name, this.dataset.foto)">
-        <div class="cb-card-img"><img src="${esc(p.foto)}" onerror="this.src='${DEF_IMG}'" loading="lazy"></div>
-        <div style="font-size:12px; font-weight:700;">${esc(splitJoyaTitle(p.nombre).title)}</div>
-      </div>`).join('');
-  }
-
-  function addComboToCart() {
-    const preset = COMBO_PRESETS[comboState.presetKey];
-    if (!preset) return;
-    const items = preset.steps.map(s => comboState.selections[s.key]).filter(Boolean);
-    const name = `COMBO: ${items.map(i => splitJoyaTitle(i.nombre).title).join(' + ')}`;
-    closeComboModal();
-    addToCart(name, items[0]?.foto || DEF_IMG, 'Combo Personalizado', true);
-  }
-
-  // ================= ZOOM HD =================
-  const ZOOM_STEPS = [1, 1.8, 2.6, 3.5];
-  let zoomState = { scale: 1, panX: 0, panY: 0, dragging: false, sx: 0, sy: 0, item: null };
-
-  function applyZoom() {
-    if (zoomState.scale <= 1) { zoomState.panX = 0; zoomState.panY = 0; }
-    document.getElementById('zoomModalImg').style.transform = `translate3d(${zoomState.panX}px, ${zoomState.panY}px, 0) scale(${zoomState.scale})`;
-    document.getElementById('zoomLevelText').textContent = Math.round(zoomState.scale * 100) + '%';
-  }
-  function stepZoom(dir) {
-    let idx = ZOOM_STEPS.findIndex(v => v >= zoomState.scale - 0.05);
-    if (idx === -1) idx = ZOOM_STEPS.length - 1;
-    zoomState.scale = ZOOM_STEPS[Math.max(0, Math.min(ZOOM_STEPS.length - 1, idx + dir))];
-    applyZoom();
-  }
-  function resetZoom() { zoomState.scale = 1; zoomState.panX = 0; zoomState.panY = 0; applyZoom(); }
-
-  function openZoomModal(el) {
-    const hd = el.getAttribute('data-img-hd') || el.getAttribute('data-img');
-    const fb = el.getAttribute('data-img');
-    const title = el.getAttribute('data-title') || '';
-    const estado = el.getAttribute('data-estado') || 'Disponible';
-    const img = document.getElementById('zoomModalImg');
-    img.onerror = function() { this.src = this.src !== fb ? fb : DEF_IMG; };
-    img.src = hd;
-    document.getElementById('zoomModalTitle').textContent = splitJoyaTitle(title).title;
-    zoomState.item = { nombre: title, foto: fb, estado };
-    resetZoom();
-    document.getElementById('zoomModalOverlay').classList.add('active');
-    document.body.classList.add('modal-open');
-  }
-  function closeZoomModal() {
-    document.getElementById('zoomModalOverlay').classList.remove('active');
-    document.body.classList.remove('modal-open');
-  }
-  function addZoomItemToCart() {
-    if (!zoomState.item) return;
-    closeZoomModal();
-    addToCart(zoomState.item.nombre, zoomState.item.foto, zoomState.item.estado, false);
-  }
-
-  // ================= MÚSICA Y DATOS DE GOOGLE SHEETS =================
-  const MUSIC_START_SEC = 20, MUSIC_SOFT_VOL = 0.15;
-  let musicPlaying = false, musicJumped = false;
-
-  function setupBgMusicFromCSV(rows) {
-    if (!rows || rows.length < 2) return;
-    let colIdx = 4;
-    const found = rows[0].map(h => normalizeText(h).trim()).findIndex(h => h === 'musica');
-    if (found !== -1) colIdx = found;
-    let raw = '';
-    for (let i = 1; i < rows.length; i++) {
-      if (rows[i] && rows[i][colIdx] && rows[i][colIdx].trim()) { raw = rows[i][colIdx].trim(); break; }
-    }
-    if (!raw) return;
-    let src = raw;
-    if (raw.includes('drive.google.com')) {
-      const m = raw.match(/\/d\/([a-zA-Z0-9_-]+)/) || raw.match(/id=([a-zA-Z0-9_-]+)/);
-      if (m && m[1]) src = `https://drive.google.com/uc?export=open&id=${m[1]}#t=${MUSIC_START_SEC}`;
-    }
-    const audio = document.getElementById('bgMusic');
-    audio.src = src;
-    audio.volume = MUSIC_SOFT_VOL;
-  }
-
-  function toggleBgMusic() {
-    const audio = document.getElementById('bgMusic');
-    if (!audio || !audio.src) return;
-    if (musicPlaying) { audio.pause(); musicPlaying = false; }
-    else {
-      audio.volume = MUSIC_SOFT_VOL;
-      audio.play().then(() => {
-        if (!musicJumped) { try { audio.currentTime = MUSIC_START_SEC; musicJumped = true; } catch (e) {} }
-        musicPlaying = true;
-        syncMusicUI();
-      }).catch(() => {});
-    }
-    syncMusicUI();
-  }
-  function syncMusicUI() {
-    document.getElementById('musicToggleBtn').classList.toggle('playing', musicPlaying);
-    document.getElementById('musicPlayIcon').className = musicPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-music';
-  }
-
-  function shuffleItems(arr) {
-    const copy = [...arr];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
+  function fmtImg(u) {
+    u = String(u || '').trim();
+    if (!u) return DEF_IMG;
+    const m = u.match(/\/d\/([a-zA-Z0-9_-]+)/) || u.match(/id=([a-zA-Z0-9_-]+)/);
+    return (u.includes('drive.google.com') && m) ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w900` : u;
   }
 
   function parseCSV(t) {
-    var rows = [], row = [], f = '', inQ = false;
-    for (var i = 0; i < t.length; i++) {
-      var c = t[i];
-      if (inQ) { if (c === '"') { if (t[i+1] === '"') { f += '"'; i++; } else inQ = false; } else f += c; }
-      else { if (c === '"') inQ = true; else if (c === ',') { row.push(f); f = ''; } else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; } else if (c !== '\r') f += c; }
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (q) { if (c === '"') { if (t[i+1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else { if (c === '"') q = true; else if (c === ',') { row.push(f); f = ''; } else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; } else if (c !== '\r') f += c; }
     }
-    if (f !== '' || row.length) { row.push(f); rows.push(row); } return rows;
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    return rows;
   }
-  function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
-  function normalizeText(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-  function formatImageLink(fotoStr, size = 500) {
-    let url = String(fotoStr || '').trim();
-    if (!url) return DEF_IMG;
-    if (url.includes('drive.google.com')) {
-      const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
-      if (m && m[1]) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w${size}`;
+
+  function parseBoard(csv, mode) {
+    const rows = parseCSV(csv).slice(1);
+    const title = rows[0]?.[3]?.trim() || (mode === 'joyas' ? 'Combo Oro Laminado 18k' : 'Fragancia Original de Lujo');
+    const desc = rows[0]?.[4]?.trim() || 'Los 10 primeros en separar su puesto reciben 1 número extra de regalo.';
+    const price = rows[0]?.[6]?.trim() || 'Consultar valor';
+    const rawImg = rows[1]?.[3]?.trim();
+    const img = (rawImg && (rawImg.startsWith('http') || rawImg.includes('drive.google.com'))) ? fmtImg(rawImg) : DEF_IMG;
+
+    const map = new Map();
+    rows.forEach(cols => {
+      const id = parseInt(String(cols[0] || '').replace(/\D/g, ''), 10);
+      if (!id || id < 1 || id > TOTAL_SLOTS) return;
+      const nums = String(cols[1] || '').replace(/[-;\s]+/g, ',').split(',').map(n => n.replace(/\D/g, '')).filter(Boolean).map(n => n.length === 1 ? '0' + n : n);
+      const stRaw = String(cols[2] || '').toUpperCase();
+      let estado = 'libre';
+      if (stRaw.includes('PEN')) estado = 'pendiente';
+      else if (stRaw.includes('OCU') || stRaw.includes('VEN') || stRaw.includes('PAG') || stRaw.includes('X')) estado = 'ocupado';
+      map.set(id, { id, nums, estado });
+    });
+
+    const slots = [];
+    for (let i = 1; i <= TOTAL_SLOTS; i++) {
+      slots.push(map.get(i) || { id: i, nums: [], estado: 'libre' });
     }
-    return url;
+    return { title, desc, price, img, slots };
   }
 
-  function isComboPublished(nombre) {
-    const n = normalizeText(nombre).trim();
-    return n.startsWith('combo') || n === 'duo perfecto' || n.startsWith('duo ');
+  function switchMode(mode) {
+    currentMode = mode;
+    document.getElementById('modePerf').classList.toggle('active', mode === 'perfumes');
+    document.getElementById('modeJoyas').classList.toggle('active', mode === 'joyas');
+    renderBoard();
   }
 
-  function renderHomeCombos(combos) {
-    const sec = document.getElementById('homeCombosSection');
-    const grid = document.getElementById('grid-home-combos');
-    if (!combos || !combos.length) { sec.style.display = 'none'; return; }
-    sec.style.display = 'block';
-    grid.innerHTML = combos.slice(0, 4).map(p => `
-      <div class="grid-card">
-        <div class="gc-img" data-img="${esc(p.foto)}" data-img-hd="${esc(p.fotoHD)}" data-title="${esc(p.nombre)}" data-estado="${esc(p.estado)}" onclick="openZoomModal(this)">
-          <img src="${esc(p.foto)}" onerror="this.src='${DEF_IMG}'" loading="lazy">
-        </div>
-        <div class="gc-title">${esc(p.nombre)}</div>
-        <div class="gc-price">${esc(p.estado)}</div>
-        <button type="button" class="gc-btn" data-name="${esc(p.nombre)}" data-foto="${esc(p.foto)}" data-estado="${esc(p.estado)}" onclick="addToCart(this.dataset.name, this.dataset.foto, this.dataset.estado, false)">+ Agregar al Carrito</button>
-      </div>`).join('');
+  function setStatusFilter(f, btn) {
+    statusFilter = f;
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderBoard();
   }
 
-  function switchSorteoType(tipo) {
-    document.getElementById('seg-perfumes').classList.toggle('active', tipo === 'perfumes');
-    document.getElementById('seg-joyas').classList.toggle('active', tipo === 'joyas');
-    document.getElementById('board-dinamica-perfumes').style.display = tipo === 'perfumes' ? 'block' : 'none';
-    document.getElementById('board-dinamica-joyas').style.display = tipo === 'joyas' ? 'block' : 'none';
-  }
+  function renderBoard() {
+    const board = boards[currentMode];
+    if (!board) return;
 
-  function procesarSorteoCSV(csv, tipo) {
-    let rows = parseCSV(csv).slice(1);
-    if (rows.length === 0 || rows[0].length < 7) return '<div class="empty-state">Organizando próxima dinámica...</div>';
-    let title = rows[0][3] ? rows[0][3].trim() : 'Dinámica Activa';
-    let desc = rows[0][4] ? rows[0][4].trim() : '';
-    let price = rows[0][6] ? rows[0][6].trim() : '';
-    let rawFoto = (rows[1] && rows[1][3]) ? rows[1][3].trim() : '';
-    let fotoHtml = (rawFoto && (rawFoto.startsWith('http') || rawFoto.includes('drive.google.com')))
-      ? `<img src="${esc(formatImageLink(rawFoto, 1000))}" class="sorteo-img" onerror="this.style.display='none'">` : '';
+    document.getElementById('prizeCard').innerHTML = `
+      <img class="premio-img" src="${esc(board.img)}" onerror="this.src='${DEF_IMG}'" alt="${esc(board.title)}">
+      <div class="premio-tag"><i class="fa-solid fa-crown"></i> ${currentMode === 'joyas' ? 'Oro Laminado 18k' : 'Perfumería Original'}</div>
+      <h1 class="premio-title">${esc(board.title)}</h1>
+      <p class="premio-desc">${esc(board.desc)}</p>
+      <div class="premio-price">${esc(board.price)}</div>
+      <div class="premio-note">Dinámica de ${TOTAL_SLOTS} puestos · 3 números por puesto</div>
+    `;
 
-    let pData = rows.map(cols => {
-      let idPuesto = parseInt(String(cols[0] || '').replace(/[^0-9]/g, ''), 10).toString();
-      if (isNaN(idPuesto) || idPuesto === 'NaN') return null;
-      let arr = String(cols[1] || '').replace(/[-;\s]+/g, ',').split(',').map(n => { let v = n.replace(/[^0-9]/g, ''); return v.length === 1 ? '0' + v : v; }).filter(Boolean);
-      let st = String(cols[2] || '').toUpperCase();
-      let estado = st.includes('PEN') ? 'pendiente' : ((st.includes('OCU') || st.includes('VEN') || st.includes('PAG') || st.includes('X')) ? 'ocupado' : 'libre');
-      return { id: idPuesto, numeros: arr, estado };
-    }).filter(Boolean);
+    const occupied = board.slots.filter(s => s.estado === 'ocupado').length;
+    const pending = board.slots.filter(s => s.estado === 'pendiente').length;
+    const free = TOTAL_SLOTS - occupied - pending;
+    const pct = Math.round((occupied / TOTAL_SLOTS) * 100);
 
-    let ocupados = 0, gridHtml = '';
-    for (let i = 1; i <= 30; i++) {
-      let p = pData.find(x => x.id === i.toString());
-      let estado = p ? p.estado : 'libre';
-      let numText = p && p.numeros.length ? p.numeros.join(' - ') : '---';
-      if (estado === 'ocupado') {
-        ocupados++;
-        gridHtml += `<div class="puesto-box ocupado"><div style="font-size:9px; font-weight:700;">PUESTO</div><div style="font-size:17px; font-weight:800;">#${i}</div><div style="font-size:9px; color:var(--orange); font-weight:800;">VENDIDO</div></div>`;
-      } else {
-        let tipoMsg = tipo === 'joyas' ? 'Oro Laminado 18k' : 'Perfumería';
-        gridHtml += `<div class="puesto-box ${estado}" onclick="openWhatsApp('Hola John, quiero separar el puesto #${i} de la dinámica de ${tipoMsg}.')"><div style="font-size:9px; font-weight:700; color:var(--text-secondary);">PUESTO</div><div style="font-size:17px; font-weight:800;">#${i}</div><div style="font-size:10px; font-weight:700; color:var(--text-secondary);">${numText}</div></div>`;
-      }
+    document.getElementById('progressCard').innerHTML = `
+      <div class="prog-top">
+        <div class="prog-main">Progreso del tablero: <span>${occupied} / ${TOTAL_SLOTS} puestos vendidos</span> · Quedan ${free + pending}</div>
+        <div class="prog-pct">${pct}% completado</div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:${pct}%;"></div></div>
+      <div class="prog-stats">
+        <div class="stat-pill"><strong style="color:var(--ok);">${free}</strong><small>Libres</small></div>
+        <div class="stat-pill"><strong style="color:var(--pend);">${pending}</strong><small>Pendientes</small></div>
+        <div class="stat-pill"><strong style="color:var(--forest);">${occupied}</strong><small>Vendidos</small></div>
+      </div>
+    `;
+
+    const q = document.getElementById('slotSearch').value.replace(/\D/g, '');
+    const visibleSlots = board.slots.filter(s => {
+      const okSt = statusFilter === 'all' || s.estado === statusFilter;
+      const okQ = !q || String(s.id).includes(q);
+      return okSt && okQ;
+    });
+
+    const grid = document.getElementById('slotsGrid');
+    if (!visibleSlots.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--muted); font-weight:700;">No hay puestos con ese filtro.</div>`;
+      return;
     }
-    let pct = Math.round((ocupados / 30) * 100);
-    return `
-      <div class="sorteo-layout">
-        <div class="sorteo-card">
-          ${fotoHtml}
-          <h3 style="font-size:20px; margin-bottom:6px;">${esc(title)}</h3>
-          <p style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">${esc(desc)}</p>
-          <div style="font-size:26px; font-weight:800; color:var(--orange);">${esc(price)}</div>
+
+    grid.innerHTML = visibleSlots.map(s => {
+      const label = s.estado === 'ocupado' ? 'Vendido' : (s.estado === 'pendiente' ? 'Pendiente' : 'Libre');
+      const clickAttr = s.estado === 'ocupado' ? '' : `onclick="openReserve(${s.id}, '${s.estado}')"`;
+      return `
+        <div class="slot ${s.estado}" ${clickAttr}>
+          <div class="lbl">Puesto</div>
+          <div class="num">#${String(s.id).padStart(2, '0')}</div>
+          <div class="st">${label}</div>
         </div>
-        <div>
-          <div class="urgency-bar">
-            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:8px;">
-              <span style="color:var(--orange);">Quedan ${30 - ocupados} de 30 puestos</span><span>${pct}% vendido</span>
-            </div>
-            <div style="height:8px; background:var(--bg-canvas); border-radius:100px; overflow:hidden;">
-              <div style="width:${pct}%; height:100%; background:var(--orange);"></div>
-            </div>
-          </div>
-          <div class="puestos-grid">${gridHtml}</div>
-        </div>
-      </div>`;
+      `;
+    }).join('');
   }
 
-  function cargarConCache(cacheKey, url, onData) {
-    try { const cached = localStorage.getItem(cacheKey); if (cached) onData(cached); } catch (e) {}
-    fetch(url + '&t=' + Date.now())
+  function openReserve(id, estado) {
+    const bizLabel = currentMode === 'joyas' ? 'Oro Laminado 18k' : 'Perfumería';
+    const msg = `Hola John, quiero separar el puesto #${id} (de 50) en la dinámica de ${bizLabel}. Estado actual: ${estado.toUpperCase()}.`;
+    document.getElementById('modalTitle').textContent = `Puesto #${String(id).padStart(2, '0')} / 50`;
+    document.getElementById('modalMsg').textContent = msg;
+    document.getElementById('modalWaBtn').onclick = () => {
+      window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+      closeModal();
+    };
+    document.getElementById('reserveModal').classList.add('active');
+  }
+
+  function closeModal() { document.getElementById('reserveModal').classList.remove('active'); }
+
+  function loadMode(mode) {
+    const cacheKey = 'js_dyn50_' + mode;
+    try {
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) { boards[mode] = parseBoard(cached, mode); renderBoard(); }
+    } catch (e) {}
+
+    fetch(URLS[mode] + '&t=' + Date.now())
       .then(r => r.text())
       .then(csv => {
         if (!csv || csv.length < 10) return;
         try { localStorage.setItem(cacheKey, csv); } catch (e) {}
-        onData(csv);
-      }).catch(() => {});
+        boards[mode] = parseBoard(csv, mode);
+        renderBoard();
+      })
+      .catch(() => {
+        if (!boards[mode]) {
+          boards[mode] = parseBoard('', mode);
+          renderBoard();
+        }
+      });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    saveCart();
-    attachStageGestures('joyas-catalogo');
-    attachStageGestures('perfumes-inmediata');
-
-    const zStage = document.getElementById('zoomStage');
-    zStage.addEventListener('dblclick', () => { zoomState.scale = zoomState.scale > 1.2 ? 1 : 2.6; applyZoom(); });
-    zStage.addEventListener('mousedown', (e) => {
-      if (zoomState.scale <= 1) return;
-      zoomState.dragging = true; zoomState.sx = e.clientX - zoomState.panX; zoomState.sy = e.clientY - zoomState.panY;
-    });
-    window.addEventListener('mousemove', (e) => {
-      if (!zoomState.dragging) return;
-      zoomState.panX = e.clientX - zoomState.sx; zoomState.panY = e.clientY - zoomState.sy; applyZoom();
-    });
-    window.addEventListener('mouseup', () => { zoomState.dragging = false; });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { toggleCart(false); closePriorityPreview(); closeComboModal(); closeZoomModal(); }
-      if (document.getElementById('view-joyeria').classList.contains('active')) {
-        if (e.key === 'ArrowRight') stepStage('joyas-catalogo', 1);
-        if (e.key === 'ArrowLeft') stepStage('joyas-catalogo', -1);
-      } else if (document.getElementById('view-perfumes').classList.contains('active')) {
-        if (e.key === 'ArrowRight') stepStage('perfumes-inmediata', 1);
-        if (e.key === 'ArrowLeft') stepStage('perfumes-inmediata', -1);
-      }
-    });
-
-    cargarConCache('cache_perfumes_inm', URL_PERFUMES_INM, (csv) => {
-      const rows = parseCSV(csv);
-      setupBgMusicFromCSV(rows);
-      const parsed = rows.slice(1).map(cols => {
-        if (!cols || cols.length < 2) return null;
-        let nombre = String(cols[0] || '').replace(/"/g, '').trim(); if (!nombre) return null;
-        let estado = String(cols[1] || '').replace(/"/g, '').trim();
-        return { nombre, estado, foto: formatImageLink(cols[2], 500), fotoHD: formatImageLink(cols[2], 1800) };
-      }).filter(Boolean);
-
-      globalData['perfumes-inmediata'] = shuffleItems(parsed);
-      if (globalData['perfumes-inmediata'][0]) document.getElementById('heroImgPerfume').src = globalData['perfumes-inmediata'][0].foto;
-      filtrarCatalogo('perfumes-inmediata');
-    });
-
-    cargarConCache('cache_joyas_cat', URL_JOYAS_CAT, (csv) => {
-      const parsed = parseCSV(csv).slice(1).map(cols => {
-        if (!cols || cols.length < 2) return null;
-        let nombre = String(cols[0] || '').replace(/"/g, '').trim(); if (!nombre) return null;
-        let estado = String(cols[1] || '').replace(/"/g, '').trim();
-        return { nombre, estado, foto: formatImageLink(cols[2], 500), fotoHD: formatImageLink(cols[2], 1800) };
-      }).filter(Boolean);
-
-      const combos = parsed.filter(p => isComboPublished(p.nombre));
-      const joyas = parsed.filter(p => !isComboPublished(p.nombre));
-      renderHomeCombos(combos);
-
-      globalData['joyas-catalogo'] = shuffleItems(joyas);
-      if (globalData['joyas-catalogo'][0]) document.getElementById('heroImgOro').src = globalData['joyas-catalogo'][0].foto;
-      updateJoyaFilterCounts(globalData['joyas-catalogo']);
-      filtrarCatalogo('joyas-catalogo');
-    });
-
-    cargarConCache('cache_perfumes_sorteos', URL_PERFUMES_SORTEOS, (csv) => {
-      document.getElementById('board-dinamica-perfumes').innerHTML = procesarSorteoCSV(csv, 'perfumes');
-    });
-
-    cargarConCache('cache_joyas_sorteos', URL_JOYAS_SORTEOS, (csv) => {
-      document.getElementById('board-dinamica-joyas').innerHTML = procesarSorteoCSV(csv, 'joyas');
-    });
+    boards.perfumes = parseBoard('', 'perfumes');
+    boards.joyas = parseBoard('', 'joyas');
+    renderBoard();
+    loadMode('perfumes');
+    loadMode('joyas');
+    if (typeof confetti === 'function') {
+      confetti({ particleCount: 65, spread: 60, origin: { y: 0.55 }, colors: ['#C69356', '#0F2A24', '#FAF8F3'] });
+    }
   });
 </script>
 </body>
