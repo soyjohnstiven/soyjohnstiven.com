@@ -4,50 +4,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
-<title>John Stiven · Protocolo Presencia</title>
+<title>John Stiven · Oro Laminado 18k & Perfumería Original</title>
 
-<!-- Preconexión para acelerar la carga desde Google Sheets y Drive -->
+<!-- Preconexión para acelerar la carga desde Google -->
 <link rel="preconnect" href="https://docs.google.com" crossorigin>
 <link rel="preconnect" href="https://drive.google.com" crossorigin>
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 
-<meta property="og:title" content="John Stiven · Protocolo Presencia">
-<meta property="og:description" content="Calibra tu firma personal en 4 decisiones tácticas y desbloquea la Bóveda 18k & Perfumería Original.">
+<meta property="og:title" content="John Stiven">
+<meta property="og:description" content="Perfumería 100 % original y Oro Laminado 18k con 5 años de garantía.">
 <meta property="og:type" content="website">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
   :root {
     --bg-white: #FFFFFF;
-    --bg-pearl: #F6F7F9;
+    --bg-pearl: #F7F8FA;
     --bg-soft: #EEF1F6;
-    --bg-glass: rgba(255, 255, 255, 0.92);
+    --bg-glass: rgba(255, 255, 255, 0.94);
     --gold: #C5892B;
     --gold-dark: #9A6615;
-    --gold-grad: linear-gradient(135deg, #DFA549 0%, #B8791D 100%);
+    --gold-grad: linear-gradient(135deg, #DDA347 0%, #BD7F20 100%);
     --gold-tint: #FDF8EE;
-    --gold-border: rgba(197, 137, 43, 0.3);
-    --ink: #0F172A;
-    --muted: #64748B;
+    --gold-border: rgba(197, 137, 43, 0.28);
+    --text-primary: #111827;
+    --text-secondary: #64748B;
     --emerald: #16A34A;
-    --emerald-tint: #ECFDF5;
-    --danger: #DC2626;
-    --danger-tint: #FEF2F2;
-    --border: #E5E9F0;
-    --border-strong: #CBD5E1;
-    --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.04);
-    --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.08);
-    --shadow-lg: 0 24px 54px rgba(15, 23, 42, 0.14);
+    --border: #E6EAF0;
+    --border-strong: #D1D8E3;
+    --shadow-sm: 0 4px 14px rgba(17, 24, 39, 0.04);
+    --shadow-md: 0 14px 32px rgba(17, 24, 39, 0.08);
+    --shadow-lg: 0 24px 52px rgba(17, 24, 39, 0.15);
+    --max-w: 1180px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --max-game: 760px;
-    --max-vault: 1160px;
+    --dock-space: 92px;
   }
 
-  * {
+  html, body, *, *::before, *::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -57,13 +54,10 @@
   html, body {
     width: 100%;
     max-width: 100%;
-    min-height: 100dvh;
+    min-height: 100%;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg-white);
-    background-image:
-      radial-gradient(circle at 12% 8%, rgba(197, 137, 43, 0.08), transparent 36%),
-      radial-gradient(circle at 88% 90%, rgba(15, 23, 42, 0.04), transparent 40%);
-    color: var(--ink);
+    color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
@@ -74,689 +68,537 @@
     font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   }
 
-  /* ================= HUD SUPERIOR TÁCTICO (SIN MENÚS DE TIENDA) ================= */
-  .tactical-hud {
+  /* ================= BARRA SUPERIOR INFORMATIVA ================= */
+  .top-bar {
+    background: var(--bg-pearl);
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 7px 12px;
+    line-height: 1.35;
+  }
+  .top-bar b { color: var(--text-primary); font-weight: 800; }
+  .top-bar span { color: var(--gold-dark); font-weight: 800; }
+
+  /* ================= HEADER TIENDA ================= */
+  .site-header {
     position: sticky;
     top: 0;
     z-index: 900;
     background: var(--bg-glass);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border);
   }
-  .hud-inner {
-    max-width: var(--max-game);
+  .header-inner {
+    max-width: var(--max-w);
     margin: 0 auto;
-    padding: 10px 14px;
+    padding: 11px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
   }
 
-  .hud-brand {
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .brand-logo {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     cursor: pointer;
     user-select: none;
-    flex-shrink: 0;
   }
-  .hud-logo {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
+  .logo-frame {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
     background: var(--bg-white);
-    padding: 2px;
+    border: 1px solid var(--border);
+    padding: 3px;
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-  .hud-logo img { width: 100%; height: 100%; object-fit: contain; }
-  .hud-callsign {
-    font-family: 'Outfit', sans-serif;
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-  }
-  .hud-callsign span { color: var(--gold); }
-
-  .hud-meters {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: nowrap;
-  }
-  .hud-pill {
-    background: var(--bg-pearl);
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    padding: 5px 10px;
-    font-size: 11px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-    transition: transform 0.2s var(--ease), border-color 0.2s, background 0.2s;
-  }
-  .hud-pill.pulse {
-    transform: scale(1.08);
-    border-color: var(--gold);
-    background: var(--gold-tint);
-  }
-  .hud-pill i.gold-ic { color: var(--gold); }
-  .hud-pill i.shield-ic { color: var(--emerald); }
-  .hud-pill.danger i.shield-ic { color: var(--danger); }
-
-  .hud-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    box-shadow: var(--shadow-sm);
     flex-shrink: 0;
   }
-  .hud-icon-btn {
-    width: 32px;
-    height: 32px;
+  .logo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .brand-wordmark {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18.5px;
+    font-weight: 900;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--text-primary);
+  }
+  .brand-wordmark span { color: var(--gold); }
+
+  .music-pill {
+    width: 33px;
+    height: 33px;
     border-radius: 50%;
     border: 1px solid var(--border-strong);
     background: var(--bg-white);
-    color: var(--muted);
+    color: var(--text-secondary);
     font-size: 11.5px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: 0.2s;
+    transition: all 0.2s var(--ease);
+    flex-shrink: 0;
   }
-  .hud-icon-btn:hover { border-color: var(--gold); color: var(--ink); }
-  .hud-icon-btn.playing {
+  .music-pill.playing {
     background: var(--gold-tint);
     border-color: var(--gold);
     color: var(--gold-dark);
+    box-shadow: 0 0 0 4px rgba(197, 137, 43, 0.14);
   }
-  .hud-vault-btn {
-    display: none;
-    height: 32px;
-    padding: 0 11px;
+
+  /* Menú Escritorio */
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-pearl);
+    border: 1px solid var(--border);
+    padding: 4px;
     border-radius: 100px;
-    border: 1px solid var(--gold-border);
+  }
+  .nav-pill-btn {
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    padding: 7px 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+    white-space: nowrap;
+  }
+  .nav-pill-btn:hover { color: var(--text-primary); }
+  .nav-pill-btn.active {
+    background: var(--bg-white);
+    color: var(--text-primary);
+    font-weight: 800;
+    box-shadow: 0 2px 10px rgba(17, 24, 39, 0.08);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .header-sorteo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     background: var(--gold-tint);
     color: var(--gold-dark);
+    border: 1px solid var(--gold-border);
+    padding: 8px 12px;
+    border-radius: 100px;
     font-family: inherit;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
     cursor: pointer;
+    transition: 0.2s;
+  }
+  .header-sorteo-btn:hover { background: var(--gold-grad); color: #FFF; border-color: transparent; }
+
+  .cart-header-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--text-primary);
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.16s, background 0.2s;
+  }
+  .cart-header-btn:hover { background: var(--gold-dark); }
+  .cart-badge {
+    background: var(--gold-grad);
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 900;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 100px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ================= BARRA INFERIOR MÓVIL ================= */
+  .mobile-floating-dock {
+    display: none;
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    z-index: 950;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 5px;
+    box-shadow: 0 14px 36px rgba(17, 24, 39, 0.15);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .dock-btn {
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    color: var(--text-secondary);
+    padding: 7px 2px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .dock-btn i { font-size: 14.5px; }
+  .dock-btn.active {
+    background: var(--gold-tint);
+    color: var(--gold-dark);
+    font-weight: 800;
+  }
+  .dock-btn.active i { color: var(--gold); }
+
+  @media (max-width: 900px) {
+    .desktop-nav { display: none; }
+    .mobile-floating-dock { display: grid; }
+    .header-sorteo-btn span { display: none; }
+  }
+  @media (max-width: 420px) {
+    .brand-wordmark { font-size: 16px; }
+    .logo-frame { width: 31px; height: 31px; }
+    .cart-header-btn span.cart-lbl { display: none; }
+  }
+
+  /* ================= CONTENEDOR PRINCIPAL ================= */
+  .main-shell {
+    max-width: var(--max-w);
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 18px 70px;
+    min-height: 76vh;
+  }
+  @media (max-width: 900px) {
+    .main-shell {
+      padding: 16px 12px calc(var(--dock-space) + 34px + env(safe-area-inset-bottom));
+    }
+  }
+
+  .view-section { display: none; width: 100%; }
+  .view-section.active {
+    display: block;
+    animation: revealView 0.25s var(--ease);
+  }
+  @keyframes revealView {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ================= 1. INICIO TIENDA ================= */
+  .hero-banner {
+    margin-bottom: 18px;
+  }
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gold-tint);
+    border: 1px solid var(--gold-border);
+    color: var(--gold-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 11px;
+    border-radius: 100px;
+    margin-bottom: 7px;
+  }
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--emerald);
+  }
+  .hero-headline {
+    font-size: clamp(25px, 4.2vw, 38px);
+    font-weight: 900;
+    letter-spacing: -0.8px;
+    line-height: 1.08;
+  }
+  .hero-headline span { color: var(--gold); }
+  .hero-subline {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  /* Categorías Principales Tipo Tienda */
+  .bento-portals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 720px) {
+    .bento-portals { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  }
+
+  .portal-box {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.22s var(--ease), border-color 0.22s, box-shadow 0.22s;
+    min-width: 0;
+  }
+  .portal-box:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold-border);
+    box-shadow: var(--shadow-md);
+  }
+  .portal-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    min-width: 0;
+  }
+  .portal-pill {
+    background: var(--bg-pearl);
+    border: 1px solid var(--border);
+    color: var(--gold-dark);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-bottom: 8px;
+    display: inline-flex;
     align-items: center;
     gap: 5px;
   }
-  .hud-vault-btn.unlocked { display: inline-flex; }
-
-  /* Barra de progreso global del bucle */
-  .hud-progress-rail {
-    width: 100%;
-    height: 3px;
-    background: var(--bg-soft);
-    overflow: hidden;
-  }
-  .hud-progress-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--gold-grad);
-    transition: width 0.45s var(--ease);
-  }
-
-  @media (max-width: 520px) {
-    .hud-callsign { display: none; }
-    .hud-pill { padding: 4px 8px; font-size: 10.5px; }
-    .hud-vault-btn span { display: none; }
-  }
-
-  /* ================= ESCENARIO CENTRAL DEL JUEGO ================= */
-  .game-stage {
-    max-width: var(--max-game);
-    width: 100%;
-    margin: 0 auto;
-    padding: 20px 14px 56px;
-    min-height: calc(100dvh - 58px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .screen-card {
-    background: var(--bg-white);
-    border: 1px solid var(--border);
-    border-radius: 26px;
-    padding: 28px 24px;
-    box-shadow: var(--shadow-md);
-    animation: cardEnter 0.34s var(--ease);
-    width: 100%;
-  }
-  @media (max-width: 540px) {
-    .screen-card { padding: 22px 16px; border-radius: 22px; }
-  }
-  @keyframes cardEnter {
-    from { opacity: 0; transform: translateY(10px) scale(0.99); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  .kicker-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-  }
-  .stage-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--gold-tint);
-    border: 1px solid var(--gold-border);
-    color: var(--gold-dark);
-    font-size: 10.5px;
+  .portal-title {
+    font-size: clamp(19px, 2.4vw, 24px);
     font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    padding: 5px 11px;
-    border-radius: 100px;
-  }
-  .best-rank-tag {
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--muted);
-    background: var(--bg-pearl);
-    padding: 5px 10px;
-    border-radius: 100px;
-  }
-  .best-rank-tag b { color: var(--gold-dark); }
-
-  /* Pantalla 0: Entrada sin fricción */
-  .entry-hook {
-    font-size: clamp(24px, 4.4vw, 36px);
-    font-weight: 900;
-    line-height: 1.12;
-    letter-spacing: -0.8px;
-    margin-bottom: 16px;
-  }
-  .entry-hook span { color: var(--gold); }
-
-  .hud-brief-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-  .brief-stat {
-    background: var(--bg-pearl);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 12px 10px;
-    text-align: center;
-  }
-  .brief-stat small {
-    display: block;
-    font-size: 9.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--muted);
+    letter-spacing: -0.3px;
     margin-bottom: 4px;
   }
-  .brief-stat strong {
-    font-family: 'Outfit', sans-serif;
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--ink);
-  }
-
-  .cta-primary {
-    width: 100%;
-    min-height: 52px;
-    padding: 14px 20px;
-    border-radius: 16px;
-    border: none;
-    background: var(--gold-grad);
-    color: #FFFFFF;
-    font-family: 'Outfit', sans-serif;
-    font-size: 15px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    box-shadow: 0 12px 26px rgba(197, 137, 43, 0.28);
-    transition: transform 0.18s var(--ease), filter 0.18s;
-  }
-  .cta-primary:hover { filter: brightness(1.05); transform: translateY(-2px); }
-  .cta-primary:active { transform: scale(0.98); }
-
-  .cta-secondary {
-    width: 100%;
-    min-height: 44px;
-    padding: 11px 16px;
-    border-radius: 14px;
-    border: 1px solid var(--border-strong);
-    background: var(--bg-white);
-    color: var(--ink);
-    font-family: inherit;
+  .portal-desc {
     font-size: 12.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    cursor: pointer;
+    color: var(--text-secondary);
+    line-height: 1.38;
+    margin-bottom: 12px;
+  }
+  .portal-action {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 10px;
-    transition: 0.18s;
-  }
-  .cta-secondary:hover { border-color: var(--gold); background: var(--gold-tint); }
-
-  /* Opciones de decisión táctica */
-  .level-title {
-    font-size: clamp(20px, 3.4vw, 27px);
+    gap: 6px;
+    font-size: 11.5px;
     font-weight: 800;
-    line-height: 1.18;
-    letter-spacing: -0.5px;
-    margin-bottom: 8px;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    background: var(--gold-grad);
+    padding: 7px 13px;
+    border-radius: 100px;
   }
-  .level-sub {
-    font-size: 13.5px;
-    color: var(--muted);
-    line-height: 1.45;
-    margin-bottom: 18px;
+  .portal-thumb {
+    width: 112px;
+    height: 112px;
+    border-radius: 16px;
+    background: var(--bg-pearl);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .portal-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s var(--ease);
+  }
+  .portal-box:hover .portal-thumb img { transform: scale(1.06); }
+  @media (max-width: 420px) {
+    .portal-thumb { width: 92px; height: 92px; }
+    .portal-box { padding: 15px; }
   }
 
-  .choices-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .choice-btn {
-    width: 100%;
-    text-align: left;
+  /* Armador de Combos en Inicio */
+  .studio-strip {
     background: var(--bg-pearl);
-    border: 1.5px solid var(--border);
-    border-radius: 16px;
-    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 16px 18px;
+    margin-bottom: 22px;
+  }
+  .studio-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .studio-head h2 {
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .studio-head h2 i { color: var(--gold); }
+  .studio-head span { font-size: 11.5px; color: var(--text-secondary); font-weight: 600; }
+
+  .studio-rail {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+  }
+  @media (max-width: 820px) {
+    .studio-rail {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+  }
+  .studio-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 13px;
+    text-align: left;
     font-family: inherit;
-    color: var(--ink);
+    color: var(--text-primary);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    transition: all 0.2s var(--ease);
-  }
-  .choice-btn:hover {
-    background: var(--gold-tint);
-    border-color: var(--gold);
-    transform: translateX(3px);
-  }
-  .choice-main strong {
-    display: block;
-    font-size: 14px;
-    font-weight: 800;
-    margin-bottom: 3px;
-  }
-  .choice-main span {
-    display: block;
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.35;
-  }
-  .choice-arrow {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--bg-white);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    color: var(--gold-dark);
-    flex-shrink: 0;
-  }
-
-  /* Selección de Artefactos Reales en Vivo (Perfumes / Joyas 18k) */
-  .artifacts-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  @media (max-width: 560px) {
-    .artifacts-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 9px;
-    }
-  }
-  .artifact-card {
-    background: var(--bg-pearl);
-    border: 1.5px solid var(--border);
-    border-radius: 16px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
     gap: 8px;
-    cursor: pointer;
-    transition: all 0.2s var(--ease);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.18s var(--ease);
     min-width: 0;
   }
-  @media (max-width: 560px) {
-    .artifact-card {
-      flex-direction: row;
-      align-items: center;
-    }
-  }
-  .artifact-card:hover {
+  .studio-card:hover {
     border-color: var(--gold);
     background: var(--gold-tint);
-    transform: translateY(-2px);
   }
-  .art-thumb {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: 12px;
-    background: var(--bg-white);
-    border: 1px solid var(--border);
-    overflow: hidden;
-    position: relative;
-    flex-shrink: 0;
-  }
-  @media (max-width: 560px) {
-    .art-thumb { width: 76px; height: 76px; }
-  }
-  .art-thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .art-zoom {
-    position: absolute;
-    bottom: 5px;
-    right: 5px;
-    width: 26px;
-    height: 26px;
-    border-radius: 7px;
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid var(--border);
-    color: var(--ink);
-    font-size: 10px;
+  .sc-tag { font-size: 9.5px; font-weight: 800; text-transform: uppercase; color: var(--gold-dark); }
+  .sc-name { font-size: 12.5px; font-weight: 800; margin-top: 2px; }
+  .studio-card i { color: var(--gold); font-size: 13px; flex-shrink: 0; }
+
+  .block-header {
     display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .block-header h2 { font-size: 18px; font-weight: 800; }
+  .block-header span { font-size: 11.5px; color: var(--text-secondary); }
+
+  /* ================= CATÁLOGOS DE TIENDA ================= */
+  .sec-header {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
   }
-  .art-info { flex: 1; min-width: 0; }
-  .art-name {
-    font-size: 12.5px;
-    font-weight: 800;
-    line-height: 1.25;
-    margin-bottom: 3px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .art-sub {
-    font-size: 11px;
-    color: var(--gold-dark);
-    font-weight: 700;
-  }
-  .art-equip-tag {
-    margin-top: auto;
-    background: var(--bg-white);
-    border: 1px solid var(--border-strong);
-    border-radius: 9px;
-    padding: 6px 10px;
+  .sec-kicker {
     font-size: 10.5px;
     font-weight: 800;
     text-transform: uppercase;
-    text-align: center;
-    color: var(--ink);
-    flex-shrink: 0;
-  }
-  .artifact-card:hover .art-equip-tag {
-    background: var(--gold-grad);
-    color: #FFFFFF;
-    border-color: transparent;
-  }
-
-  /* Elementos ocultos / Pistas / Zonas bloqueadas */
-  .secret-box {
-    margin-top: 14px;
-    border-radius: 16px;
-    padding: 13px 15px;
-    border: 1.5px dashed var(--gold-border);
-    background: var(--gold-tint);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .secret-box.locked-zone {
-    background: var(--bg-pearl);
-    border-color: var(--border-strong);
-  }
-  .secret-copy { font-size: 12px; line-height: 1.4; }
-  .secret-copy strong { display: block; font-size: 12.5px; color: var(--ink); margin-bottom: 2px; }
-  .secret-copy span { color: var(--muted); }
-  .secret-btn {
-    border: 1px solid var(--gold);
-    background: var(--bg-white);
+    letter-spacing: 1.1px;
     color: var(--gold-dark);
-    padding: 7px 12px;
-    border-radius: 100px;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 800;
-    white-space: nowrap;
-    cursor: pointer;
-    flex-shrink: 0;
+    margin-bottom: 2px;
   }
-  .secret-btn:hover { background: var(--gold-grad); color: #FFFFFF; border-color: transparent; }
-
-  .lucky-slots-mini {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 10px;
-  }
-  .mini-slot-btn {
-    background: var(--bg-white);
-    border: 1.5px solid var(--border-strong);
-    border-radius: 12px;
-    padding: 8px 4px;
-    text-align: center;
-    cursor: pointer;
-    font-family: inherit;
-    transition: 0.16s;
-  }
-  .mini-slot-btn:hover, .mini-slot-btn.picked {
-    border-color: var(--gold);
-    background: var(--gold-tint);
-  }
-  .mini-slot-btn strong { display: block; font-family: 'Outfit', sans-serif; font-size: 15px; }
-  .mini-slot-btn small { font-size: 9.5px; font-weight: 800; color: var(--emerald); }
-
-  /* Feedback de Consecuencia entre decisiones */
-  .feedback-banner {
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin-bottom: 16px;
-    font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1.4;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .feedback-banner.good { background: var(--emerald-tint); color: #14532D; border: 1px solid #A7F3D0; }
-  .feedback-banner.warn { background: var(--danger-tint); color: #7F1D1D; border: 1px solid #FECACA; }
-
-  /* ================= PANTALLA FINAL: RANGO S/A/B/C Y RECOMPENSAS ================= */
-  .rank-hero {
-    text-align: center;
-    padding: 10px 0 18px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 18px;
-  }
-  .rank-medallion {
-    width: 78px;
-    height: 78px;
-    margin: 0 auto 10px;
-    border-radius: 24px;
-    background: var(--gold-grad);
-    color: #FFFFFF;
-    font-family: 'Outfit', sans-serif;
-    font-size: 42px;
-    font-weight: 900;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 14px 30px rgba(197, 137, 43, 0.32);
-  }
-  .rank-archetype {
-    font-size: clamp(22px, 3.6vw, 28px);
-    font-weight: 900;
-    letter-spacing: -0.5px;
-  }
-  .rank-summary-line {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-
-  .dossier-summary {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-    margin-bottom: 18px;
-  }
-  @media (max-width: 520px) {
-    .dossier-summary { grid-template-columns: minmax(0, 1fr); }
-  }
-  .dossier-item {
+  .sec-title { font-size: clamp(23px, 3.5vw, 30px); font-weight: 900; letter-spacing: -0.5px; }
+  .sec-note {
     background: var(--bg-pearl);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 10px 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-  .dossier-item img {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    object-fit: cover;
-    background: var(--bg-white);
-    border: 1px solid var(--border);
-    flex-shrink: 0;
-  }
-  .dossier-meta { min-width: 0; }
-  .dossier-meta small {
-    display: block;
-    font-size: 9.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    color: var(--gold-dark);
-  }
-  .dossier-meta strong {
-    display: block;
-    font-size: 12.5px;
-    font-weight: 800;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .reward-unlock-card {
-    background: linear-gradient(135deg, #FFFFFF 0%, #FDF8EE 100%);
-    border: 1.5px solid var(--gold);
-    border-radius: 18px;
-    padding: 16px;
+    border-left: 3px solid var(--gold);
+    border-radius: 11px;
+    padding: 9px 13px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.45;
     margin-bottom: 12px;
   }
-  .reward-code-pill {
-    display: inline-block;
-    font-family: monospace;
-    font-size: 12px;
-    font-weight: 800;
-    background: var(--ink);
-    color: #FFFFFF;
-    padding: 4px 10px;
-    border-radius: 8px;
-    margin-bottom: 8px;
-  }
+  .sec-note b { color: var(--text-primary); font-weight: 700; }
 
-  /* ================= BÓVEDA COMPLETA POST-CRÉDITOS (CONSERVA TODA TU OPERACIÓN) ================= */
-  .vault-drawer {
-    display: none;
-    max-width: var(--max-vault);
-    width: 100%;
-    margin: 0 auto;
-    padding: 18px 12px 70px;
-  }
-  .vault-drawer.active {
-    display: block;
-    animation: cardEnter 0.3s var(--ease);
-  }
-  .vault-top-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .vault-tabs {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    max-width: 100%;
-  }
-  .vault-tabs::-webkit-scrollbar { display: none; }
-  .v-tab {
-    border: 1px solid var(--border-strong);
-    background: var(--bg-white);
-    color: var(--muted);
-    padding: 8px 14px;
+  .btn-gold-pill {
+    background: var(--gold-grad);
+    color: #FFFFFF;
+    border: none;
+    padding: 9px 15px;
     border-radius: 100px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
     cursor: pointer;
-    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 5px 14px rgba(197, 137, 43, 0.22);
   }
-  .v-tab.active {
-    background: var(--ink);
-    color: #FFFFFF;
-    border-color: var(--ink);
-  }
-  .vault-pane { display: none; }
-  .vault-pane.active { display: block; }
 
-  /* Controles y Grilla de la Bóveda */
   .sticky-controls {
+    position: sticky;
+    top: 56px;
+    z-index: 800;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 9px 0 11px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 9px;
   }
   .filter-scroll {
     display: flex;
@@ -766,19 +608,39 @@
     max-width: 100%;
   }
   .filter-scroll::-webkit-scrollbar { display: none; }
+
   .f-chip {
     background: var(--bg-white);
-    color: var(--muted);
+    color: var(--text-secondary);
     border: 1px solid var(--border-strong);
     padding: 7px 12px;
     border-radius: 100px;
     font-family: inherit;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     white-space: nowrap;
   }
-  .f-chip.active { background: var(--gold-grad); color: #FFFFFF; border-color: transparent; font-weight: 800; }
+  .f-chip .cnt {
+    font-size: 10px;
+    font-weight: 800;
+    background: var(--bg-pearl);
+    padding: 1px 6px;
+    border-radius: 100px;
+  }
+  .f-chip.active {
+    background: var(--text-primary);
+    color: #FFFFFF;
+    border-color: var(--text-primary);
+    font-weight: 800;
+  }
+  .f-chip.active .cnt {
+    background: var(--gold);
+    color: #FFFFFF;
+  }
 
   .search-field {
     display: flex;
@@ -786,41 +648,89 @@
     background: var(--bg-pearl);
     border: 1.5px solid var(--border);
     border-radius: 100px;
-    padding: 8px 14px;
+    padding: 8px 13px;
     width: 100%;
     max-width: 320px;
   }
   @media (max-width: 700px) { .search-field { max-width: 100%; } }
+  .search-field:focus-within {
+    background: var(--bg-white);
+    border-color: var(--gold);
+  }
+  .search-field i.fa-magnifying-glass { color: var(--text-secondary); font-size: 13px; margin-right: 8px; }
   .search-field input {
     border: none;
     background: transparent;
     width: 100%;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
-    color: var(--ink);
+    color: var(--text-primary);
     outline: none;
-    margin-left: 8px;
+  }
+  @media (max-width: 768px) {
+    .search-field input, .cm-search input { font-size: 16px; }
   }
 
+  .clear-btn {
+    display: none;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    border: none;
+    background: var(--border);
+    color: var(--text-primary);
+    font-size: 10px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .clear-btn.visible { display: flex; }
+
+  .btn-wa-missing {
+    display: none;
+    align-items: center;
+    gap: 7px;
+    background: #ECFDF5;
+    color: #15803D;
+    border: 1px solid #A7F3D0;
+    padding: 9px 14px;
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .btn-wa-missing.visible { display: inline-flex; }
+
+  /* ================= GRILLA Y TARJETAS DE PRODUCTO ================= */
   .product-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    gap: 15px;
   }
-  @media (max-width: 960px) { .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 960px) { .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
   @media (max-width: 640px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 
   .prod-card {
     background: var(--bg-white);
     border: 1px solid var(--border);
-    border-radius: 18px;
+    border-radius: 16px;
     padding: 9px;
     display: flex;
     flex-direction: column;
     box-shadow: var(--shadow-sm);
+    transition: transform 0.2s var(--ease), border-color 0.2s, box-shadow 0.2s;
     min-width: 0;
   }
+  .prod-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold-border);
+    box-shadow: var(--shadow-md);
+  }
+
   .prod-media {
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -828,163 +738,643 @@
     border-radius: 12px;
     overflow: hidden;
     position: relative;
-    margin-bottom: 8px;
+    margin-bottom: 9px;
     cursor: pointer;
   }
-  .prod-media img { width: 100%; height: 100%; object-fit: cover; }
-  .float-select-btn {
+  .prod-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s var(--ease);
+  }
+  .prod-card:hover .prod-media img { transform: scale(1.04); }
+
+  .zoom-corner-badge {
     position: absolute;
-    top: 7px;
+    bottom: 7px;
     right: 7px;
-    z-index: 3;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
+    z-index: 2;
     background: rgba(255, 255, 255, 0.92);
-    color: var(--ink);
-    font-size: 12px;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 3px 7px;
+    font-size: 9px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    pointer-events: none;
+  }
+
+  .soldout-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: rgba(255, 255, 255, 0.84);
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
   }
-  .float-select-btn.added { background: var(--gold-grad); color: #FFFFFF; border-color: transparent; }
+  .soldout-pill {
+    background: var(--text-primary);
+    color: #FFFFFF;
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 100px;
+    text-transform: uppercase;
+  }
+
+  .prod-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
   .prod-name {
     font-size: 12.5px;
     font-weight: 700;
     line-height: 1.3;
+    color: var(--text-primary);
     margin-bottom: 3px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .prod-status { font-size: 11.5px; font-weight: 800; color: var(--gold-dark); margin-bottom: 8px; }
-  .btn-order-card {
+  .prod-meta {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+  .prod-status {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold-dark);
+    margin-bottom: 9px;
+  }
+
+  .prod-actions {
     margin-top: auto;
-    width: 100%;
-    min-height: 36px;
+    display: flex;
+    gap: 6px;
+  }
+  .btn-order-card {
+    flex: 1;
+    min-height: 37px;
+    padding: 7px 8px;
     border-radius: 10px;
-    border: 1px solid var(--border-strong);
-    background: var(--bg-pearl);
-    color: var(--ink);
+    border: none;
+    background: var(--text-primary);
+    color: #FFFFFF;
     font-family: inherit;
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background 0.2s;
+  }
+  .btn-order-card:hover:not(:disabled) { background: var(--gold-dark); }
+  .btn-order-card:disabled {
+    background: var(--bg-soft);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+  }
+
+  .btn-cart-add {
+    width: 37px;
+    min-height: 37px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-pearl);
+    color: var(--text-primary);
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.18s;
+  }
+  .btn-cart-add:hover { border-color: var(--gold); }
+  .btn-cart-add.added {
+    background: var(--gold-grad);
+    color: #FFFFFF;
+    border-color: transparent;
+  }
+
+  /* ================= CARRITO LATERAL DE TIENDA ================= */
+  .cart-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10500;
+    background: rgba(17, 24, 39, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .cart-drawer-backdrop.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .cart-drawer {
+    width: 100%;
+    max-width: 410px;
+    height: 100%;
+    background: var(--bg-white);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.32s var(--ease);
+    box-shadow: -18px 0 44px rgba(17, 24, 39, 0.18);
+  }
+  .cart-drawer-backdrop.active .cart-drawer { transform: translateX(0); }
+
+  .cd-head {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cd-head h3 { font-size: 18px; font-weight: 800; }
+  .cd-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cd-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-pearl);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 9px;
+  }
+  .cd-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: var(--bg-white);
+    flex-shrink: 0;
+  }
+  .cd-item-info { flex: 1; min-width: 0; }
+  .cd-item-name { font-size: 12.5px; font-weight: 700; line-height: 1.25; }
+  .cd-item-sub { font-size: 11px; font-weight: 700; color: var(--gold-dark); margin-top: 2px; }
+  .cd-qty {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 2px 6px;
+  }
+  .cd-qty button {
+    border: none;
+    background: transparent;
+    width: 22px;
+    height: 22px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .cd-qty span { font-size: 12px; font-weight: 800; min-width: 14px; text-align: center; }
+
+  .delivery-mode-box {
+    background: var(--bg-pearl);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px;
+    margin-top: 4px;
+  }
+  .dm-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .dm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .dm-opt {
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-white);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.18s;
+  }
+  .dm-opt strong { display: block; font-size: 12px; font-weight: 800; color: var(--text-primary); }
+  .dm-opt small { font-size: 10.5px; color: var(--text-secondary); font-weight: 600; }
+  .dm-opt.selected {
+    border-color: var(--gold);
+    background: var(--gold-tint);
+  }
+
+  .cd-foot {
+    padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: var(--bg-white);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .btn-checkout-wa {
+    width: 100%;
+    padding: 14px;
+    border-radius: 13px;
+    border: none;
+    background: #16A34A;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-clear-cart {
+    width: 100%;
+    padding: 9px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
     cursor: pointer;
   }
 
-  /* Tablero Dinámicas 100% Visible en Celular */
+  /* Barra flotante rápida del carrito */
+  .floating-cart-pill {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    z-index: 940;
+    background: var(--text-primary);
+    color: #FFFFFF;
+    border-radius: 100px;
+    padding: 11px 17px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transform: translateY(140px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.28s var(--ease);
+  }
+  @media (max-width: 900px) {
+    .floating-cart-pill {
+      bottom: calc(78px + env(safe-area-inset-bottom));
+      right: 12px;
+    }
+  }
+  .floating-cart-pill.visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ================= 4. DINÁMICAS (TODOS LOS PUESTOS VISIBLES EN CELULAR) ================= */
+  .raffle-switch {
+    display: inline-flex;
+    max-width: 100%;
+    background: var(--bg-pearl);
+    border: 1px solid var(--border);
+    padding: 4px;
+    border-radius: 100px;
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+  .raffle-sw-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 8px 15px;
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .raffle-sw-btn.active {
+    background: var(--bg-white);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+  }
+  .raffle-sw-btn.active i { color: var(--gold); }
+
   .sorteo-layout {
     display: grid;
-    grid-template-columns: 290px minmax(0, 1fr);
+    grid-template-columns: 300px minmax(0, 1fr);
     gap: 16px;
     align-items: start;
     width: 100%;
   }
   @media (max-width: 880px) {
-    .sorteo-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .sorteo-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
   }
+
   .sorteo-prize-card, .sorteo-board-card {
     background: var(--bg-white);
     border: 1px solid var(--border);
     border-radius: 20px;
     padding: 16px;
     box-shadow: var(--shadow-sm);
+    width: 100%;
     min-width: 0;
   }
   @media (max-width: 640px) {
-    .sorteo-board-card { padding: 12px; }
+    .sorteo-prize-card { padding: 13px; }
+    .sorteo-board-card { padding: 11px; border-radius: 18px; }
   }
-  .sorteo-prize-top { display: flex; flex-direction: column; }
-  .sorteo-banner-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
-  @media (max-width: 640px) {
-    .sorteo-prize-top.has-img { flex-direction: row; align-items: center; gap: 12px; }
-    .sorteo-prize-top.has-img .sorteo-banner-img { width: 82px; height: 82px; margin-bottom: 0; }
-  }
-  .urgency-box { background: var(--bg-pearl); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; margin-bottom: 12px; }
-  .urgency-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
-  .urgency-track { width: 100%; height: 8px; background: var(--border); border-radius: 100px; overflow: hidden; }
-  .urgency-fill { height: 100%; background: var(--gold-grad); border-radius: 100px; }
 
-  .raffle-mini-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; width: 100%; }
+  .sorteo-prize-top { display: flex; flex-direction: column; }
+  .sorteo-banner-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    display: block;
+    flex-shrink: 0;
+  }
+  .sorteo-price {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--gold-dark);
+    margin: 4px 0;
+  }
+  @media (max-width: 640px) {
+    .sorteo-prize-top.has-img {
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+    }
+    .sorteo-prize-top.has-img .sorteo-banner-img {
+      width: 82px;
+      height: 82px;
+      margin-bottom: 0;
+      border-radius: 12px;
+    }
+    .sorteo-price { font-size: 21px; }
+  }
+
+  .urgency-box {
+    background: var(--bg-pearl);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 13px;
+    margin-bottom: 12px;
+  }
+  .urgency-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .urgency-top .u-left { color: var(--gold-dark); }
+  .urgency-track {
+    width: 100%;
+    height: 8px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .urgency-fill {
+    height: 100%;
+    background: var(--gold-grad);
+    border-radius: 100px;
+    transition: width 0.4s var(--ease);
+  }
+
+  .raffle-mini-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+    width: 100%;
+  }
   .rmf-btn {
     border: 1px solid var(--border-strong);
     background: var(--bg-white);
-    color: var(--muted);
+    color: var(--text-secondary);
     padding: 6px 11px;
     border-radius: 100px;
     font-family: inherit;
     font-size: 11px;
     font-weight: 800;
     cursor: pointer;
+    white-space: nowrap;
   }
   @media (max-width: 480px) {
-    .raffle-mini-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .rmf-btn { width: 100%; text-align: center; }
+    .raffle-mini-filters {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .rmf-btn {
+      width: 100%;
+      text-align: center;
+      padding: 7px 4px;
+    }
   }
-  .rmf-btn.active { border-color: var(--gold); background: var(--gold-tint); color: var(--gold-dark); }
+  .rmf-btn.active {
+    border-color: var(--gold);
+    background: var(--gold-tint);
+    color: var(--gold-dark);
+  }
 
   .puestos-grid {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 6px;
+    gap: 7px;
     width: 100%;
   }
-  @media (max-width: 1020px) { .puestos-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .puestos-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; } }
-  @media (max-width: 345px) { .puestos-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 1040px) {
+    .puestos-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+  }
+  @media (max-width: 600px) {
+    .puestos-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+    }
+  }
 
   .puesto-box {
     background: var(--bg-white);
     border: 1px solid var(--border-strong);
-    border-radius: 10px;
+    border-radius: 11px;
     padding: 7px 2px;
     text-align: center;
     cursor: pointer;
+    transition: transform 0.16s, border-color 0.16s, background 0.16s;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 60px;
+    min-height: 64px;
     min-width: 0;
+    width: 100%;
     overflow: hidden;
   }
-  .pb-label { font-size: 7.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-  .pb-id { font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 800; margin: 1px 0; }
-  .pb-nums { font-size: 8px; font-weight: 800; color: var(--emerald); text-transform: uppercase; overflow-wrap: anywhere; }
-  .puesto-box.pendiente { border: 1.5px dashed var(--gold); background: var(--gold-tint); }
-  .puesto-box.pendiente .pb-nums { color: var(--gold-dark); }
-  .puesto-box.ocupado { background: var(--bg-soft); border-color: var(--border); opacity: 0.65; cursor: not-allowed; }
-  .puesto-box.ocupado .pb-id { text-decoration: line-through; color: var(--muted); }
-  .puesto-box.ocupado .pb-nums { color: var(--muted); }
-
-  /* Cápsula de lista en Bóveda */
-  .quote-capsule {
-    position: fixed;
-    right: 16px;
-    bottom: 16px;
-    z-index: 950;
-    background: rgba(255, 255, 255, 0.97);
-    border: 1.5px solid var(--gold);
-    border-radius: 16px;
-    padding: 10px 14px;
-    box-shadow: var(--shadow-lg);
-    display: none;
-    align-items: center;
-    gap: 12px;
+  .puesto-box:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+    background: var(--gold-tint);
   }
-  .quote-capsule.visible { display: flex; }
+  .pb-label {
+    font-size: 7.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .pb-id {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 2px 0;
+    line-height: 1.1;
+  }
+  .pb-nums {
+    font-size: 8px;
+    font-weight: 800;
+    color: var(--emerald);
+    text-transform: uppercase;
+    line-height: 1.15;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 600px) {
+    .puesto-box { padding: 6px 2px; min-height: 56px; border-radius: 9px; }
+    .pb-label { font-size: 6.8px; }
+    .pb-id { font-size: 14px; margin: 1px 0; }
+    .pb-nums { font-size: 7.2px; }
+  }
 
-  /* Modal Lupa HD */
+  .puesto-box.pendiente {
+    border: 1.5px dashed var(--gold);
+    background: var(--gold-tint);
+  }
+  .puesto-box.pendiente .pb-nums { color: var(--gold-dark); }
+
+  .puesto-box.ocupado {
+    background: var(--bg-soft);
+    border-color: var(--border);
+    cursor: not-allowed;
+    opacity: 0.68;
+  }
+  .puesto-box.ocupado:hover { transform: none; background: var(--bg-soft); }
+  .puesto-box.ocupado .pb-id { text-decoration: line-through; color: var(--text-secondary); }
+  .puesto-box.ocupado .pb-nums { color: var(--text-secondary); }
+
+  /* ================= 5. INFORMACIÓN RESUMIDA ================= */
+  .info-bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 700px) { .info-bento { grid-template-columns: minmax(0, 1fr); } }
+
+  .info-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .info-card.gold-featured {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #FFFFFF 0%, #FDF8EE 100%);
+    border-color: var(--gold-border);
+  }
+  .ic-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .ic-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background: var(--gold-tint);
+    color: var(--gold-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .ic-head h3 { font-size: 15.5px; font-weight: 800; }
+  .ic-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    line-height: 1.48;
+    color: var(--text-secondary);
+  }
+  .ic-list b { color: var(--text-primary); }
+  .ic-list li { display: flex; align-items: flex-start; gap: 8px; }
+  .ic-list li i { color: var(--gold); font-size: 11px; margin-top: 5px; flex-shrink: 0; }
+
+  /* ================= MODALES (COMBOS Y LUPA HD) ================= */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 10000;
-    background: rgba(15, 23, 42, 0.5);
-    backdrop-filter: blur(8px);
+    z-index: 10800;
+    background: rgba(17, 24, 39, 0.45);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -993,205 +1383,810 @@
     pointer-events: none;
     transition: opacity 0.2s ease;
   }
-  .modal-backdrop.active { opacity: 1; pointer-events: auto; }
-  .zoom-sheet {
+  .modal-backdrop.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .combo-sheet, .zoom-sheet {
     background: var(--bg-white);
+    border: 1px solid var(--border);
     border-radius: 22px;
     width: 100%;
-    max-width: 450px;
-    padding: 15px;
+    box-shadow: var(--shadow-lg);
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+  }
+  .combo-sheet { max-width: 680px; max-height: 88dvh; }
+  .zoom-sheet { max-width: 450px; max-height: 90dvh; padding: 15px; gap: 10px; }
+
+  @media (max-width: 640px) {
+    .modal-backdrop { align-items: flex-end; padding: 0; }
+    .combo-sheet, .zoom-sheet {
+      border-radius: 22px 22px 0 0;
+      border-bottom: none;
+      max-width: 100%;
+      padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    }
+  }
+
+  .cm-top {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 10px;
-    box-shadow: var(--shadow-lg);
+  }
+  .cm-title { font-size: 16px; font-weight: 800; }
+  .cm-sub { font-size: 11.5px; color: var(--text-secondary); }
+  .icon-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--bg-pearl);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cm-steps {
+    display: flex;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--bg-pearl);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cm-steps::-webkit-scrollbar { display: none; }
+  .cm-step-btn {
+    flex: 1;
+    min-width: 140px;
+    background: var(--bg-white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text-primary);
+    text-align: left;
+  }
+  .cm-step-btn.active { border-color: var(--text-primary); }
+  .cm-step-btn.done { border-color: var(--gold); background: var(--gold-tint); }
+  .cm-step-idx {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: var(--bg-pearl);
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cm-step-btn.active .cm-step-idx { background: var(--text-primary); color: #FFFFFF; }
+  .cm-step-btn.done .cm-step-idx { background: var(--gold-grad); color: #FFFFFF; }
+  .cm-step-meta { overflow: hidden; }
+  .cm-step-lbl { font-size: 9.5px; font-weight: 800; text-transform: uppercase; color: var(--text-secondary); }
+  .cm-step-pick { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .cm-content { padding: 14px 18px; overflow-y: auto; flex: 1; min-height: 0; }
+  .cm-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-pearl);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+  }
+  .cm-search input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--text-primary);
+    outline: none;
+  }
+  .cm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 560px) { .cm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .cm-card {
+    background: var(--bg-white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: relative;
+    min-width: 0;
+  }
+  .cm-card.selected { border-color: var(--gold); background: var(--gold-tint); }
+  .cm-check {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: var(--gold-grad);
+    color: #FFFFFF;
+    font-size: 10px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .cm-card.selected .cm-check { display: flex; }
+  .cm-img { width: 100%; aspect-ratio: 1 / 1; border-radius: 9px; overflow: hidden; background: var(--bg-pearl); }
+  .cm-img img { width: 100%; height: 100%; object-fit: cover; }
+  .cm-name { font-size: 12px; font-weight: 700; line-height: 1.25; }
+  .cm-subtxt { font-size: 10.5px; color: var(--gold-dark); font-weight: 600; }
+
+  .cm-bottom {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cm-prog { font-size: 12px; color: var(--text-secondary); font-weight: 700; }
+  .cm-prog b { color: var(--text-primary); }
+  .cm-wa-btn {
+    background: var(--gold-grad);
+    color: #FFFFFF;
+    border: none;
+    padding: 11px 15px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+  .cm-wa-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  /* Lupa HD */
+  .zoom-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .zoom-tip {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold-dark);
+    background: var(--gold-tint);
+    border: 1px solid var(--gold-border);
+    padding: 5px 11px;
+    border-radius: 100px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .zoom-stage {
     width: 100%;
     aspect-ratio: 1 / 1;
-    max-height: 54dvh;
+    max-height: 52dvh;
     background: var(--bg-pearl);
     border: 1px solid var(--border);
     border-radius: 14px;
     overflow: hidden;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     touch-action: none;
     cursor: zoom-in;
+    user-select: none;
   }
-  .zoom-modal-img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.18s ease-out; pointer-events: none; }
-  .zoom-ctrls { display: flex; justify-content: center; gap: 8px; }
+  .zoom-stage.zoomed { cursor: grab; }
+  .zoom-modal-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-origin: center center;
+    transition: transform 0.18s ease-out;
+    pointer-events: none;
+  }
+  .zoom-stage.dragging .zoom-modal-img { transition: none; }
+  .zoom-ctrls { display: flex; align-items: center; justify-content: center; gap: 8px; }
   .z-btn {
     height: 34px;
+    min-width: 34px;
     padding: 0 12px;
     border-radius: 9px;
     border: 1px solid var(--border-strong);
     background: var(--bg-pearl);
+    color: var(--text-primary);
     font-family: inherit;
     font-size: 12px;
     font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .z-badge {
+    min-width: 52px;
+    height: 34px;
+    font-size: 12px;
+    font-weight: 800;
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .zoom-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .zoom-title { font-size: 13.5px; font-weight: 800; }
+  .zoom-status {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--gold-dark);
+    background: var(--gold-tint);
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .zoom-actions-row { display: flex; gap: 8px; }
+  .zoom-order-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 11px;
+    border: none;
+    background: var(--text-primary);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+  .zoom-cart-btn {
+    padding: 12px 15px;
+    border-radius: 11px;
+    border: none;
+    background: var(--gold-grad);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
     cursor: pointer;
   }
 
-  .toast-game {
+  /* Skeletons & Empty */
+  .skeleton-card {
+    background: var(--bg-white);
+    border-radius: 16px;
+    padding: 9px;
+    border: 1px solid var(--border);
+  }
+  .skel-box {
+    background: linear-gradient(90deg, #F1F3F7 25%, #F9FAFC 50%, #F1F3F7 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.3s infinite linear;
+    border-radius: 10px;
+  }
+  .skel-img { width: 100%; aspect-ratio: 1 / 1; margin-bottom: 9px; }
+  .skel-line { height: 11px; margin-bottom: 6px; }
+  .skel-line.short { width: 55%; }
+  .skel-btn { height: 35px; margin-top: 8px; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  .empty-box {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 32px 18px;
+    background: var(--bg-pearl);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .toast-msg {
     position: fixed;
     left: 50%;
-    bottom: 20px;
+    bottom: 24px;
     transform: translateX(-50%) translateY(90px);
-    z-index: 9800;
-    background: var(--ink);
+    z-index: 12000;
+    background: var(--text-primary);
     color: #FFFFFF;
-    padding: 10px 16px;
+    padding: 10px 18px;
     border-radius: 100px;
     font-size: 12px;
     font-weight: 700;
     box-shadow: var(--shadow-lg);
-    transition: transform 0.28s var(--ease);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s var(--ease);
     white-space: nowrap;
   }
-  .toast-game.show { transform: translateX(-50%) translateY(0); }
+  .toast-msg.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* ================= FOOTER ================= */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-pearl);
+    padding: 24px 18px;
+  }
+  @media (max-width: 900px) {
+    .site-footer {
+      padding-bottom: calc(var(--dock-space) + 22px + env(safe-area-inset-bottom));
+    }
+  }
+  .footer-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .footer-sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+  .footer-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .social-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-strong);
+    padding: 8px 13px;
+    border-radius: 100px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .social-chip i.fa-whatsapp { color: var(--emerald); font-size: 15px; }
 </style>
 </head>
 <body>
 
 <audio id="bgMusic" loop preload="auto"></audio>
 
-<!-- ================= HUD TÁCTICO MINIMALISTA ================= -->
-<header class="tactical-hud">
-  <div class="hud-inner">
-    <div class="hud-brand" onclick="returnToGameView()" title="Volver a la partida">
-      <div class="hud-logo">
-        <img src="logo.png"
-             onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w400';}else{this.parentElement.style.display='none';}"
-             alt="JS">
-      </div>
-      <div class="hud-callsign">JOHN<span>STIVEN</span></div>
-    </div>
+<div class="toast-msg" id="toastMsg">Producto agregado al carrito</div>
 
-    <div class="hud-meters">
-      <div class="hud-pill" id="hudScorePill" title="Puntos de Presencia">
-        <i class="fa-solid fa-bolt gold-ic"></i> <span id="hudScoreVal">0</span> PTS
-      </div>
-      <div class="hud-pill" id="hudShieldPill" title="Integridad Garantía 18k">
-        <i class="fa-solid fa-shield-halved shield-ic"></i> <span id="hudShieldVal">100</span>%
-      </div>
-      <div class="hud-pill" id="hudCluesPill" title="Archivos Secretos Desencriptados">
-        <i class="fa-solid fa-key gold-ic"></i> <span id="hudCluesVal">0/2</span>
-      </div>
-    </div>
+<!-- ================= BARRA SUPERIOR ================= -->
+<div class="top-bar">
+  Medellín hasta <b>10:00 p. m.</b> · <span>Oro Laminado 18k (5 años de garantía)</span> · Envíos por <b>Interrapidísimo</b>
+</div>
 
-    <div class="hud-actions">
-      <button type="button" class="hud-vault-btn" id="hudVaultBtn" onclick="toggleVaultView()">
-        <i class="fa-solid fa-vault"></i> <span id="hudVaultTxt">Bóveda</span>
-      </button>
-      <button type="button" class="hud-icon-btn" id="musicToggleBtn" onclick="toggleBgMusic()" aria-label="Audio táctico">
+<!-- ================= HEADER TIENDA ================= -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-group">
+      <div class="brand-logo" onclick="switchView('home')">
+        <div class="logo-frame">
+          <img src="logo.png"
+               onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w400';}else{this.parentElement.style.display='none';}"
+               alt="Logo John Stiven">
+        </div>
+        <div class="brand-wordmark">JOHN<span>STIVEN</span></div>
+      </div>
+
+      <button type="button" class="music-pill" id="musicToggleBtn" onclick="toggleBgMusic()" aria-label="Música">
         <i class="fa-solid fa-music" id="musicIcon"></i>
       </button>
     </div>
-  </div>
-  <div class="hud-progress-rail">
-    <div class="hud-progress-fill" id="hudProgressFill"></div>
+
+    <nav class="desktop-nav" aria-label="Categorías de la tienda">
+      <button type="button" class="nav-pill-btn active" data-view="home" onclick="switchView('home')">Inicio</button>
+      <button type="button" class="nav-pill-btn" data-view="joyeria" onclick="switchView('joyeria')">Oro 18k</button>
+      <button type="button" class="nav-pill-btn" data-view="perfumes" onclick="switchView('perfumes')">Perfumería</button>
+      <button type="button" class="nav-pill-btn" data-view="sorteos" onclick="switchView('sorteos')">Dinámicas</button>
+      <button type="button" class="nav-pill-btn" data-view="info" onclick="switchView('info')">Envíos y Garantía</button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="header-sorteo-btn" onclick="switchView('sorteos')">
+        <i class="fa-solid fa-ticket"></i> <span>Sorteo</span>
+      </button>
+      <button type="button" class="cart-header-btn" onclick="toggleCartDrawer(true)">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-lbl">Carrito</span>
+        <span class="cart-badge" id="headerCartCount">0</span>
+      </button>
+    </div>
   </div>
 </header>
 
-<!-- ================= CONTENEDOR DE PARTIDA ================= -->
-<main class="game-stage" id="gameStage">
-  <div id="gameMount"></div>
-</main>
+<!-- ================= BARRA INFERIOR EN CELULARES ================= -->
+<nav class="mobile-floating-dock" aria-label="Menú móvil">
+  <button type="button" class="dock-btn active" data-view="home" onclick="switchView('home')">
+    <i class="fa-solid fa-house"></i><span>Inicio</span>
+  </button>
+  <button type="button" class="dock-btn" data-view="joyeria" onclick="switchView('joyeria')">
+    <i class="fa-solid fa-gem"></i><span>Oro 18k</span>
+  </button>
+  <button type="button" class="dock-btn" data-view="perfumes" onclick="switchView('perfumes')">
+    <i class="fa-solid fa-spray-can-sparkles"></i><span>Perfumes</span>
+  </button>
+  <button type="button" class="dock-btn" data-view="sorteos" onclick="switchView('sorteos')">
+    <i class="fa-solid fa-ticket"></i><span>Dinámicas</span>
+  </button>
+  <button type="button" class="dock-btn" data-view="info" onclick="switchView('info')">
+    <i class="fa-solid fa-shield-halved"></i><span>Info</span>
+  </button>
+</nav>
 
-<!-- ================= RECOMPENSA POST-CRÉDITOS: BÓVEDA COMPLETA & DINÁMICAS EN VIVO ================= -->
-<section class="vault-drawer" id="vaultDrawer">
-  <div class="vault-top-bar">
-    <div>
-      <div class="stage-tag"><i class="fa-solid fa-unlock-keyhole"></i> Acceso Clasificado Desbloqueado</div>
-      <h2 style="font-size: 22px; font-weight: 900; margin-top: 6px;">Bóveda Central & Tablero en Vivo</h2>
+<!-- ================= CONTENIDO DE LA TIENDA ================= -->
+<main class="main-shell">
+
+  <!-- 1. INICIO -->
+  <section id="view-home" class="view-section active">
+    <div class="hero-banner">
+      <div class="status-chip"><span class="pulse-dot"></span> Tienda Oficial · Medellín & Envíos Nacionales</div>
+      <h1 class="hero-headline" id="dynamicGreeting">¡HOLA, <span>BIENVENIDO</span>!</h1>
+      <p class="hero-subline">Oro Laminado 18k con 5 años de garantía y Perfumería 100&nbsp;% Original.</p>
     </div>
-    <button type="button" class="cta-secondary" style="width: auto; margin-top: 0; padding: 9px 14px;" onclick="returnToGameView()">
-      <i class="fa-solid fa-gamepad"></i> Volver a mi Expediente
-    </button>
-  </div>
 
-  <div class="vault-tabs" style="margin-bottom: 16px;">
-    <button type="button" class="v-tab active" data-vp="sorteos" onclick="switchVaultPane('sorteos')"><i class="fa-solid fa-ticket"></i> Tablero 50 Puestos</button>
-    <button type="button" class="v-tab" data-vp="perfumes" onclick="switchVaultPane('perfumes')"><i class="fa-solid fa-spray-can-sparkles"></i> Perfumería (+1.500)</button>
-    <button type="button" class="v-tab" data-vp="joyas" onclick="switchVaultPane('joyas')"><i class="fa-solid fa-gem"></i> Oro Laminado 18k</button>
-  </div>
-
-  <!-- Panel 1: Dinámicas completas en vivo -->
-  <div class="vault-pane active" id="vp-sorteos">
-    <div style="display:flex; gap:6px; margin-bottom:12px;">
-      <button type="button" class="f-chip active" id="seg-perfumes" onclick="switchSorteoType('perfumes')">Perfumería</button>
-      <button type="button" class="f-chip" id="seg-joyas" onclick="switchSorteoType('joyas')">Oro 18k</button>
-    </div>
-    <div id="board-dinamica-perfumes"></div>
-    <div id="board-dinamica-joyas" style="display:none;"></div>
-  </div>
-
-  <!-- Panel 2: Archivo completo de Perfumería -->
-  <div class="vault-pane" id="vp-perfumes">
-    <div class="sticky-controls">
-      <div class="search-field">
-        <i class="fa-solid fa-magnifying-glass" style="color:var(--muted);"></i>
-        <input type="text" id="search-perfumes-inmediata" placeholder="Buscar fragancia en archivo..." oninput="filtrarCatalogo('perfumes-inmediata')">
+    <div class="bento-portals">
+      <div class="portal-box" onclick="switchView('joyeria')">
+        <div class="portal-info">
+          <span class="portal-pill"><i class="fa-solid fa-gem"></i> Garantía 5 años</span>
+          <h2 class="portal-title">Oro Laminado 18k</h2>
+          <p class="portal-desc">Cadenas, topos y dijes listos para entrega.</p>
+          <span class="portal-action">Ver catálogo <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+        <div class="portal-thumb">
+          <img id="portalOroCover" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=500&q=80" alt="Oro Laminado 18k">
+        </div>
       </div>
-      <button type="button" class="secret-btn" onclick="openWhatsApp('Hola John, desbloqueé la Bóveda y quiero cotizar una referencia por envío Interrapidísimo:\n- ')">
-        <i class="fa-brands fa-whatsapp"></i> Consultar otra referencia
+
+      <div class="portal-box" onclick="switchView('perfumes')">
+        <div class="portal-info">
+          <span class="portal-pill"><i class="fa-solid fa-spray-can-sparkles"></i> +1.500 referencias</span>
+          <h2 class="portal-title">Perfumería Original</h2>
+          <p class="portal-desc">Árabes, diseñador y nicho con entrega inmediata.</p>
+          <span class="portal-action">Ver catálogo <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+        <div class="portal-thumb">
+          <img id="portalPerfumeCover" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80" alt="Perfumería Original">
+        </div>
+      </div>
+    </div>
+
+    <div class="studio-strip">
+      <div class="studio-head">
+        <h2><i class="fa-solid fa-layer-group"></i> Arma tu Combo</h2>
+        <span>Elige tus piezas</span>
+      </div>
+      <div class="studio-rail">
+        <button type="button" class="studio-card" onclick="openComboModal('combo-mixto')">
+          <div>
+            <div class="sc-tag">Dúo</div>
+            <div class="sc-name">Perfume + Cadena</div>
+          </div>
+          <i class="fa-solid fa-fire"></i>
+        </button>
+        <button type="button" class="studio-card" onclick="openComboModal('cadena-dije')">
+          <div>
+            <div class="sc-tag">2 piezas</div>
+            <div class="sc-name">Cadena + Dije</div>
+          </div>
+          <i class="fa-solid fa-plus"></i>
+        </button>
+        <button type="button" class="studio-card" onclick="openComboModal('cadena-aretes')">
+          <div>
+            <div class="sc-tag">2 piezas</div>
+            <div class="sc-name">Cadena + Aretes</div>
+          </div>
+          <i class="fa-solid fa-plus"></i>
+        </button>
+        <button type="button" class="studio-card" onclick="openComboModal('completo')">
+          <div>
+            <div class="sc-tag">3 piezas</div>
+            <div class="sc-name">Combo Completo</div>
+          </div>
+          <i class="fa-solid fa-crown"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="homeCombosSection" style="display: none;">
+      <div class="block-header">
+        <h2>Combos destacados</h2>
+        <span>Toca la foto para ampliar</span>
+      </div>
+      <div class="product-grid" id="grid-home-combos"></div>
+    </div>
+  </section>
+
+  <!-- 2. ORO LAMINADO 18K -->
+  <section id="view-joyeria" class="view-section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-kicker">5 años de garantía</div>
+        <h1 class="sec-title">Oro Laminado 18k</h1>
+      </div>
+      <button type="button" class="btn-gold-pill" onclick="openComboModal('cadena-dije')">
+        <i class="fa-solid fa-layer-group"></i> Armar combo
       </button>
     </div>
-    <div id="grid-perfumes-inmediata" class="product-grid"></div>
-  </div>
 
-  <!-- Panel 3: Archivo completo de Oro 18k -->
-  <div class="vault-pane" id="vp-joyas">
+    <div class="sec-note">
+      <b>Medellín:</b> Domicilios hasta las 10:00&nbsp;p.&nbsp;m. (con costo según zona) o recogida. <b>Nacional:</b> Interrapidísimo hasta las 6:00&nbsp;p.&nbsp;m.
+    </div>
+
     <div class="sticky-controls">
       <div class="filter-scroll" id="joyasQuickFilters">
-        <button type="button" class="f-chip active" onclick="setJoyaFilter('todos', this)">Todos (<span id="count-todos">0</span>)</button>
-        <button type="button" class="f-chip" onclick="setJoyaFilter('cadenas', this)">Cadenas (<span id="count-cadenas">0</span>)</button>
-        <button type="button" class="f-chip" onclick="setJoyaFilter('topos', this)">Topos (<span id="count-topos">0</span>)</button>
-        <button type="button" class="f-chip" onclick="setJoyaFilter('dijes', this)">Dijes (<span id="count-dijes">0</span>)</button>
+        <button type="button" class="f-chip active" onclick="setJoyaFilter('todos', this)">Todos <span class="cnt" id="count-todos">0</span></button>
+        <button type="button" class="f-chip" onclick="setJoyaFilter('cadenas', this)">Cadenas <span class="cnt" id="count-cadenas">0</span></button>
+        <button type="button" class="f-chip" onclick="setJoyaFilter('topos', this)">Topos <span class="cnt" id="count-topos">0</span></button>
+        <button type="button" class="f-chip" onclick="setJoyaFilter('dijes', this)">Dijes <span class="cnt" id="count-dijes">0</span></button>
       </div>
+
       <div class="search-field">
-        <i class="fa-solid fa-magnifying-glass" style="color:var(--muted);"></i>
-        <input type="text" id="search-joyas-catalogo" placeholder="Buscar cadena, dije, topo..." oninput="filtrarCatalogo('joyas-catalogo')">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-joyas-catalogo" placeholder="Buscar joya..." oninput="filtrarCatalogo('joyas-catalogo')">
+        <button type="button" class="clear-btn" id="clear-joyas-catalogo" onclick="limpiarBusqueda('joyas-catalogo')" aria-label="Limpiar"><i class="fa-solid fa-xmark"></i></button>
       </div>
     </div>
-    <div id="grid-joyas-catalogo" class="product-grid"></div>
-  </div>
-</section>
 
-<!-- Cápsula de selección en Bóveda -->
-<div class="quote-capsule" id="quoteBar">
-  <div style="font-size:12.5px; font-weight:800;"><span id="quoteCount" style="color:var(--gold-dark);">0</span> en expediente</div>
-  <button type="button" class="secret-btn" style="background:var(--gold-grad); color:#FFF; border:none;" onclick="sendQuoteList()">
-    <i class="fa-brands fa-whatsapp"></i> Reclamar consulta
-  </button>
-  <button type="button" class="hud-icon-btn" onclick="clearQuoteList()" aria-label="Vaciar"><i class="fa-solid fa-xmark"></i></button>
+    <div id="grid-joyas-catalogo" class="product-grid"></div>
+  </section>
+
+  <!-- 3. PERFUMERÍA -->
+  <section id="view-perfumes" class="view-section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-kicker">100 % Original</div>
+        <h1 class="sec-title">Perfumería</h1>
+      </div>
+      <button type="button" class="btn-gold-pill" onclick="openWhatsApp('Hola John, quiero cotizar mejores precios con envío por Interrapidísimo:\n- ')">
+        <i class="fa-solid fa-tags"></i> Cotizar envío
+      </button>
+    </div>
+
+    <div class="sec-note">
+      <b>+1.500 referencias:</b> Entrega inmediata en Medellín. Precios especiales de cotización únicamente por envío <b>Interrapidísimo</b> (corte 6:00&nbsp;p.&nbsp;m.).
+    </div>
+
+    <div class="sticky-controls">
+      <div class="search-field">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-perfumes-inmediata" placeholder="Buscar perfume..." oninput="filtrarCatalogo('perfumes-inmediata')">
+        <button type="button" class="clear-btn" id="clear-perfumes-inmediata" onclick="limpiarBusqueda('perfumes-inmediata')" aria-label="Limpiar"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <button type="button" class="btn-wa-missing" id="btnAskPerfumeWa" onclick="preguntarDisponibilidadPerfume()">
+        <i class="fa-brands fa-whatsapp"></i> Preguntar por WhatsApp
+      </button>
+    </div>
+
+    <div id="grid-perfumes-inmediata" class="product-grid"></div>
+  </section>
+
+  <!-- 4. DINÁMICAS -->
+  <section id="view-sorteos" class="view-section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-kicker">Sorteos en vivo</div>
+        <h1 class="sec-title">Dinámicas</h1>
+      </div>
+    </div>
+
+    <div class="raffle-switch">
+      <button type="button" class="raffle-sw-btn active" id="seg-perfumes" onclick="switchSorteoType('perfumes')">
+        <i class="fa-solid fa-spray-can-sparkles"></i> Perfumería
+      </button>
+      <button type="button" class="raffle-sw-btn" id="seg-joyas" onclick="switchSorteoType('joyas')">
+        <i class="fa-solid fa-gem"></i> Oro 18k
+      </button>
+    </div>
+
+    <div id="board-dinamica-perfumes"></div>
+    <div id="board-dinamica-joyas" style="display: none;"></div>
+  </section>
+
+  <!-- 5. INFORMACIÓN -->
+  <section id="view-info" class="view-section">
+    <div class="sec-header">
+      <div>
+        <div class="sec-kicker">Políticas de tienda</div>
+        <h1 class="sec-title">Envíos y Garantía</h1>
+      </div>
+      <button type="button" class="btn-gold-pill" onclick="openWhatsApp('Hola John, tengo una consulta sobre un pedido.')">
+        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+      </button>
+    </div>
+
+    <div class="info-bento">
+      <div class="info-card gold-featured">
+        <div class="ic-head">
+          <div class="ic-icon"><i class="fa-solid fa-award"></i></div>
+          <h3>Garantía Oro Laminado 18k · 5 años</h3>
+        </div>
+        <ul class="ic-list">
+          <li><i class="fa-solid fa-check"></i><span><b>Cubre:</b> Cambio de color anormal, defectos de fábrica, broches o caída de circones sin golpes.</span></li>
+          <li><i class="fa-solid fa-xmark"></i><span><b>No cubre:</b> Golpes, tirones, cadenas reventadas ni contacto directo con químicos.</span></li>
+          <li><i class="fa-solid fa-wand-magic-sparkles"></i><span><b>Cuidado:</b> Aplica el perfume 5 minutos antes de ponerte la joya y retírala en piscina o mar.</span></li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <div class="ic-head">
+          <div class="ic-icon"><i class="fa-solid fa-motorcycle"></i></div>
+          <h3>Medellín</h3>
+        </div>
+        <ul class="ic-list">
+          <li><i class="fa-solid fa-circle"></i><span><b>Perfumería:</b> Domicilio gratis sujeto a disponibilidad hasta las 10:00&nbsp;p.&nbsp;m.</span></li>
+          <li><i class="fa-solid fa-circle"></i><span><b>Oro 18k:</b> Domicilio con costo adicional según zona o recogida personal.</span></li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <div class="ic-head">
+          <div class="ic-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <h3>Interrapidísimo</h3>
+        </div>
+        <ul class="ic-list">
+          <li><i class="fa-solid fa-circle"></i><span><b>Despacho:</b> Pedidos antes de las 6:00&nbsp;p.&nbsp;m. salen el mismo día hábil.</span></li>
+          <li><i class="fa-solid fa-circle"></i><span><b>Precios especiales:</b> En perfumería aplican únicamente por envío Interrapidísimo.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= BOTÓN FLOTANTE RÁPIDO DEL CARRITO ================= -->
+<div class="floating-cart-pill" id="floatingCartPill" onclick="toggleCartDrawer(true)">
+  <i class="fa-solid fa-bag-shopping" style="color: var(--gold);"></i>
+  <span style="font-size: 12.5px; font-weight: 800;"><span id="floatCartCount">0</span> en tu carrito</span>
+  <span style="background: var(--gold-grad); padding: 4px 10px; border-radius: 100px; font-size: 10.5px; font-weight: 800;">VER</span>
 </div>
 
-<!-- Modal Lupa HD Táctil -->
+<!-- ================= CARRITO LATERAL ================= -->
+<div class="cart-drawer-backdrop" id="cartBackdrop" onclick="if(event.target===this)toggleCartDrawer(false)">
+  <div class="cart-drawer">
+    <div class="cd-head">
+      <h3><i class="fa-solid fa-bag-shopping" style="color: var(--gold); margin-right: 6px;"></i> Tu Carrito</h3>
+      <button type="button" class="icon-close-btn" onclick="toggleCartDrawer(false)" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="cd-body">
+      <div id="cartItemsContainer" style="display: flex; flex-direction: column; gap: 9px;"></div>
+
+      <div class="delivery-mode-box" id="cartDeliveryBox" style="display: none;">
+        <span class="dm-label">¿Cómo deseas recibir tu pedido?</span>
+        <div class="dm-grid">
+          <button type="button" class="dm-opt selected" id="dmEnvio" onclick="setCartDelivery('envio')">
+            <strong>Por Envío</strong>
+            <small>Interrapidísimo</small>
+          </button>
+          <button type="button" class="dm-opt" id="dmDomicilio" onclick="setCartDelivery('domicilio')">
+            <strong>Domicilio</strong>
+            <small>Medellín</small>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cd-foot" id="cartFootBox" style="display: none;">
+      <button type="button" class="btn-checkout-wa" onclick="checkoutCartToWhatsApp()">
+        <i class="fa-brands fa-whatsapp" style="font-size: 17px;"></i> Realizar pedido por WhatsApp
+      </button>
+      <button type="button" class="btn-clear-cart" onclick="clearCart()">Vaciar carrito</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL ARMADOR DE COMBOS ================= -->
+<div class="modal-backdrop" id="comboModalOverlay" onclick="closeComboModal(event)">
+  <div class="combo-sheet" onclick="event.stopPropagation()">
+    <div class="cm-top">
+      <div>
+        <h3 class="cm-title" id="comboModalTitle">Arma tu combo</h3>
+        <p class="cm-sub" id="comboModalSub">Selecciona cada pieza</p>
+      </div>
+      <button type="button" class="icon-close-btn" onclick="closeComboModal()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cm-steps" id="comboStepsBar"></div>
+    <div class="cm-content">
+      <div class="cm-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="comboSearchInput" placeholder="Buscar referencia..." oninput="renderComboStepItems()">
+      </div>
+      <div class="cm-grid" id="comboItemsGrid"></div>
+    </div>
+    <div class="cm-bottom">
+      <div class="cm-prog" id="comboProgressTxt">Selecciona tus piezas</div>
+      <button type="button" class="cm-wa-btn" id="comboSendBtn" onclick="addComboToCartOrWa()" disabled>
+        <i class="fa-solid fa-bag-shopping"></i> Agregar combo
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL LUPA HD ================= -->
 <div class="modal-backdrop" id="zoomModalOverlay" onclick="closeZoomModal(event)">
   <div class="zoom-sheet" onclick="event.stopPropagation()">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span class="stage-tag"><i class="fa-solid fa-expand"></i> Inspección HD</span>
-      <button type="button" class="hud-icon-btn" onclick="closeZoomModal()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="zoom-head">
+      <div class="zoom-tip"><i class="fa-solid fa-magnifying-glass-plus"></i> Pellizca o arrastra</div>
+      <button type="button" class="icon-close-btn" onclick="closeZoomModal()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="zoom-stage" id="zoomStage">
-      <img id="zoomModalImg" class="zoom-modal-img" src="" alt="Inspección HD">
+      <img id="zoomModalImg" class="zoom-modal-img" src="" alt="Vista ampliada">
     </div>
     <div class="zoom-ctrls">
-      <button type="button" class="z-btn" onclick="stepZoom(-1)"><i class="fa-solid fa-minus"></i></button>
-      <button type="button" class="z-btn" id="zoomLevelText">100%</button>
-      <button type="button" class="z-btn" onclick="stepZoom(1)"><i class="fa-solid fa-plus"></i> Zoom</button>
-      <button type="button" class="z-btn" onclick="resetZoom()"><i class="fa-solid fa-rotate-left"></i></button>
+      <button type="button" class="z-btn" onclick="stepZoom(-1)" aria-label="Alejar"><i class="fa-solid fa-minus"></i></button>
+      <div class="z-badge" id="zoomLevelText">100%</div>
+      <button type="button" class="z-btn" onclick="stepZoom(1)" aria-label="Acercar"><i class="fa-solid fa-plus"></i> Zoom</button>
+      <button type="button" class="z-btn" onclick="resetZoom()" aria-label="Restablecer"><i class="fa-solid fa-rotate-left"></i></button>
     </div>
-    <div id="zoomModalTitle" style="font-size:13.5px; font-weight:800; text-align:center;"></div>
+    <div class="zoom-meta-row">
+      <div id="zoomModalTitle" class="zoom-title"></div>
+      <div id="zoomModalStatus" class="zoom-status"></div>
+    </div>
+    <div class="zoom-actions-row">
+      <button type="button" class="zoom-order-btn" onclick="askFromZoomModal()">
+        <i class="fa-brands fa-whatsapp"></i> Pedir ahora
+      </button>
+      <button type="button" class="zoom-cart-btn" onclick="addZoomItemToCart()">
+        <i class="fa-solid fa-plus"></i> Carrito
+      </button>
+    </div>
   </div>
 </div>
 
-<div class="toast-game" id="gameToast"></div>
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="brand-logo" onclick="switchView('home')">
+        <div class="logo-frame" style="width: 29px; height: 29px;">
+          <img src="logo.png"
+               onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w400';}else{this.parentElement.style.display='none';}"
+               alt="Logo John Stiven">
+        </div>
+        <div class="brand-wordmark" style="font-size: 16px;">JOHN<span>STIVEN</span></div>
+      </div>
+      <p class="footer-sub">Medellín, Colombia · Oro Laminado 18k & Perfumería Original</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://wa.me/573245706274?text=Hola%20John%2C%20agr%C3%A9game%20para%20ver%20tus%20estados%20de%20WhatsApp." class="social-chip" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i> Estados de WhatsApp
+      </a>
+      <a href="https://www.tiktok.com/@soyjohnstiven" class="social-chip" target="_blank" rel="noopener">
+        <i class="fa-brands fa-tiktok"></i> @soyjohnstiven
+      </a>
+    </div>
+  </div>
+</footer>
 
 <script>
-  // ================= CONFIGURACIÓN Y CONEXIONES EXISTENTES =================
   const PHONE = "573245706274";
   const DEF_IMG = 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80';
 
@@ -1201,782 +2196,137 @@
   const URL_JOYAS_CAT = `${SHEET_PUB_BASE}?gid=1835000586&single=true&output=csv`;
   const URL_JOYAS_SORTEOS = `${SHEET_PUB_BASE}?gid=1408527128&single=true&output=csv`;
 
-  const FALLBACK_PERFUMES = [
-    { nombre: ' Khamrah Lattafa 100 ml', estado: 'Entrega inmediata', foto: DEF_IMG, fotoHD: DEF_IMG },
-    { nombre: 'Club de Nuit Intense Man', estado: 'Entrega inmediata', foto: DEF_IMG, fotoHD: DEF_IMG },
-    { nombre: 'Yara Lattafa EDP', estado: 'Entrega inmediata', foto: DEF_IMG, fotoHD: DEF_IMG }
-  ];
-  const FALLBACK_JOYAS = [
-    { nombre: 'Cadena Tejido Cubano 18k (50cm)', estado: 'Garantía 5 años', foto: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=500&q=80', fotoHD: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=80' },
-    { nombre: 'Cadena Singapur Oro 18k (45cm)', estado: 'Garantía 5 años', foto: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=500&q=80', fotoHD: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=80' },
-    { nombre: 'Topos Destello Imperial 18k', estado: 'Garantía 5 años', foto: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=500&q=80', fotoHD: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=80' }
-  ];
-
   let globalData = { 'perfumes-inmediata': [], 'joyas-catalogo': [] };
-  let liveFreeRaffleSlots = [];
   let rawSorteoCSVs = { perfumes: '', joyas: '' };
   let sorteoStatusFilter = { perfumes: 'all', joyas: 'all' };
   let activeJoyaFilter = 'todos';
-  let quoteList = [];
+  let cachedHomeCombos = [];
 
-  // ================= 5. HOOKS LIMPIOS DE ANALÍTICA Y TELEMETRÍA =================
-  window.JSGameAnalytics = {
-    listeners: [],
-    onEvent(fn) {
-      if (typeof fn === 'function') this.listeners.push(fn);
-    },
-    track(eventName, payload = {}) {
-      const eventObj = {
-        event: eventName,
-        timestamp: new Date().toISOString(),
-        ...payload
-      };
-      // Hook 1: Google Tag Manager / GA4 dataLayer
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push(eventObj);
+  // ================= CARRITO DE COMPRAS =================
+  let cart = JSON.parse(localStorage.getItem('js_store_cart_v1') || '[]');
+  let cartDelivery = 'envio';
 
-      // Hook 2: Custom DOM Event para integraciones externas (Meta/TikTok Pixel)
-      window.dispatchEvent(new CustomEvent('js:game_event', { detail: eventObj }));
-
-      // Hook 3: Suscriptores JS registrados
-      this.listeners.forEach(fn => { try { fn(eventObj); } catch (e) {} });
-
-      // Hook 4: Buffer persistente local (últimos 40 eventos)
-      try {
-        const log = JSON.parse(localStorage.getItem('js_game_telemetry') || '[]');
-        log.push(eventObj);
-        localStorage.setItem('js_game_telemetry', JSON.stringify(log.slice(-40)));
-      } catch (e) {}
-    },
-    getHistory() {
-      try { return JSON.parse(localStorage.getItem('js_game_telemetry') || '[]'); }
-      catch (e) { return []; }
-    }
-  };
-
-  // ================= PERSISTENCIA DE PARTIDA EN LOCALSTORAGE =================
-  const STORAGE_KEY = 'js_protocolo_state_v1';
-
-  function getDefaultState() {
-    return {
-      status: 'intro', // 'intro' | 'playing' | 'completed'
-      level: 1,        // 1 | 2 | 3 | 3.5 | 4
-      score: 0,
-      shield: 100,
-      clues: { alchemyRule: false, fortuneChamber: false },
-      choices: {
-        terrain: null,
-        perfume: null,
-        jewel: null,
-        careProtocol: null,
-        careWasOptimal: true,
-        luckySlot: null,
-        logistics: null
-      },
-      sampleOffsetPerfume: 0,
-      sampleOffsetJewel: 0,
-      attempts: 0,
-      bestRank: null,
-      bestScore: 0,
-      vaultUnlocked: false,
-      dossierCode: null,
-      lastFeedback: null
-    };
-  }
-
-  let gameState = loadGameState();
-
-  function loadGameState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return getDefaultState();
-      return { ...getDefaultState(), ...JSON.parse(raw) };
-    } catch (e) {
-      return getDefaultState();
-    }
-  }
-
-  function saveGameState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState)); } catch (e) {}
-    syncHUD();
-  }
-
-  function showToast(msg) {
-    const t = document.getElementById('gameToast');
+  function showToast(txt) {
+    const t = document.getElementById('toastMsg');
     if (!t) return;
-    t.textContent = msg;
+    t.textContent = txt;
     t.classList.add('show');
     clearTimeout(t._tid);
-    t._tid = setTimeout(() => t.classList.remove('show'), 2400);
+    t._tid = setTimeout(() => t.classList.remove('show'), 2100);
   }
 
-  function syncHUD(pulseScore = false) {
-    document.getElementById('hudScoreVal').textContent = gameState.score;
-    document.getElementById('hudShieldVal').textContent = gameState.shield;
-
-    const clueCount = (gameState.clues.alchemyRule ? 1 : 0) + (gameState.clues.fortuneChamber ? 1 : 0);
-    document.getElementById('hudCluesVal').textContent = `${clueCount}/2`;
-
-    const shieldPill = document.getElementById('hudShieldPill');
-    shieldPill.classList.toggle('danger', gameState.shield < 85);
-
-    if (pulseScore) {
-      const sp = document.getElementById('hudScorePill');
-      sp.classList.add('pulse');
-      setTimeout(() => sp.classList.remove('pulse'), 360);
-    }
-
-    const vaultBtn = document.getElementById('hudVaultBtn');
-    vaultBtn.classList.toggle('unlocked', Boolean(gameState.vaultUnlocked));
-
-    let pct = 0;
-    if (gameState.status === 'playing') {
-      const mapPct = { 1: 18, 2: 42, 3: 64, 3.5: 78, 4: 92 };
-      pct = mapPct[gameState.level] || 20;
-    } else if (gameState.status === 'completed') {
-      pct = 100;
-    }
-    document.getElementById('hudProgressFill').style.width = pct + '%';
+  function saveCart() {
+    try { localStorage.setItem('js_store_cart_v1', JSON.stringify(cart)); } catch (e) {}
+    const total = cart.reduce((acc, i) => acc + i.qty, 0);
+    document.getElementById('headerCartCount').textContent = total;
+    document.getElementById('floatCartCount').textContent = total;
+    document.getElementById('floatingCartPill').classList.toggle('visible', total > 0);
   }
 
-  // ================= LÓGICA CENTRAL DEL JUEGO (4 NIVELES + SECRETOS) =================
-  function renderGame() {
-    syncHUD();
-    const mount = document.getElementById('gameMount');
-    if (!mount) return;
+  function isInCart(nombre) {
+    return cart.some(i => i.nombre === nombre);
+  }
 
-    if (gameState.status === 'intro') {
-      const hasSavedRun = gameState.level > 1 && gameState.score > 0;
-      mount.innerHTML = `
-        <div class="screen-card">
-          <div class="kicker-row">
-            <span class="stage-tag"><i class="fa-solid fa-chess-knight"></i> Simulación Estratégica · 4 Fases</span>
-            ${gameState.bestRank ? `<span class="best-rank-tag">Mejor Rango: <b>${esc(gameState.bestRank)}</b> (${gameState.bestScore} PTS)</span>` : `<span class="best-rank-tag">Expediente: <b>Sin calibrar</b></span>`}
-          </div>
+  function toggleCartItem(nombre, foto, estado) {
+    const idx = cart.findIndex(i => i.nombre === nombre);
+    if (idx > -1) {
+      cart.splice(idx, 1);
+      showToast('Quitado del carrito');
+    } else {
+      cart.push({ nombre, foto: foto || DEF_IMG, estado: estado || 'Disponible', qty: 1 });
+      showToast('Agregado al carrito');
+    }
+    saveCart();
+    refreshAllGrids();
+  }
 
-          <h1 class="entry-hook">Entras a un lugar y nadie te conoce: tienes <span>7 segundos</span> para dejar huella o pasar desapercibido.</h1>
+  function addItemToCart(nombre, foto, estado, openDrawer = false) {
+    const found = cart.find(i => i.nombre === nombre);
+    if (found) found.qty += 1;
+    else cart.push({ nombre, foto: foto || DEF_IMG, estado: estado || 'Disponible', qty: 1 });
+    saveCart();
+    refreshAllGrids();
+    if (openDrawer) toggleCartDrawer(true);
+    else showToast('Agregado al carrito');
+  }
 
-          <div class="hud-brief-grid">
-            <div class="brief-stat">
-              <small>Estado Actual</small>
-              <strong>${hasSavedRun ? `Nivel ${Math.floor(gameState.level)}/4` : 'Listo'}</strong>
-            </div>
-            <div class="brief-stat">
-              <small>Secretos</small>
-              <strong>${(gameState.clues.alchemyRule ? 1 : 0) + (gameState.clues.fortuneChamber ? 1 : 0)} / 2</strong>
-            </div>
-            <div class="brief-stat">
-              <small>Intentos</small>
-              <strong>#${gameState.attempts}</strong>
-            </div>
-          </div>
+  function stepCartQty(idx, delta) {
+    if (!cart[idx]) return;
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    saveCart();
+    renderCartDrawer();
+    refreshAllGrids();
+  }
 
-          <button type="button" class="cta-primary" onclick="startNewOrResumeGame()">
-            <i class="fa-solid fa-play"></i> ${hasSavedRun ? 'Reanudar Partida en Curso' : 'Iniciar Partida'}
-          </button>
+  function clearCart() {
+    cart = [];
+    saveCart();
+    renderCartDrawer();
+    refreshAllGrids();
+  }
 
-          ${gameState.vaultUnlocked ? `
-            <button type="button" class="cta-secondary" onclick="toggleVaultView(true)">
-              <i class="fa-solid fa-unlock"></i> Ir directo a la Bóveda & Tablero 50 Puestos
-            </button>
-          ` : ''}
-        </div>
-      `;
+  function toggleCartDrawer(open) {
+    if (open) renderCartDrawer();
+    document.getElementById('cartBackdrop').classList.toggle('active', open);
+    document.body.classList.toggle('modal-open', open);
+  }
+
+  function setCartDelivery(mode) {
+    cartDelivery = mode;
+    document.getElementById('dmEnvio').classList.toggle('selected', mode === 'envio');
+    document.getElementById('dmDomicilio').classList.toggle('selected', mode === 'domicilio');
+  }
+
+  function renderCartDrawer() {
+    const box = document.getElementById('cartItemsContainer');
+    const delBox = document.getElementById('cartDeliveryBox');
+    const footBox = document.getElementById('cartFootBox');
+
+    if (cart.length === 0) {
+      box.innerHTML = '<div class="empty-box" style="margin-top: 20px;">Tu carrito está vacío.<br>Toca el botón <b>+</b> en cualquier producto para agregarlo.</div>';
+      delBox.style.display = 'none';
+      footBox.style.display = 'none';
       return;
     }
 
-    if (gameState.status === 'playing') {
-      if (gameState.level === 1) renderLevel1(mount);
-      else if (gameState.level === 2) renderLevel2(mount);
-      else if (gameState.level === 3) renderLevel3A(mount);
-      else if (gameState.level === 3.5) renderLevel3B(mount);
-      else if (gameState.level === 4) renderLevel4(mount);
-      return;
-    }
+    delBox.style.display = 'block';
+    footBox.style.display = 'flex';
 
-    if (gameState.status === 'completed') {
-      renderPostCredits(mount);
-    }
-  }
-
-  function startNewOrResumeGame() {
-    if (gameState.status === 'intro' && gameState.level > 1 && gameState.score > 0) {
-      gameState.status = 'playing';
-      saveGameState();
-      renderGame();
-      return;
-    }
-    gameState.attempts += 1;
-    gameState.status = 'playing';
-    gameState.level = 1;
-    gameState.score = 0;
-    gameState.shield = 100;
-    gameState.lastFeedback = null;
-    gameState.clues = { alchemyRule: false, fortuneChamber: false };
-    gameState.choices = {
-      terrain: null, perfume: null, jewel: null,
-      careProtocol: null, careWasOptimal: true, luckySlot: null, logistics: null
-    };
-    saveGameState();
-    JSGameAnalytics.track('game_start', { attempt: gameState.attempts });
-    renderGame();
-  }
-
-  // NIVEL 1: TERRENO
-  function renderLevel1(mount) {
-    mount.innerHTML = `
-      <div class="screen-card">
-        <div class="kicker-row">
-          <span class="stage-tag">Nivel 01 / 04 · El Terreno</span>
-          <span class="best-rank-tag">Salir ahora deja tu firma sin calibrar</span>
+    box.innerHTML = cart.map((item, idx) => `
+      <div class="cd-item">
+        <img src="${esc(item.foto)}" onerror="this.src='${DEF_IMG}'" alt="${esc(item.nombre)}">
+        <div class="cd-item-info">
+          <div class="cd-item-name">${esc(splitJoyaTitle(item.nombre).title)}</div>
+          <div class="cd-item-sub">${esc(item.estado)}</div>
         </div>
-        <h2 class="level-title">Toda firma personal responde a un escenario. ¿Dónde necesitas dominar el ambiente primero?</h2>
-        <p class="level-sub">Tu elección inicial define tu base de presencia y filtra los artefactos reales de la bóveda.</p>
-
-        <div class="choices-stack">
-          <button type="button" class="choice-btn" onclick="pickLevel1('Impacto Nocturno', 25, 0)">
-            <div class="choice-main">
-              <strong>1. Impacto Nocturno (+25 PTS)</strong>
-              <span>Citas, eventos y luces bajas donde la estela debe imponer recordación inmediata.</span>
-            </div>
-            <div class="choice-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-          </button>
-
-          <button type="button" class="choice-btn" onclick="pickLevel1('Autoridad Ejecutiva', 25, 0)">
-            <div class="choice-main">
-              <strong>2. Autoridad Ejecutiva (+25 PTS)</strong>
-              <span>Negocios, reuniones y cierres donde proyectas control antes de hablar.</span>
-            </div>
-            <div class="choice-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-          </button>
-
-          <button type="button" class="choice-btn" onclick="pickLevel1('Versatilidad Total', 20, 5)">
-            <div class="choice-main">
-              <strong>3. Versatilidad Total (+20 PTS · +5 % Escudo)</strong>
-              <span>Presencia limpia todo el día, resistente al ritmo urbano de Medellín o viajes.</span>
-            </div>
-            <div class="choice-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-          </button>
+        <div class="cd-qty">
+          <button type="button" onclick="stepCartQty(${idx}, -1)">−</button>
+          <span>${item.qty}</span>
+          <button type="button" onclick="stepCartQty(${idx}, 1)">+</button>
         </div>
       </div>
-    `;
+    `).join('');
   }
 
-  function pickLevel1(terrainName, pts, shieldBonus) {
-    gameState.choices.terrain = terrainName;
-    gameState.score += pts;
-    gameState.shield = Math.min(105, gameState.shield + shieldBonus);
-    gameState.level = 2;
-    saveGameState();
-    syncHUD(true);
-    JSGameAnalytics.track('level_complete', { level: 1, choice: terrainName, score: gameState.score });
-    renderGame();
+  function checkoutCartToWhatsApp() {
+    if (cart.length === 0) return;
+    const lines = cart.map(i => `• ${i.qty}x ${i.nombre}`).join('\n');
+    const datos = cartDelivery === 'envio'
+      ? `Datos para envío por Interrapidísimo:\n- Nombre: \n- Cédula: \n- Celular: \n- Ciudad: \n- Dirección: \n- Barrio: `
+      : `Datos para domicilio en Medellín:\n- ¿Quién recibe?: \n- Dirección: \n- Barrio: \n- Celular: `;
+
+    toggleCartDrawer(false);
+    openWhatsApp(`Hola John, quiero realizar este pedido:\n${lines}\n\n${datos}`);
   }
 
-  // NIVEL 2: ALQUIMIA OLFATIVA + PISTA OCULTA #01
-  function getSampleItems(pool, fallback, offset, count = 3) {
-    const avail = (pool || []).filter(p => !String(p.estado || '').toLowerCase().includes('agotad'));
-    const src = avail.length >= count ? avail : fallback;
-    const out = [];
-    for (let i = 0; i < Math.min(count, src.length); i++) {
-      out.push(src[(offset + i) % src.length]);
-    }
-    return out;
+  function refreshAllGrids() {
+    filtrarCatalogo('joyas-catalogo');
+    filtrarCatalogo('perfumes-inmediata');
+    renderHomeCombosFromGlobal();
   }
 
-  function renderLevel2(mount) {
-    const sample = getSampleItems(globalData['perfumes-inmediata'], FALLBACK_PERFUMES, gameState.sampleOffsetPerfume, 3);
-    const clueDecoded = gameState.clues.alchemyRule;
-
-    mount.innerHTML = `
-      <div class="screen-card">
-        <div class="kicker-row">
-          <span class="stage-tag">Nivel 02 / 04 · Arma Invisible</span>
-          <button type="button" class="secret-btn" onclick="rotatePerfumeSample()" title="Cuesta 2 PTS rotar la bandeja">
-            <i class="fa-solid fa-arrows-rotate"></i> Rotar terna (-2 PTS)
-          </button>
-        </div>
-        <h2 class="level-title">El olfato activa la memoria antes que la vista. Equipa tu fragancia 100&nbsp;% original.</h2>
-        <p class="level-sub">Muestra sincronizada en vivo para <b>${esc(gameState.choices.terrain)}</b>. Toca la lupa para inspeccionar en HD o equipa una pieza.</p>
-
-        <div class="artifacts-grid">
-          ${sample.map((p, idx) => `
-            <div class="artifact-card" data-idx="${idx}" onclick="pickLevel2(${idx})">
-              <div class="art-thumb"
-                   data-img="${esc(p.foto)}"
-                   data-img-hd="${esc(p.fotoHD || p.foto)}"
-                   data-title="${esc(p.nombre)}"
-                   onclick="event.stopPropagation(); openZoomModal(this)">
-                <img src="${esc(p.foto)}" onerror="this.src='${DEF_IMG}'" alt="${esc(p.nombre)}">
-                <span class="art-zoom"><i class="fa-solid fa-expand"></i></span>
-              </div>
-              <div class="art-info">
-                <div class="art-name">${esc(p.nombre)}</div>
-                <div class="art-sub">+25 PTS · Original</div>
-              </div>
-              <div class="art-equip-tag">Equipar</div>
-            </div>
-          `).join('')}
-        </div>
-
-        <!-- Elemento Oculto #01: Pista con Deuda Cognitiva -->
-        <div class="secret-box">
-          <div class="secret-copy">
-            <strong><i class="fa-solid ${clueDecoded ? 'fa-unlock' : 'fa-lock'}"></i> ${clueDecoded ? 'Archivo #01 Desencriptado (+10 PTS obtenidos)' : 'Archivo Clasificado #01: Frecuencia Química'}</strong>
-            <span>${clueDecoded
-              ? 'PISTA CLAVE: El alcohol del perfume recién atomizado reacciona con los metales si cae directo. Aplica siempre 5 minutos antes de equipar tu joya 18k.'
-              : 'Contiene la respuesta exacta para superar intacto la trampa del Nivel 3.'}</span>
-          </div>
-          ${clueDecoded ? '' : `<button type="button" class="secret-btn" onclick="unlockClue1()">Desencriptar (+10 PTS)</button>`}
-        </div>
-      </div>
-    `;
-  }
-
-  function rotatePerfumeSample() {
-    gameState.score = Math.max(0, gameState.score - 2);
-    gameState.sampleOffsetPerfume += 3;
-    saveGameState();
-    showToast('Muestra táctica rotada (-2 PTS)');
-    renderGame();
-  }
-
-  function unlockClue1() {
-    if (gameState.clues.alchemyRule) return;
-    gameState.clues.alchemyRule = true;
-    gameState.score += 10;
-    saveGameState();
-    syncHUD(true);
-    showToast('🔓 Archivo #01 desencriptado (+10 PTS)');
-    JSGameAnalytics.track('clue_unlocked', { clue_id: 'alchemy_5min_rule', score: gameState.score });
-    renderGame();
-  }
-
-  function pickLevel2(idx) {
-    const sample = getSampleItems(globalData['perfumes-inmediata'], FALLBACK_PERFUMES, gameState.sampleOffsetPerfume, 3);
-    const chosen = sample[idx] || sample[0];
-    gameState.choices.perfume = { nombre: chosen.nombre, foto: chosen.foto };
-    gameState.score += 25;
-    gameState.level = 3;
-    saveGameState();
-    syncHUD(true);
-    JSGameAnalytics.track('level_complete', { level: 2, choice: chosen.nombre, score: gameState.score });
-    renderGame();
-  }
-
-  // NIVEL 3A: EQUIPAR RELIQUIA ORO LAMINADO 18K
-  function renderLevel3A(mount) {
-    const sample = getSampleItems(globalData['joyas-catalogo'], FALLBACK_JOYAS, gameState.sampleOffsetJewel, 3);
-
-    mount.innerHTML = `
-      <div class="screen-card">
-        <div class="kicker-row">
-          <span class="stage-tag">Nivel 03 / 04 · Reliquia 18k</span>
-          <button type="button" class="secret-btn" onclick="rotateJewelSample()">
-            <i class="fa-solid fa-arrows-rotate"></i> Otra muestra (-2 PTS)
-          </button>
-        </div>
-        <h2 class="level-title">Ancla tu presencia visual. Elige tu pieza de Oro Laminado 18k (5 años de garantía).</h2>
-        <p class="level-sub">Al equiparla entrarás de inmediato en una prueba de conservación real.</p>
-
-        <div class="artifacts-grid">
-          ${sample.map((j, idx) => {
-            const clean = splitJoyaTitle(j.nombre);
-            return `
-              <div class="artifact-card" onclick="pickLevel3A(${idx})">
-                <div class="art-thumb"
-                     data-img="${esc(j.foto)}"
-                     data-img-hd="${esc(j.fotoHD || j.foto)}"
-                     data-title="${esc(j.nombre)}"
-                     onclick="event.stopPropagation(); openZoomModal(this)">
-                  <img src="${esc(j.foto)}" onerror="this.src='${DEF_IMG}'" alt="${esc(j.nombre)}">
-                  <span class="art-zoom"><i class="fa-solid fa-expand"></i></span>
-                </div>
-                <div class="art-info">
-                  <div class="art-name">${esc(clean.title)}</div>
-                  <div class="art-sub">${esc(clean.subtitle || 'Oro Laminado 18k')}</div>
-                </div>
-                <div class="art-equip-tag">Seleccionar</div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </div>
-    `;
-  }
-
-  function rotateJewelSample() {
-    gameState.score = Math.max(0, gameState.score - 2);
-    gameState.sampleOffsetJewel += 3;
-    saveGameState();
-    showToast('Piezas 18k rotadas (-2 PTS)');
-    renderGame();
-  }
-
-  function pickLevel3A(idx) {
-    const sample = getSampleItems(globalData['joyas-catalogo'], FALLBACK_JOYAS, gameState.sampleOffsetJewel, 3);
-    const chosen = sample[idx] || sample[0];
-    gameState.choices.jewel = { nombre: chosen.nombre, foto: chosen.foto };
-    gameState.level = 3.5;
-    saveGameState();
-    renderGame();
-  }
-
-  // NIVEL 3B: MICRO-RETO BAJO PRESIÓN (CONSECUENCIAS REALES EN ESCUDO 18K)
-  function renderLevel3B(mount) {
-    const hasClue = gameState.clues.alchemyRule;
-    mount.innerHTML = `
-      <div class="screen-card">
-        <div class="kicker-row">
-          <span class="stage-tag"><i class="fa-solid fa-triangle-exclamation"></i> Dilema Táctico · Garantía 18k</span>
-          <span class="best-rank-tag">${hasClue ? '💡 Tienes la Pista #01 activa' : '🔒 Pista #01 no leída'}</span>
-        </div>
-        <h2 class="level-title">Faltan 3 minutos para salir. Tienes <b>${esc(splitJoyaTitle(gameState.choices.jewel.nombre).title)}</b> y tu perfume en la mano. ¿Qué haces?</h2>
-        <p class="level-sub">Tu decisión impacta directamente el Escudo de Integridad 18k y tu rango final.</p>
-
-        <div class="choices-stack">
-          <button type="button" class="choice-btn" onclick="resolveDilemma('optimal')">
-            <div class="choice-main">
-              <strong>A. Atomizar perfume en piel, esperar 5 minutos y equipar el Oro 18k al final</strong>
-              <span>Protocolo de conservación de brillo y protección química.</span>
-            </div>
-            <div class="choice-arrow"><i class="fa-solid fa-bolt"></i></div>
-          </button>
-
-          <button type="button" class="choice-btn" onclick="resolveDilemma('spray_over')">
-            <div class="choice-main">
-              <strong>B. Ponerme la joya primero y atomizar perfume directo sobre el eslabón</strong>
-              <span>Ahorras 5 minutos antes de salir a la calle.</span>
-            </div>
-            <div class="choice-arrow"><i class="fa-solid fa-bolt"></i></div>
-          </button>
-
-          <button type="button" class="choice-btn" onclick="resolveDilemma('pool_chlorine')">
-            <div class="choice-main">
-              <strong>C. Dejarla puesta para entrar directo a piscina con cloro o agua de mar</strong>
-              <span>Máxima exposición en ambiente húmedo y salino.</span>
-            </div>
-            <div class="choice-arrow"><i class="fa-solid fa-bolt"></i></div>
-          </button>
-        </div>
-      </div>
-    `;
-  }
-
-  function resolveDilemma(code) {
-    if (code === 'optimal') {
-      gameState.score += 35;
-      gameState.choices.careProtocol = 'Regla de 5 min aplicada (Escudo 100 %)';
-      gameState.choices.careWasOptimal = true;
-      gameState.lastFeedback = {
-        type: 'good',
-        text: '¡Movimiento maestro! (+35 PTS). Evitar químicos directos mantiene intacta tu cobertura de 5 años en Oro Laminado 18k.'
-      };
-    } else if (code === 'spray_over') {
-      gameState.score += 10;
-      gameState.shield = Math.max(40, gameState.shield - 25);
-      gameState.choices.careProtocol = 'Perfume directo sobre metal (-25 % Escudo)';
-      gameState.choices.careWasOptimal = false;
-      gameState.lastFeedback = {
-        type: 'warn',
-        text: 'Alerta química (-25 % Escudo). El perfume directo no está cubierto por garantía: siempre aplícalo 5 minutos antes de ponerte la pieza.'
-      };
-    } else {
-      gameState.score += 5;
-      gameState.shield = Math.max(40, gameState.shield - 30);
-      gameState.choices.careProtocol = 'Exposición a cloro/mar (-30 % Escudo)';
-      gameState.choices.careWasOptimal = false;
-      gameState.lastFeedback = {
-        type: 'warn',
-        text: 'Impacto abrasivo (-30 % Escudo). Retirar la joya en piscina o mar preserva su tono dorado original por años.'
-      };
-    }
-
-    gameState.level = 4;
-    saveGameState();
-    syncHUD(true);
-    JSGameAnalytics.track('level_complete', { level: 3, choice: code, score: gameState.score, shield: gameState.shield });
-    renderGame();
-  }
-
-  // NIVEL 4: EXTRACCIÓN LOGÍSTICA + ZONA BLOQUEADA #02 (LOTERÍA DE MEDELLÍN EN VIVO)
-  function renderLevel4(mount) {
-    const canBreachChamber = gameState.score >= 65 || gameState.clues.alchemyRule;
-    const chamberOpened = gameState.clues.fortuneChamber;
-    const slotsSample = liveFreeRaffleSlots.length > 0
-      ? liveFreeRaffleSlots.slice(0, 4)
-      : [{ id: 7, nums: ['14', '64'] }, { id: 12, nums: ['21', '71'] }, { id: 25, nums: ['08', '58'] }, { id: 33, nums: ['42', '92'] }];
-
-    const fb = gameState.lastFeedback;
-
-    mount.innerHTML = `
-      <div class="screen-card">
-        <div class="kicker-row">
-          <span class="stage-tag">Nivel 04 / 04 · Extracción Final</span>
-          <span class="best-rank-tag">Puntaje actual: <b>${gameState.score} PTS</b></span>
-        </div>
-
-        ${fb ? `<div class="feedback-banner ${fb.type}"><i class="fa-solid ${fb.type === 'good' ? 'fa-circle-check' : 'fa-triangle-exclamation'}" style="margin-top:2px;"></i><span>${esc(fb.text)}</span></div>` : ''}
-
-        <h2 class="level-title">Cierra tu expediente: elige tu protocolo de despacho.</h2>
-        <p class="level-sub">Antes de confirmar, verifica si lograste abrir la Cámara Sellada de Medellín.</p>
-
-        <!-- Zona Bloqueada #02: Cámara de la Fortuna (Deuda Cognitiva) -->
-        <div class="secret-box ${canBreachChamber ? '' : 'locked-zone'}" style="flex-direction: column; align-items: stretch; margin-bottom: 16px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-            <div class="secret-copy">
-              <strong><i class="fa-solid ${chamberOpened ? 'fa-unlock-keyhole' : 'fa-lock'}"></i> Cámara de la Fortuna · Lotería de Medellín</strong>
-              <span>${canBreachChamber
-                ? (chamberOpened ? 'Elige un puesto real en vivo (2 posibilidades de ganar) para anexar +20 PTS a tu rango:' : '¡Umbral alcanzado! Abre la cámara para anexar un puesto en vivo y sumar +20 PTS.')
-                : 'SELLADA: Requiere ≥ 65 PTS o haber desencriptado el Archivo #01. Podrás reintentar tras los créditos.'}</span>
-            </div>
-            ${canBreachChamber && !chamberOpened ? `<button type="button" class="secret-btn" onclick="openFortuneChamber()">Abrir Cámara</button>` : ''}
-          </div>
-
-          ${chamberOpened ? `
-            <div class="lucky-slots-mini">
-              ${slotsSample.map(s => {
-                const pad = String(s.id).padStart(2, '0');
-                const picked = gameState.choices.luckySlot && gameState.choices.luckySlot.id === s.id;
-                const numsTxt = s.nums && s.nums.length ? s.nums.join('-') : 'Libre';
-                return `
-                  <button type="button" class="mini-slot-btn ${picked ? 'picked' : ''}" onclick="pickLuckySlot(${s.id}, '${esc(numsTxt)}')">
-                    <strong>#${pad}</strong>
-                    <small>${esc(numsTxt)}</small>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          ` : ''}
-        </div>
-
-        <div class="choices-stack">
-          <button type="button" class="choice-btn" onclick="finishGame('Ruta Medellín (Domicilio hasta 10:00 p. m. / Recogida)')">
-            <div class="choice-main">
-              <strong>1. Operación Relámpago Medellín (+15 PTS)</strong>
-              <span>Perfumería con domicilio sujeto a ruta hasta las 10:00 p. m. o recogida personal.</span>
-            </div>
-            <div class="choice-arrow"><i class="fa-solid fa-motorcycle"></i></div>
-          </button>
-
-          <button type="button" class="choice-btn" onclick="finishGame('Despacho Interrapidísimo (Corte 6:00 p. m. · Tarifa Especial)')">
-            <div class="choice-main">
-              <strong>2. Blindaje Nacional Interrapidísimo (+15 PTS)</strong>
-              <span>Despacho el mismo día antes de las 6:00 p. m. y acceso a cotización preferencial en perfumería.</span>
-            </div>
-            <div class="choice-arrow"><i class="fa-solid fa-truck-fast"></i></div>
-          </button>
-        </div>
-      </div>
-    `;
-  }
-
-  function openFortuneChamber() {
-    gameState.clues.fortuneChamber = true;
-    saveGameState();
-    JSGameAnalytics.track('clue_unlocked', { clue_id: 'medellin_fortune_chamber', score: gameState.score });
-    renderGame();
-  }
-
-  function pickLuckySlot(id, numsTxt) {
-    const alreadyHadBonus = Boolean(gameState.choices.luckySlot);
-    gameState.choices.luckySlot = { id, numsTxt };
-    if (!alreadyHadBonus) {
-      gameState.score += 20;
-      showToast(`🎟 Puesto #${String(id).padStart(2, '0')} vinculado (+20 PTS)`);
-    } else {
-      showToast(`🎟 Cambiado al Puesto #${String(id).padStart(2, '0')}`);
-    }
-    saveGameState();
-    syncHUD(true);
-    renderGame();
-  }
-
-  // CÁLCULO DE RANGO S / A / B / C Y CIERRE POST-CRÉDITOS
-  function computeRank(score, shield) {
-    if (score >= 95 && shield >= 90) {
-      return { grade: 'S', archetype: 'Leyenda Magnética', note: 'Dominio sobresaliente: estela, joya 18k protegida y secretos descubiertos.' };
-    }
-    if (score >= 75) {
-      return { grade: 'A', archetype: 'Estratega de Alto Impacto', note: 'Presencia imponente. Estás a un secreto o ajuste de cuidado del Rango S.' };
-    }
-    if (score >= 55) {
-      return { grade: 'B', archetype: 'Operador en Ascenso', note: 'Buena elección de piezas, pero dejaste integridad o cámaras selladas en el camino.' };
-    }
-    return { grade: 'C', archetype: 'Expediente en Calibración', note: 'Tus piezas tienen potencial, pero la secuencia de cuidado redujo tu escudo.' };
-  }
-
-  function finishGame(logisticsChoice) {
-    gameState.choices.logistics = logisticsChoice;
-    gameState.score += 15;
-    gameState.status = 'completed';
-    gameState.vaultUnlocked = true;
-
-    const r = computeRank(gameState.score, gameState.shield);
-    const rankOrder = { S: 4, A: 3, B: 2, C: 1 };
-    if (!gameState.bestRank || rankOrder[r.grade] > rankOrder[gameState.bestRank]) {
-      gameState.bestRank = r.grade;
-    }
-    if (gameState.score > gameState.bestScore) {
-      gameState.bestScore = gameState.score;
-    }
-    gameState.dossierCode = `JS-${r.grade}-${String(100 + (gameState.score * 7) % 899)}`;
-
-    saveGameState();
-    syncHUD(true);
-
-    if (typeof confetti === 'function') {
-      confetti({ particleCount: r.grade === 'S' ? 95 : 55, spread: 65, origin: { y: 0.55 }, colors: ['#C5892B', '#0F172A', '#F7DDA4'] });
-    }
-
-    JSGameAnalytics.track('game_complete', {
-      rank: r.grade,
-      archetype: r.archetype,
-      final_score: gameState.score,
-      shield: gameState.shield,
-      attempts: gameState.attempts,
-      clues_found: (gameState.clues.alchemyRule ? 1 : 0) + (gameState.clues.fortuneChamber ? 1 : 0)
-    });
-
-    renderGame();
-  }
-
-  function renderPostCredits(mount) {
-    const r = computeRank(gameState.score, gameState.shield);
-    const c = gameState.choices;
-    const clueCount = (gameState.clues.alchemyRule ? 1 : 0) + (gameState.clues.fortuneChamber ? 1 : 0);
-
-    mount.innerHTML = `
-      <div class="screen-card">
-        <div class="kicker-row">
-          <span class="stage-tag"><i class="fa-solid fa-medal"></i> Evaluación Completada · Intento #${gameState.attempts}</span>
-          <span class="best-rank-tag">Secretos: <b>${clueCount}/2</b> · Escudo: <b>${gameState.shield}%</b></span>
-        </div>
-
-        <div class="rank-hero">
-          <div class="rank-medallion">${r.grade}</div>
-          <h2 class="rank-archetype">${esc(r.archetype)}</h2>
-          <p class="rank-summary-line">${esc(r.note)} (<b>${gameState.score} PTS</b>)</p>
-        </div>
-
-        <div class="dossier-summary">
-          <div class="dossier-item">
-            <img src="${esc(c.perfume?.foto || DEF_IMG)}" onerror="this.src='${DEF_IMG}'" alt="Perfume">
-            <div class="dossier-meta">
-              <small>Arma Invisible</small>
-              <strong>${esc(c.perfume?.nombre || 'Sin asignar')}</strong>
-            </div>
-          </div>
-
-          <div class="dossier-item">
-            <img src="${esc(c.jewel?.foto || DEF_IMG)}" onerror="this.src='${DEF_IMG}'" alt="Joya 18k">
-            <div class="dossier-meta">
-              <small>Reliquia 18k</small>
-              <strong>${esc(splitJoyaTitle(c.jewel?.nombre || 'Sin asignar').title)}</strong>
-            </div>
-          </div>
-
-          <div class="dossier-item">
-            <div class="dossier-meta">
-              <small>Terreno & Cuidado</small>
-              <strong>${esc(c.terrain)} · ${esc(c.careProtocol)}</strong>
-            </div>
-          </div>
-
-          <div class="dossier-item">
-            <div class="dossier-meta">
-              <small>${c.luckySlot ? 'Amuleto Lotería Medellín' : 'Extracción'}</small>
-              <strong>${c.luckySlot ? `Puesto #${String(c.luckySlot.id).padStart(2, '0')} (${c.luckySlot.numsTxt})` : esc(c.logistics)}</strong>
-            </div>
-          </div>
-        </div>
-
-        <!-- Conversión Post-Créditos Integrada como Recompensa Desbloqueable -->
-        <div class="reward-unlock-card">
-          <span class="reward-code-pill">PASE DESBLOQUEADO: ${esc(gameState.dossierCode)}</span>
-          <h3 style="font-size: 16.5px; font-weight: 800; margin-bottom: 4px;">Recompensa: Cotización Preferencial & Reserva de Expediente</h3>
-          <p style="font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-bottom: 14px;">
-            Envía tu código de <b>Rango ${r.grade}</b> a la línea privada de John Stiven para validar disponibilidad, tarifa preferencial de tu combinación${c.luckySlot ? ` y apartar el puesto #${String(c.luckySlot.id).padStart(2, '0')}` : ''}.
-          </p>
-          <button type="button" class="cta-primary" onclick="claimDossierReward('${r.grade}', '${esc(r.archetype)}')">
-            <i class="fa-brands fa-whatsapp" style="font-size:18px;"></i> Reclamar Expediente en WhatsApp
-          </button>
-        </div>
-
-        <button type="button" class="cta-secondary" onclick="retryForBetterRank()">
-          <i class="fa-solid fa-rotate-right"></i> ${r.grade === 'S' ? 'Jugar nueva combinación táctica' : 'Reintentar para alcanzar Rango S'}
-        </button>
-
-        <button type="button" class="cta-secondary" onclick="toggleVaultView(true)">
-          <i class="fa-solid fa-vault"></i> Explorar Bóveda Desbloqueada & Tablero 50 Puestos
-        </button>
-      </div>
-    `;
-  }
-
-  function retryForBetterRank() {
-    JSGameAnalytics.track('game_retry', { previous_score: gameState.score, attempts: gameState.attempts + 1 });
-    gameState.level = 1;
-    gameState.score = 0;
-    gameState.status = 'intro';
-    saveGameState();
-    startNewOrResumeGame();
-  }
-
-  function claimDossierReward(rankGrade, archetype) {
-    const c = gameState.choices;
-    JSGameAnalytics.track('reward_claimed', {
-      type: 'whatsapp_dossier',
-      code: gameState.dossierCode,
-      rank: rankGrade,
-      score: gameState.score
-    });
-
-    let msg =
-      `Hola John, completé el Protocolo Presencia.\n` +
-      `• Pase: ${gameState.dossierCode} (Rango ${rankGrade} · ${archetype} · ${gameState.score} PTS)\n` +
-      `• Fragancia elegida: ${c.perfume?.nombre || 'Por definir'}\n` +
-      `• Pieza Oro 18k: ${c.jewel?.nombre || 'Por definir'}\n` +
-      `• Modalidad: ${c.logistics || 'Por coordinar'}`;
-
-    if (c.luckySlot) {
-      msg += `\n• Cámara Lotería de Medellín: Quiero verificar el Puesto #${String(c.luckySlot.id).padStart(2, '0')} (Números: ${c.luckySlot.numsTxt})`;
-    }
-    msg += `\n\n¿Me confirmas disponibilidad y valor preferencial de mi expediente?`;
-
-    openWhatsApp(msg);
-  }
-
-  // ================= NAVEGACIÓN ENTRE PARTIDA Y BÓVEDA POST-CRÉDITOS =================
-  function toggleVaultView(forceOpen) {
-    const drawer = document.getElementById('vaultDrawer');
-    const stage = document.getElementById('gameStage');
-    const opening = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('active');
-
-    if (opening) {
-      stage.style.display = 'none';
-      drawer.classList.add('active');
-      document.getElementById('hudVaultTxt').textContent = 'Partida';
-      JSGameAnalytics.track('reward_claimed', { type: 'vault_opened' });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      returnToGameView();
-    }
-  }
-
-  function returnToGameView() {
-    document.getElementById('vaultDrawer').classList.remove('active');
-    document.getElementById('gameStage').style.display = 'flex';
-    document.getElementById('hudVaultTxt').textContent = 'Bóveda';
-    renderGame();
-  }
-
-  function switchVaultPane(paneKey) {
-    document.querySelectorAll('.v-tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-vp') === paneKey));
-    document.querySelectorAll('.vault-pane').forEach(p => p.classList.toggle('active', p.id === 'vp-' + paneKey));
-  }
-
-  // ================= MÚSICA, GOOGLE SHEETS, LUPA HD Y DINÁMICAS EXISTENTES =================
+  // ================= MÚSICA AMBIENTAL =================
   const MUSIC_START_SEC = 20;
   const MUSIC_SOFT_VOL = 0.15;
   let musicJumped = false;
@@ -1984,7 +2334,9 @@
   let musicSources = [];
   let musicSourceIdx = 0;
 
-  function addTimeFragment(url) { return url ? `${url.split('#')[0]}#t=${MUSIC_START_SEC}` : url; }
+  function addTimeFragment(url) {
+    return url ? `${url.split('#')[0]}#t=${MUSIC_START_SEC}` : url;
+  }
 
   function buildAudioCandidates(rawUrl) {
     const url = String(rawUrl || '').replace(/"/g, '').trim();
@@ -1992,9 +2344,10 @@
     if (url.includes('drive.google.com')) {
       const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
       if (match && match[1]) {
+        const id = match[1];
         return [
-          addTimeFragment(`https://drive.google.com/uc?export=open&id=${match[1]}`),
-          addTimeFragment(`https://docs.google.com/uc?export=download&id=${match[1]}`)
+          addTimeFragment(`https://drive.google.com/uc?export=open&id=${id}`),
+          addTimeFragment(`https://docs.google.com/uc?export=download&id=${id}`)
         ];
       }
     }
@@ -2093,10 +2446,7 @@
     }
   }
 
-  function openWhatsApp(msg) {
-    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
-  }
-
+  // ================= NAVEGACIÓN Y UTILIDADES =================
   function shuffleItems(arr) {
     const copy = [...arr];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -2106,6 +2456,317 @@
     return copy;
   }
 
+  function openWhatsApp(msg) {
+    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function preguntarDisponibilidadPerfume() {
+    const inputEl = document.getElementById('search-perfumes-inmediata');
+    const rawQuery = inputEl ? inputEl.value.trim() : '';
+    const msg = rawQuery
+      ? `Hola John, busqué el perfume "${rawQuery}" en tu tienda y no apareció. ¿Lo tienes disponible?`
+      : 'Hola John, quiero consultar la disponibilidad de un perfume.';
+    openWhatsApp(msg);
+  }
+
+  function splitJoyaTitle(rawName) {
+    let title = String(rawName || '').trim();
+    const details = [];
+    title = title.replace(/\(([^)]+)\)/g, (_, inside) => {
+      if (inside.trim()) details.push(inside.trim());
+      return '';
+    });
+    title = title.replace(/\b\d+(?:[.,]\d+)?\s*(?:cm|mm)\b/gi, (match) => {
+      details.push(match.trim());
+      return '';
+    });
+    const colorRegex = /(?:[-/|,]\s*|\b)(dorado|plateado|oro rosa|tricolor|blanco|negro|azul|verde|rojo|esmeralda|rosado|morado|tornasol|fucsia|turquesa)\b/gi;
+    title = title.replace(colorRegex, (_, color) => {
+      details.push(color.charAt(0).toUpperCase() + color.slice(1).toLowerCase());
+      return '';
+    });
+    title = title.replace(/[\s\-/|]+$/g, '').replace(/\s{2,}/g, ' ').trim();
+    return { title: title || rawName, subtitle: details.join(' · ') };
+  }
+
+  function setDynamicGreeting() {
+    const hour = new Date().getHours();
+    let greetingHtml = '¡BUENAS <span>NOCHES</span>!';
+    if (hour >= 5 && hour < 12) greetingHtml = '¡BUENOS <span>DÍAS</span>!';
+    else if (hour >= 12 && hour < 19) greetingHtml = '¡BUENAS <span>TARDES</span>!';
+    const el = document.getElementById('dynamicGreeting');
+    if (el) el.innerHTML = greetingHtml;
+  }
+
+  function switchView(viewName) {
+    document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-pill-btn, .dock-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
+    });
+    const target = document.getElementById('view-' + viewName);
+    if (target) target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (viewName === 'sorteos' && typeof confetti === 'function') {
+      confetti({ particleCount: 50, spread: 55, origin: { y: 0.6 }, colors: ['#C5892B', '#111827', '#F7DDA4'] });
+    }
+  }
+
+  function switchSorteoType(tipo) {
+    document.getElementById('seg-perfumes').classList.toggle('active', tipo === 'perfumes');
+    document.getElementById('seg-joyas').classList.toggle('active', tipo === 'joyas');
+    document.getElementById('board-dinamica-perfumes').style.display = tipo === 'perfumes' ? 'block' : 'none';
+    document.getElementById('board-dinamica-joyas').style.display = tipo === 'joyas' ? 'block' : 'none';
+  }
+
+  // ================= ARMADOR DE COMBOS =================
+  const COMBO_PRESETS = {
+    'cadena-dije': {
+      title: 'Combo: Cadena + Dije',
+      sub: 'Elige tus 2 piezas de Oro Laminado 18k',
+      steps: [
+        { key: 'cadenas', source: 'joyas', label: 'Cadena' },
+        { key: 'dijes', source: 'joyas', label: 'Dije' }
+      ]
+    },
+    'cadena-aretes': {
+      title: 'Combo: Cadena + Aretes',
+      sub: 'Elige tus 2 piezas de Oro Laminado 18k',
+      steps: [
+        { key: 'cadenas', source: 'joyas', label: 'Cadena' },
+        { key: 'topos', source: 'joyas', label: 'Topos / Aretes' }
+      ]
+    },
+    'completo': {
+      title: 'Combo Completo (3 piezas)',
+      sub: 'Cadena + Dije + Aretes',
+      steps: [
+        { key: 'cadenas', source: 'joyas', label: 'Cadena' },
+        { key: 'dijes', source: 'joyas', label: 'Dije' },
+        { key: 'topos', source: 'joyas', label: 'Topos / Aretes' }
+      ]
+    },
+    'combo-mixto': {
+      title: 'Dúo: Perfume + Cadena',
+      sub: 'Perfume 100 % Original + Cadena 18k',
+      steps: [
+        { key: 'perfumes', source: 'perfumes', label: 'Perfume' },
+        { key: 'cadenas', source: 'joyas', label: 'Cadena 18k' }
+      ]
+    }
+  };
+
+  let comboState = { presetKey: null, activeStep: 0, selections: {} };
+
+  function openComboModal(presetKey) {
+    const preset = COMBO_PRESETS[presetKey];
+    if (!preset) return;
+    comboState = { presetKey, activeStep: 0, selections: {} };
+    document.getElementById('comboModalTitle').textContent = preset.title;
+    document.getElementById('comboModalSub').textContent = preset.sub;
+    document.getElementById('comboSearchInput').value = '';
+    renderComboModal();
+    document.getElementById('comboModalOverlay').classList.add('active');
+    document.body.classList.add('modal-open');
+  }
+
+  function closeComboModal(event) {
+    if (!event || event.target === document.getElementById('comboModalOverlay')) {
+      document.getElementById('comboModalOverlay').classList.remove('active');
+      document.body.classList.remove('modal-open');
+    }
+  }
+
+  function setComboStep(idx) {
+    comboState.activeStep = idx;
+    document.getElementById('comboSearchInput').value = '';
+    renderComboModal();
+  }
+
+  function selectComboItem(stepKey, nombre, foto) {
+    const preset = COMBO_PRESETS[comboState.presetKey];
+    comboState.selections[stepKey] = { nombre, foto };
+    const nextEmpty = preset.steps.findIndex(s => !comboState.selections[s.key]);
+    if (nextEmpty !== -1) {
+      comboState.activeStep = nextEmpty;
+      document.getElementById('comboSearchInput').value = '';
+    }
+    renderComboModal();
+  }
+
+  function renderComboModal() {
+    const preset = COMBO_PRESETS[comboState.presetKey];
+    if (!preset) return;
+
+    document.getElementById('comboStepsBar').innerHTML = preset.steps.map((s, idx) => {
+      const picked = comboState.selections[s.key];
+      const cls = (idx === comboState.activeStep ? ' active' : '') + (picked ? ' done' : '');
+      const shortPicked = picked ? splitJoyaTitle(picked.nombre).title : 'Sin elegir';
+      return `
+        <button type="button" class="cm-step-btn${cls}" onclick="setComboStep(${idx})">
+          <div class="cm-step-idx">${picked ? '<i class="fa-solid fa-check"></i>' : (idx + 1)}</div>
+          <div class="cm-step-meta">
+            <div class="cm-step-lbl">${esc(s.label)}</div>
+            <div class="cm-step-pick">${esc(shortPicked)}</div>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    const pickedCount = preset.steps.filter(s => comboState.selections[s.key]).length;
+    const total = preset.steps.length;
+    document.getElementById('comboProgressTxt').innerHTML = `<b>${pickedCount} de ${total}</b> elegidos`;
+    document.getElementById('comboSendBtn').disabled = pickedCount < total;
+    renderComboStepItems();
+  }
+
+  function renderComboStepItems() {
+    const preset = COMBO_PRESETS[comboState.presetKey];
+    if (!preset) return;
+    const currentStep = preset.steps[comboState.activeStep];
+    const term = normalizeText(document.getElementById('comboSearchInput').value.trim());
+
+    const rawPool = currentStep.source === 'perfumes'
+      ? (globalData['perfumes-inmediata'] || [])
+      : (globalData['joyas-catalogo'] || []);
+
+    const disponibles = rawPool.filter(p => {
+      const notAgotado = !p.estado.toLowerCase().includes('agotad');
+      const okCat = currentStep.source === 'perfumes' ? true : matchesJoyaCategory(p.nombre, currentStep.key);
+      const okText = !term || normalizeText(p.nombre).includes(term);
+      return notAgotado && okCat && okText;
+    });
+
+    const grid = document.getElementById('comboItemsGrid');
+    if (disponibles.length === 0) {
+      grid.innerHTML = '<div class="empty-box">No hay referencias disponibles con ese filtro.</div>';
+      return;
+    }
+
+    const selectedObj = comboState.selections[currentStep.key];
+    grid.innerHTML = disponibles.map(p => {
+      const isSelected = selectedObj && selectedObj.nombre === p.nombre;
+      const parts = currentStep.source === 'joyas' ? splitJoyaTitle(p.nombre) : { title: p.nombre, subtitle: p.estado };
+      return `
+        <div class="cm-card${isSelected ? ' selected' : ''}"
+             data-step="${esc(currentStep.key)}"
+             data-name="${esc(p.nombre)}"
+             data-foto="${esc(p.foto)}"
+             onclick="selectComboItem(this.getAttribute('data-step'), this.getAttribute('data-name'), this.getAttribute('data-foto'))">
+          <div class="cm-check"><i class="fa-solid fa-check"></i></div>
+          <div class="cm-img"><img src="${esc(p.foto)}" onerror="this.src='${DEF_IMG}'" loading="lazy" alt="${esc(p.nombre)}"></div>
+          <div class="cm-name">${esc(parts.title)}</div>
+          ${parts.subtitle ? `<div class="cm-subtxt">${esc(parts.subtitle)}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function addComboToCartOrWa() {
+    const preset = COMBO_PRESETS[comboState.presetKey];
+    if (!preset) return;
+    const chosen = preset.steps.map(s => comboState.selections[s.key]).filter(Boolean);
+    if (!chosen.length) return;
+    const comboTitle = `COMBO: ${chosen.map(c => splitJoyaTitle(c.nombre).title).join(' + ')}`;
+    closeComboModal();
+    addItemToCart(comboTitle, chosen[0].foto, 'Combo personalizado', true);
+  }
+
+  // ================= SKELETONS & LUPA HD =================
+  function renderSkeletons(containerId, count = 8) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = Array.from({ length: count }).map(() => `
+      <div class="skeleton-card">
+        <div class="skel-box skel-img"></div>
+        <div class="skel-box skel-line"></div>
+        <div class="skel-box skel-line short"></div>
+        <div class="skel-box skel-btn"></div>
+      </div>
+    `).join('');
+  }
+
+  const ZOOM_STEPS = [1, 1.8, 2.6, 3.5];
+  let zoomState = {
+    scale: 1, panX: 0, panY: 0,
+    isDragging: false, startX: 0, startY: 0,
+    pinchStartDist: 0, pinchStartScale: 1,
+    lastTap: 0, currentWaMsg: '', currentItem: null
+  };
+
+  function applyZoomTransform() {
+    const img = document.getElementById('zoomModalImg');
+    const stage = document.getElementById('zoomStage');
+    const badge = document.getElementById('zoomLevelText');
+
+    if (zoomState.scale <= 1) {
+      zoomState.panX = 0; zoomState.panY = 0;
+    } else {
+      const maxPanX = (stage.clientWidth * (zoomState.scale - 1)) / 2;
+      const maxPanY = (stage.clientHeight * (zoomState.scale - 1)) / 2;
+      zoomState.panX = Math.max(-maxPanX, Math.min(maxPanX, zoomState.panX));
+      zoomState.panY = Math.max(-maxPanY, Math.min(maxPanY, zoomState.panY));
+    }
+
+    img.style.transform = `translate3d(${zoomState.panX}px, ${zoomState.panY}px, 0) scale(${zoomState.scale})`;
+    badge.textContent = Math.round(zoomState.scale * 100) + '%';
+    stage.classList.toggle('zoomed', zoomState.scale > 1);
+  }
+
+  function stepZoom(dir) {
+    let idx = ZOOM_STEPS.findIndex(v => v >= zoomState.scale - 0.05);
+    if (idx === -1) idx = ZOOM_STEPS.length - 1;
+    zoomState.scale = ZOOM_STEPS[Math.max(0, Math.min(ZOOM_STEPS.length - 1, idx + dir))];
+    applyZoomTransform();
+  }
+
+  function resetZoom() {
+    zoomState.scale = 1; zoomState.panX = 0; zoomState.panY = 0;
+    applyZoomTransform();
+  }
+
+  function openZoomModal(el) {
+    const imgHD = el.getAttribute('data-img-hd') || el.getAttribute('data-img');
+    const imgFallback = el.getAttribute('data-img');
+    const title = el.getAttribute('data-title') || '';
+    const estado = el.getAttribute('data-estado') || '';
+    const imgEl = document.getElementById('zoomModalImg');
+
+    imgEl.onerror = function() {
+      this.src = this.src !== imgFallback ? imgFallback : DEF_IMG;
+    };
+    imgEl.src = imgHD;
+
+    document.getElementById('zoomModalTitle').textContent = splitJoyaTitle(title).title;
+    const statusEl = document.getElementById('zoomModalStatus');
+    statusEl.textContent = estado;
+    statusEl.style.display = estado ? 'inline-block' : 'none';
+
+    zoomState.currentWaMsg = el.getAttribute('data-wa') || '';
+    zoomState.currentItem = { nombre: title, foto: imgFallback, estado };
+    resetZoom();
+    document.getElementById('zoomModalOverlay').classList.add('active');
+    document.body.classList.add('modal-open');
+  }
+
+  function closeZoomModal(event) {
+    if (!event || event.target === document.getElementById('zoomModalOverlay')) {
+      document.getElementById('zoomModalOverlay').classList.remove('active');
+      document.body.classList.remove('modal-open');
+      resetZoom();
+    }
+  }
+
+  function askFromZoomModal() {
+    if (zoomState.currentWaMsg) openWhatsApp(zoomState.currentWaMsg);
+  }
+
+  function addZoomItemToCart() {
+    if (!zoomState.currentItem) return;
+    closeZoomModal();
+    addItemToCart(zoomState.currentItem.nombre, zoomState.currentItem.foto, zoomState.currentItem.estado, false);
+  }
+
+  // ================= PARSEO Y CARGA DESDE GOOGLE SHEETS =================
   function parseCSV(t) {
     const rows = [];
     let row = [], f = '', inQ = false;
@@ -2135,7 +2796,7 @@
     return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
-  function formatImageLink(fotoStr, size = 500) {
+  function formatImageLink(fotoStr, size = 400) {
     const url = String(fotoStr || '').trim();
     if (!url) return DEF_IMG;
     if (url.includes('drive.google.com')) {
@@ -2143,21 +2804,6 @@
       if (match && match[1]) return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w${size}`;
     }
     return url;
-  }
-
-  function splitJoyaTitle(rawName) {
-    let title = String(rawName || '').trim();
-    const details = [];
-    title = title.replace(/\(([^)]+)\)/g, (_, inside) => {
-      if (inside.trim()) details.push(inside.trim());
-      return '';
-    });
-    title = title.replace(/\b\d+(?:[.,]\d+)?\s*(?:cm|mm)\b/gi, m => {
-      details.push(m.trim());
-      return '';
-    });
-    title = title.replace(/[\s\-/|]+$/g, '').replace(/\s{2,}/g, ' ').trim();
-    return { title: title || rawName, subtitle: details.join(' · ') };
   }
 
   function matchesJoyaCategory(nombre, filterKey) {
@@ -2183,42 +2829,90 @@
     filtrarCatalogo('joyas-catalogo');
   }
 
-  function toggleQuoteItem(nombre) {
-    const idx = quoteList.indexOf(nombre);
-    if (idx > -1) quoteList.splice(idx, 1);
-    else quoteList.push(nombre);
-    document.getElementById('quoteCount').textContent = quoteList.length;
-    document.getElementById('quoteBar').classList.toggle('visible', quoteList.length > 0);
-    filtrarCatalogo('joyas-catalogo');
-    filtrarCatalogo('perfumes-inmediata');
+  function isComboPublished(nombre) {
+    const n = normalizeText(nombre).trim();
+    return n.startsWith('combo') || n === 'duo perfecto' || n.startsWith('duo ');
   }
 
-  function clearQuoteList() {
-    quoteList = [];
-    document.getElementById('quoteBar').classList.remove('visible');
-    filtrarCatalogo('joyas-catalogo');
-    filtrarCatalogo('perfumes-inmediata');
+  function renderHomeCombosFromGlobal() {
+    const sec = document.getElementById('homeCombosSection');
+    if (!sec) return;
+    if (!cachedHomeCombos || cachedHomeCombos.length === 0) {
+      sec.style.display = 'none';
+      return;
+    }
+    sec.style.display = 'block';
+    renderGrid(cachedHomeCombos.slice(0, 4), 'grid-home-combos', 'joyas');
   }
 
-  function sendQuoteList() {
-    if (!quoteList.length) return;
-    const lines = quoteList.map(n => `- ${n}`).join('\n');
-    openWhatsApp(`Hola John, desbloqueé la Bóveda (${gameState.dossierCode || 'Protocolo Presencia'}) y quiero consultar estas referencias:\n${lines}`);
+  function cargarConCache(cacheKey, url, onData) {
+    try {
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) onData(cached);
+    } catch (e) {}
+
+    fetch(url + '&t=' + Date.now())
+      .then(r => r.text())
+      .then(csv => {
+        if (!csv || csv.length < 10) return;
+        let prev = null;
+        try { prev = localStorage.getItem(cacheKey); } catch (e) {}
+        if (csv !== prev) {
+          try { localStorage.setItem(cacheKey, csv); } catch (e) {}
+        }
+        onData(csv);
+      })
+      .catch(() => {});
   }
 
   function renderGrid(lista, containerId, tipo) {
     const grid = document.getElementById(containerId);
     if (!grid) return;
-    if (!lista.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--muted);">No encontramos referencias con ese filtro.</div>`;
+
+    if (lista.length === 0) {
+      if (tipo === 'perfumes') {
+        grid.innerHTML = `
+          <div class="empty-box">
+            <span>No encontramos ese perfume en entrega inmediata.</span>
+            <button type="button" class="btn-gold-pill" onclick="preguntarDisponibilidadPerfume()">
+              <i class="fa-brands fa-whatsapp"></i> Preguntar por WhatsApp
+            </button>
+          </div>`;
+      } else {
+        grid.innerHTML = '<div class="empty-box">No encontramos resultados con ese filtro.</div>';
+      }
       return;
     }
 
     grid.innerHTML = lista.map(p => {
       const isAgotado = p.estado.toLowerCase().includes('agotad');
-      const isInQuote = quoteList.includes(p.nombre);
-      const wspMsg = `Hola John, vengo desde la Bóveda (${gameState.dossierCode || 'Protocolo'}) y quiero consultar:\n- ${p.nombre}`;
-      const info = tipo === 'joyas' ? splitJoyaTitle(p.nombre) : { title: p.nombre };
+      const added = isInCart(p.nombre);
+      const wspMsg = tipo === 'joyas'
+        ? `Hola John, ¿qué precio tiene esta joya?\n- ${p.nombre}`
+        : `Hola John, ¿qué precio tiene hoy este perfume?\n- ${p.nombre}`;
+
+      const btnAttr = isAgotado
+        ? 'disabled'
+        : `data-wa="${esc(wspMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))"`;
+
+      const cartBtnHtml = isAgotado ? '' : `
+        <button type="button"
+                class="btn-cart-add${added ? ' added' : ''}"
+                data-name="${esc(p.nombre)}"
+                data-foto="${esc(p.foto)}"
+                data-estado="${esc(p.estado)}"
+                aria-label="Agregar al carrito"
+                onclick="toggleCartItem(this.getAttribute('data-name'), this.getAttribute('data-foto'), this.getAttribute('data-estado'))">
+          <i class="fa-solid ${added ? 'fa-check' : 'fa-plus'}"></i>
+        </button>`;
+
+      const mediaOverlay = isAgotado
+        ? `<div class="soldout-veil"><span class="soldout-pill">Llegan pronto</span></div>`
+        : `<span class="zoom-corner-badge"><i class="fa-solid fa-expand"></i> HD</span>`;
+
+      const titleInfo = tipo === 'joyas'
+        ? splitJoyaTitle(p.nombre)
+        : { title: p.nombre, subtitle: '' };
 
       return `
         <article class="prod-card">
@@ -2226,44 +2920,56 @@
                data-img="${esc(p.foto)}"
                data-img-hd="${esc(p.fotoHD)}"
                data-title="${esc(p.nombre)}"
+               data-estado="${esc(p.estado)}"
+               data-wa="${esc(wspMsg)}"
                onclick="${isAgotado ? '' : 'openZoomModal(this)'}">
-            ${isAgotado ? '' : `
-              <button type="button" class="float-select-btn${isInQuote ? ' added' : ''}"
-                      data-name="${esc(p.nombre)}"
-                      onclick="event.stopPropagation(); toggleQuoteItem(this.getAttribute('data-name'))">
-                <i class="fa-solid ${isInQuote ? 'fa-check' : 'fa-plus'}"></i>
-              </button>`}
-            <img src="${esc(p.foto)}" onerror="this.src='${DEF_IMG}'" loading="lazy" alt="${esc(p.nombre)}">
+            ${mediaOverlay}
+            <img src="${esc(p.foto)}" onerror="this.src='${DEF_IMG}'" loading="lazy" decoding="async" alt="${esc(p.nombre)}">
           </div>
-          <h3 class="prod-name">${esc(info.title)}</h3>
-          <div class="prod-status">${esc(p.estado)}</div>
-          <button type="button" class="btn-order-card" ${isAgotado ? 'disabled' : `data-wa="${esc(wspMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))"`}>
-            ${isAgotado ? 'En reposición' : 'Reclamar consulta'}
-          </button>
+          <div class="prod-body">
+            <h3 class="prod-name">${esc(titleInfo.title)}</h3>
+            ${titleInfo.subtitle ? `<div class="prod-meta">${esc(titleInfo.subtitle)}</div>` : ''}
+            <div class="prod-status">${esc(p.estado)}</div>
+            <div class="prod-actions">
+              <button type="button" class="btn-order-card" ${btnAttr}>
+                ${isAgotado ? 'Agotado' : '<i class="fa-brands fa-whatsapp"></i> Pedir'}
+              </button>
+              ${cartBtnHtml}
+            </div>
+          </div>
         </article>`;
     }).join('');
   }
 
   function filtrarCatalogo(dataKey) {
     const inputEl = document.getElementById('search-' + dataKey);
+    const clearBtn = document.getElementById('clear-' + dataKey);
     const term = inputEl ? normalizeText(inputEl.value.trim()) : '';
+
+    if (clearBtn) clearBtn.classList.toggle('visible', term.length > 0);
+
     const data = globalData[dataKey] || [];
     const filtrados = data.filter(p => {
       const okText = !term || normalizeText(p.nombre).includes(term);
       const okCat = dataKey === 'joyas-catalogo' ? matchesJoyaCategory(p.nombre, activeJoyaFilter) : true;
       return okText && okCat;
     });
+
+    if (dataKey === 'perfumes-inmediata') {
+      const askBtn = document.getElementById('btnAskPerfumeWa');
+      if (askBtn) askBtn.classList.toggle('visible', term.length > 0 && filtrados.length === 0);
+    }
+
     renderGrid(filtrados, 'grid-' + dataKey, dataKey.split('-')[0]);
   }
 
-  // Dinámicas 50/30 puestos en vivo
-  function switchSorteoType(tipo) {
-    document.getElementById('seg-perfumes').classList.toggle('active', tipo === 'perfumes');
-    document.getElementById('seg-joyas').classList.toggle('active', tipo === 'joyas');
-    document.getElementById('board-dinamica-perfumes').style.display = tipo === 'perfumes' ? 'block' : 'none';
-    document.getElementById('board-dinamica-joyas').style.display = tipo === 'joyas' ? 'block' : 'none';
+  function limpiarBusqueda(dataKey) {
+    const inputEl = document.getElementById('search-' + dataKey);
+    if (inputEl) { inputEl.value = ''; inputEl.focus(); }
+    filtrarCatalogo(dataKey);
   }
 
+  // ================= DINÁMICAS (TODOS LOS PUESTOS VISIBLES EN CELULAR) =================
   function setSorteoFilter(tipo, filterVal) {
     sorteoStatusFilter[tipo] = filterVal;
     const targetId = tipo === 'perfumes' ? 'board-dinamica-perfumes' : 'board-dinamica-joyas';
@@ -2271,21 +2977,27 @@
   }
 
   function procesarSorteoCSV(csv, tipo) {
-    if (!csv) return '<div style="padding:24px; text-align:center; color:var(--muted);">Sincronizando tablero en vivo...</div>';
+    if (!csv) return '<div class="empty-box">Cargando puestos...</div>';
     const rows = parseCSV(csv).slice(1);
-    if (!rows.length) return '<div style="padding:24px; text-align:center; color:var(--muted);">Próxima dinámica en preparación...</div>';
+    if (rows.length === 0) {
+      return '<div class="empty-box">Organizando la próxima dinámica...</div>';
+    }
 
-    const title = rows[0]?.[3]?.trim() || 'Dinámica activa';
-    const desc = rows[0]?.[4]?.trim() || '';
-    const price = rows[0]?.[6]?.trim() || '';
-    const rawFotoD3 = rows[1]?.[3]?.trim() || '';
+    const title = rows[0]?.[3] ? rows[0][3].trim() : 'Dinámica activa';
+    const desc = rows[0]?.[4] ? rows[0][4].trim() : '';
+    const price = rows[0]?.[6] ? rows[0][6].trim() : '';
+
+    const rawFotoD3 = (rows[1] && rows[1][3]) ? rows[1][3].trim() : '';
     const hasImg = Boolean(rawFotoD3 && (rawFotoD3.startsWith('http') || rawFotoD3.includes('drive.google.com')));
-    const fotoHtml = hasImg ? `<img src="${esc(formatImageLink(rawFotoD3, 900))}" class="sorteo-banner-img" alt="${esc(title)}" onerror="this.style.display='none'">` : '';
+    const fotoHtml = hasImg
+      ? `<img src="${esc(formatImageLink(rawFotoD3, 900))}" class="sorteo-banner-img" alt="${esc(title)}" onerror="this.style.display='none'">`
+      : '';
 
     let maxId = 0;
     const pData = rows.map(cols => {
-      if (!cols || !cols.length) return null;
-      const numId = parseInt(String(cols[0] || '').replace(/[^0-9]/g, ''), 10);
+      if (!cols || cols.length < 1) return null;
+      const rawId = (cols[0] && cols[0].trim() !== '') ? cols[0].trim() : '';
+      const numId = parseInt(rawId.replace(/[^0-9]/g, ''), 10);
       if (isNaN(numId) || numId <= 0) return null;
       if (numId > maxId) maxId = numId;
 
@@ -2298,24 +3010,21 @@
       let estado = 'libre';
       if (st.includes('PEN')) estado = 'pendiente';
       else if (st.includes('OCU') || st.includes('VEN') || st.includes('PAG') || st.includes('X')) estado = 'ocupado';
+
       return { id: numId, numeros: arr, estado };
     }).filter(Boolean);
 
-    const totalSlots = tipo === 'perfumes' ? Math.max(50, maxId) : Math.max(30, maxId);
-
-    if (tipo === 'perfumes') {
-      const freeCollector = [];
-      for (let i = 1; i <= totalSlots; i++) {
-        const found = pData.find(x => x.id === i);
-        if (!found || found.estado === 'libre') {
-          freeCollector.push({ id: i, nums: found ? found.numeros : [] });
-        }
-      }
-      liveFreeRaffleSlots = freeCollector;
+    if (pData.length === 0 && !rows[0]?.[3]) {
+      return '<div class="empty-box">Organizando la próxima dinámica...</div>';
     }
 
+    const totalSlots = tipo === 'perfumes' ? Math.max(50, maxId) : Math.max(30, maxId);
     const curFilter = sorteoStatusFilter[tipo] || 'all';
-    let ocupadosCount = 0, pendientesCount = 0, libresCount = 0, gridHtml = '';
+
+    let ocupadosCount = 0;
+    let pendientesCount = 0;
+    let libresCount = 0;
+    let gridHtml = '';
 
     for (let i = 1; i <= totalSlots; i++) {
       const p = pData.find(x => x.id === i);
@@ -2325,22 +3034,32 @@
       else libresCount++;
 
       if (curFilter !== 'all' && estado !== curFilter) continue;
+
       const padId = String(i).padStart(2, '0');
-      const numText = (p && p.numeros.length) ? p.numeros.join('-') : '';
+      const numText = (p && p.numeros.length > 0) ? p.numeros.join('-') : '';
 
       if (estado === 'ocupado') {
-        gridHtml += `<div class="puesto-box ocupado"><div class="pb-label">Puesto</div><div class="pb-id">#${padId}</div><div class="pb-nums">Ocupado</div></div>`;
+        gridHtml += `
+          <div class="puesto-box ocupado">
+            <div class="pb-label">Puesto</div>
+            <div class="pb-id">#${padId}</div>
+            <div class="pb-nums">Ocupado</div>
+          </div>`;
       } else {
-        const statusLabel = estado === 'pendiente' ? 'Pendiente' : (numText || 'Libre');
-        const waNums = (p && p.numeros.length) ? p.numeros.join(' - ') : 'Por asignar';
+        const statusLabel = estado === 'pendiente' ? 'Pendiente' : (numText || 'Disponible');
+        const waNums = (p && p.numeros.length > 0) ? p.numeros.join(' - ') : 'Por asignar';
         const waMsg = `Juega hoy por la Lotería de Medellín.\nEste es tu puesto: #${padId}\nEstos son tus números: ${waNums}`;
         gridHtml += `
-          <div class="puesto-box ${estado}" data-wa="${esc(waMsg)}" onclick="JSGameAnalytics.track('reward_claimed',{type:'raffle_slot',slot:${i}}); openWhatsApp(this.getAttribute('data-wa'))">
+          <div class="puesto-box ${estado}" data-wa="${esc(waMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))">
             <div class="pb-label">Puesto</div>
             <div class="pb-id">#${padId}</div>
             <div class="pb-nums">${esc(statusLabel)}</div>
           </div>`;
       }
+    }
+
+    if (!gridHtml) {
+      gridHtml = '<div class="empty-box" style="padding:20px;">No hay puestos en este estado.</div>';
     }
 
     const disponibles = totalSlots - ocupadosCount;
@@ -2351,25 +3070,27 @@
         <div class="sorteo-prize-card">
           <div class="sorteo-prize-top ${hasImg ? 'has-img' : ''}">
             ${fotoHtml}
-            <div style="min-width:0;">
-              <span class="stage-tag">${tipo === 'joyas' ? 'Oro 18k' : 'Perfumería'}</span>
-              <h3 style="font-size:19px; font-weight:800; margin-top:6px;">${esc(title)}</h3>
-              ${price ? `<div style="font-size:22px; font-weight:900; color:var(--gold-dark); margin-top:4px;">${esc(price)}</div>` : ''}
+            <div style="min-width: 0;">
+              <div class="sec-kicker">${tipo === 'joyas' ? 'Oro Laminado 18k' : 'Perfumería Original'}</div>
+              <h3 style="font-size: 20px; font-weight: 800; line-height: 1.15; margin-bottom: 4px;">${esc(title)}</h3>
+              ${price ? `<div class="sorteo-price">${esc(price)}</div>` : ''}
             </div>
           </div>
-          ${desc ? `<p style="font-size:12.5px; color:var(--muted); margin-top:8px;">${esc(desc)}</p>` : ''}
-          <p style="font-size:11.5px; color:var(--muted); border-top:1px solid var(--border); padding-top:8px; margin-top:8px;">
-            <b>${totalSlots} puestos</b> · Cada puesto tiene 2 posibilidades de ganar.
+          ${desc ? `<p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; margin-top: 8px;">${esc(desc)}</p>` : ''}
+          <p style="font-size: 11.5px; color: var(--text-secondary); font-weight: 600; border-top: 1px solid var(--border); padding-top: 9px; margin-top: 9px;">
+            Tablero de <b style="color:var(--text-primary);">${totalSlots} puestos</b> · Cada puesto tiene 2 posibilidades de ganar.
           </p>
         </div>
 
         <div class="sorteo-board-card">
           <div class="urgency-box">
             <div class="urgency-top">
-              <span style="color:var(--gold-dark);">Quedan ${disponibles} de ${totalSlots} disponibles</span>
+              <span class="u-left">Quedan ${disponibles} de ${totalSlots} disponibles</span>
               <span>${porcentaje}% ocupado</span>
             </div>
-            <div class="urgency-track"><div class="urgency-fill" style="width:${porcentaje}%;"></div></div>
+            <div class="urgency-track">
+              <div class="urgency-fill" style="width: ${porcentaje}%;"></div>
+            </div>
           </div>
 
           <div class="raffle-mini-filters">
@@ -2381,99 +3102,72 @@
 
           <div class="puestos-grid">${gridHtml}</div>
         </div>
-      </div>`;
+      </div>
+    `;
   }
 
-  // Lupa HD Táctil
-  const ZOOM_STEPS = [1, 1.8, 2.6, 3.5];
-  let zoomState = { scale: 1, panX: 0, panY: 0, isDragging: false, startX: 0, startY: 0, pinchStartDist: 0, pinchStartScale: 1, lastTap: 0 };
-
-  function applyZoomTransform() {
-    const img = document.getElementById('zoomModalImg');
-    const stage = document.getElementById('zoomStage');
-    if (zoomState.scale <= 1) { zoomState.panX = 0; zoomState.panY = 0; }
-    else {
-      const maxX = (stage.clientWidth * (zoomState.scale - 1)) / 2;
-      const maxY = (stage.clientHeight * (zoomState.scale - 1)) / 2;
-      zoomState.panX = Math.max(-maxX, Math.min(maxX, zoomState.panX));
-      zoomState.panY = Math.max(-maxY, Math.min(maxY, zoomState.panY));
-    }
-    img.style.transform = `translate3d(${zoomState.panX}px, ${zoomState.panY}px, 0) scale(${zoomState.scale})`;
-    document.getElementById('zoomLevelText').textContent = Math.round(zoomState.scale * 100) + '%';
-  }
-
-  function stepZoom(dir) {
-    let idx = ZOOM_STEPS.findIndex(v => v >= zoomState.scale - 0.05);
-    if (idx === -1) idx = ZOOM_STEPS.length - 1;
-    zoomState.scale = ZOOM_STEPS[Math.max(0, Math.min(ZOOM_STEPS.length - 1, idx + dir))];
-    applyZoomTransform();
-  }
-
-  function resetZoom() { zoomState.scale = 1; zoomState.panX = 0; zoomState.panY = 0; applyZoomTransform(); }
-
-  function openZoomModal(el) {
-    const imgHD = el.getAttribute('data-img-hd') || el.getAttribute('data-img');
-    const imgFb = el.getAttribute('data-img');
-    const imgEl = document.getElementById('zoomModalImg');
-    imgEl.onerror = function() { this.src = this.src !== imgFb ? imgFb : DEF_IMG; };
-    imgEl.src = imgHD;
-    document.getElementById('zoomModalTitle').textContent = el.getAttribute('data-title') || '';
-    resetZoom();
-    document.getElementById('zoomModalOverlay').classList.add('active');
-    document.body.classList.add('modal-open');
-  }
-
-  function closeZoomModal(event) {
-    if (!event || event.target === document.getElementById('zoomModalOverlay')) {
-      document.getElementById('zoomModalOverlay').classList.remove('active');
-      document.body.classList.remove('modal-open');
-      resetZoom();
-    }
-  }
-
-  function cargarConCache(cacheKey, url, onData) {
-    try {
-      const cached = localStorage.getItem(cacheKey);
-      if (cached) onData(cached);
-    } catch (e) {}
-    fetch(url + '&t=' + Date.now())
-      .then(r => r.text())
-      .then(csv => {
-        if (!csv || csv.length < 10) return;
-        try { localStorage.setItem(cacheKey, csv); } catch (e) {}
-        onData(csv);
-      }).catch(() => {});
-  }
-
-  // ================= ARRANQUE =================
+  // ================= INICIALIZACIÓN =================
   document.addEventListener('DOMContentLoaded', () => {
-    renderGame();
-    if (gameState.status === 'playing') {
-      showToast(`Partida restaurada · Nivel ${Math.floor(gameState.level)}/4`);
-    }
+    setDynamicGreeting();
+    saveCart();
+    renderSkeletons('grid-perfumes-inmediata', 8);
+    renderSkeletons('grid-joyas-catalogo', 8);
 
     const stage = document.getElementById('zoomStage');
-    stage.addEventListener('dblclick', () => { zoomState.scale = zoomState.scale > 1.2 ? 1 : 2.6; applyZoomTransform(); });
+    stage.addEventListener('dblclick', () => {
+      zoomState.scale = zoomState.scale > 1.2 ? 1 : 2.6;
+      applyZoomTransform();
+    });
+    stage.addEventListener('mousedown', (e) => {
+      if (zoomState.scale <= 1) return;
+      zoomState.isDragging = true;
+      zoomState.startX = e.clientX - zoomState.panX;
+      zoomState.startY = e.clientY - zoomState.panY;
+      stage.classList.add('dragging');
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!zoomState.isDragging) return;
+      zoomState.panX = e.clientX - zoomState.startX;
+      zoomState.panY = e.clientY - zoomState.startY;
+      applyZoomTransform();
+    });
+    window.addEventListener('mouseup', () => {
+      zoomState.isDragging = false;
+      stage.classList.remove('dragging');
+    });
     stage.addEventListener('touchstart', (e) => {
       if (e.touches.length === 2) {
         zoomState.isDragging = false;
-        zoomState.pinchStartDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        zoomState.pinchStartDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
         zoomState.pinchStartScale = zoomState.scale;
+        stage.classList.add('dragging');
       } else if (e.touches.length === 1) {
         const now = Date.now();
-        if (now - zoomState.lastTap < 280) { zoomState.scale = zoomState.scale > 1.2 ? 1 : 2.6; applyZoomTransform(); zoomState.lastTap = 0; return; }
+        if (now - zoomState.lastTap < 280) {
+          zoomState.scale = zoomState.scale > 1.2 ? 1 : 2.6;
+          applyZoomTransform();
+          zoomState.lastTap = 0;
+          return;
+        }
         zoomState.lastTap = now;
         if (zoomState.scale > 1) {
           zoomState.isDragging = true;
           zoomState.startX = e.touches[0].clientX - zoomState.panX;
           zoomState.startY = e.touches[0].clientY - zoomState.panY;
+          stage.classList.add('dragging');
         }
       }
     }, { passive: true });
     stage.addEventListener('touchmove', (e) => {
       if (e.touches.length === 2 && zoomState.pinchStartDist > 0) {
         e.preventDefault();
-        const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        const dist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
         zoomState.scale = Math.max(1, Math.min(3.5, zoomState.pinchStartScale * (dist / zoomState.pinchStartDist)));
         applyZoomTransform();
       } else if (e.touches.length === 1 && zoomState.isDragging) {
@@ -2483,39 +3177,55 @@
         applyZoomTransform();
       }
     }, { passive: false });
-    stage.addEventListener('touchend', () => { zoomState.isDragging = false; zoomState.pinchStartDist = 0; });
+    stage.addEventListener('touchend', () => {
+      zoomState.isDragging = false;
+      zoomState.pinchStartDist = 0;
+      stage.classList.remove('dragging');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeZoomModal(); closeComboModal(); toggleCartDrawer(false); }
+    });
 
     cargarConCache('cache_perfumes_inm', URL_PERFUMES_INM, (csv) => {
       const rows = parseCSV(csv);
       setupBgMusicFromCSV(rows);
-      const parsed = rows.slice(1).map(cols => {
+      const parsedPerfumes = rows.slice(1).map(cols => {
         if (!cols || cols.length < 2) return null;
         const nombre = String(cols[0] || '').replace(/"/g, '').trim();
         if (!nombre) return null;
-        return { nombre, estado: String(cols[1] || '').replace(/"/g, '').trim(), foto: formatImageLink(cols[2], 500), fotoHD: formatImageLink(cols[2], 2000) };
+        const estado = String(cols[1] || '').replace(/"/g, '').trim();
+        return { nombre, estado, foto: formatImageLink(cols[2], 500), fotoHD: formatImageLink(cols[2], 2000) };
       }).filter(Boolean);
-      globalData['perfumes-inmediata'] = shuffleItems(parsed);
+
+      globalData['perfumes-inmediata'] = shuffleItems(parsedPerfumes);
+      const firstAvail = globalData['perfumes-inmediata'].find(p => !p.estado.toLowerCase().includes('agotad'));
+      if (firstAvail) document.getElementById('portalPerfumeCover').src = firstAvail.foto;
       filtrarCatalogo('perfumes-inmediata');
-      if (gameState.status === 'playing' && gameState.level === 2) renderGame();
     });
 
     cargarConCache('cache_joyas_cat', URL_JOYAS_CAT, (csv) => {
-      const parsed = parseCSV(csv).slice(1).map(cols => {
+      const parsedJoyas = parseCSV(csv).slice(1).map(cols => {
         if (!cols || cols.length < 2) return null;
         const nombre = String(cols[0] || '').replace(/"/g, '').trim();
         if (!nombre) return null;
-        return { nombre, estado: String(cols[1] || '').replace(/"/g, '').trim(), foto: formatImageLink(cols[2], 500), fotoHD: formatImageLink(cols[2], 2000) };
+        const estado = String(cols[1] || '').replace(/"/g, '').trim();
+        return { nombre, estado, foto: formatImageLink(cols[2], 500), fotoHD: formatImageLink(cols[2], 2000) };
       }).filter(Boolean);
-      globalData['joyas-catalogo'] = shuffleItems(parsed);
+
+      cachedHomeCombos = parsedJoyas.filter(p => isComboPublished(p.nombre));
+      const joyasNormales = parsedJoyas.filter(p => !isComboPublished(p.nombre));
+
+      renderHomeCombosFromGlobal();
+      globalData['joyas-catalogo'] = shuffleItems(joyasNormales);
+      const firstJoya = globalData['joyas-catalogo'].find(p => !p.estado.toLowerCase().includes('agotad'));
+      if (firstJoya) document.getElementById('portalOroCover').src = firstJoya.foto;
       updateJoyaFilterCounts(globalData['joyas-catalogo']);
       filtrarCatalogo('joyas-catalogo');
-      if (gameState.status === 'playing' && gameState.level === 3) renderGame();
     });
 
     cargarConCache('cache_perfumes_sorteos', URL_PERFUMES_SORTEOS, (csv) => {
       rawSorteoCSVs.perfumes = csv;
       document.getElementById('board-dinamica-perfumes').innerHTML = procesarSorteoCSV(csv, 'perfumes');
-      if (gameState.status === 'playing' && gameState.level === 4) renderGame();
     });
 
     cargarConCache('cache_joyas_sorteos', URL_JOYAS_SORTEOS, (csv) => {
