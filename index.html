@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>John Stiven · Oro Laminado 18k y Perfumería Original</title>
+<meta name="theme-color" content="#08080B">
+<title>John Stiven · Oro Laminado 18k & Perfumería Original</title>
 
 <!-- Preconexión para acelerar la carga desde Google -->
 <link rel="preconnect" href="https://docs.google.com" crossorigin>
@@ -18,20 +19,29 @@
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
   :root {
-    --bg-page: #FFFFFF;
-    --bg-subtle: #F6F6F8;
-    --bg-dark: #18181B;
-    --text-main: #18181B;
-    --text-muted: #66666E;
-    --accent: #F5820D;
-    --accent-soft: rgba(245, 130, 13, 0.12);
-    --ok: #16A34A;
-    --border: #E6E6EC;
-    --max-w: 1120px;
-    --mob-nav-h: 64px;
+    --bg-void: #08080B;
+    --bg-surface: #111116;
+    --bg-card: #16161D;
+    --bg-card-hover: #1C1C25;
+    --bg-glass: rgba(17, 17, 22, 0.84);
+    --gold: #E5B869;
+    --gold-light: #F7DDA4;
+    --gold-dark: #BA8732;
+    --gold-grad: linear-gradient(135deg, #F6DC9F 0%, #DCA84E 55%, #C28A2E 100%);
+    --gold-soft: rgba(229, 184, 105, 0.13);
+    --gold-border: rgba(229, 184, 105, 0.32);
+    --text-primary: #F7F7FA;
+    --text-secondary: #9898A8;
+    --text-dark: #0A0A0D;
+    --emerald: #22C55E;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --max-w: 1180px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --dock-space: 92px;
   }
 
   * {
@@ -45,48 +55,76 @@
     width: 100%;
     min-height: 100%;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--bg-page);
-    color: var(--text-main);
+    background-color: var(--bg-void);
+    background-image:
+      radial-gradient(ellipse 85% 40% at 50% -8%, rgba(229, 184, 105, 0.15), transparent 70%),
+      radial-gradient(circle at 90% 25%, rgba(229, 184, 105, 0.05), transparent 45%);
+    background-attachment: fixed;
+    color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
 
   body.modal-open { overflow: hidden; }
 
-  /* ================= BARRA SUPERIOR ================= */
-  .top-announcement {
-    background: var(--bg-dark);
-    color: #FFFFFF;
-    font-size: 11.5px;
-    font-weight: 700;
-    text-align: center;
-    padding: 8px 14px;
-    letter-spacing: 0.15px;
-    line-height: 1.35;
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   }
-  .top-announcement span { color: var(--accent); }
 
-  /* ================= ENCABEZADO ================= */
+  /* ================= MARQUESINA CINÉTICA SUPERIOR ================= */
+  .kinetic-ticker {
+    background: #040406;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 7px 0;
+    position: relative;
+    z-index: 910;
+  }
+  .ticker-track {
+    display: inline-flex;
+    align-items: center;
+    animation: tickerMove 28s linear infinite;
+  }
+  .ticker-item {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ticker-item b { color: var(--gold-light); font-weight: 800; }
+  .ticker-item i { color: var(--gold); font-size: 8px; }
+  @keyframes tickerMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ================= HEADER CRISTAL OSCURO ================= */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 900;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border);
   }
   .header-inner {
     max-width: var(--max-w);
     margin: 0 auto;
-    padding: 12px 18px;
+    padding: 11px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
   }
 
-  .brand-audio-group {
+  .brand-group {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -95,442 +133,546 @@
   .brand-logo {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
     cursor: pointer;
     user-select: none;
   }
-  .brand-img-original {
-    height: 33px;
-    width: auto;
-    object-fit: contain;
-    display: block;
-    transition: transform 0.2s ease;
-  }
-  .brand-logo:hover .brand-img-original { transform: scale(1.04); }
-  .brand-wordmark {
-    font-size: 17.5px;
-    font-weight: 800;
-    letter-spacing: -0.4px;
-    text-transform: uppercase;
-    line-height: 1;
-    color: var(--text-main);
-  }
-  .brand-wordmark span { color: var(--accent); }
-
-  .music-only-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--bg-dark);
-    color: #FFF;
-    font-size: 11px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: 0.2s;
-    flex-shrink: 0;
-  }
-  .music-only-btn.playing {
-    background: var(--accent);
-    border-color: var(--accent);
-    animation: musicPulse 1.8s infinite;
-  }
-  @keyframes musicPulse {
-    0% { box-shadow: 0 0 0 0 rgba(245, 130, 13, 0.45); }
-    70% { box-shadow: 0 0 0 8px rgba(245, 130, 13, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(245, 130, 13, 0); }
-  }
-
-  .web-nav {
+  .logo-frame {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    padding: 3px;
     display: flex;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    box-shadow: 0 0 16px rgba(229, 184, 105, 0.22);
+    flex-shrink: 0;
   }
-  .nav-link {
-    background: transparent;
-    border: none;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text-muted);
-    padding: 8px 13px;
-    border-radius: 9px;
-    cursor: pointer;
-    transition: 0.18s;
-    white-space: nowrap;
+  .logo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
   }
-  .nav-link:hover, .nav-link.active {
-    color: var(--text-main);
-    background: var(--bg-subtle);
+  .brand-wordmark {
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--text-primary);
+  }
+  .brand-wordmark span {
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
-  .sorteo-corner-btn {
+  /* Botón de música con ecualizador */
+  .music-pill {
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 100px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: var(--accent);
-    color: #FFF;
-    padding: 8px 14px;
-    border-radius: 100px;
-    border: none;
     cursor: pointer;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-    text-transform: uppercase;
-    box-shadow: 0 4px 14px rgba(245, 130, 13, 0.25);
-    transition: transform 0.16s, filter 0.16s;
-    flex-shrink: 0;
+    transition: all 0.2s var(--ease);
   }
-  .sorteo-corner-btn:hover { filter: brightness(1.05); }
-  .sorteo-corner-btn:active { transform: scale(0.96); }
-
-  /* ================= NAVEGACIÓN INFERIOR MÓVIL ================= */
-  .mobile-bottom-nav {
+  .music-pill:hover { border-color: var(--gold); color: var(--text-primary); }
+  .music-pill.playing {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+  .eq-bars {
     display: none;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 950;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-top: 1px solid var(--border);
-    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-    grid-template-columns: repeat(5, 1fr);
-    gap: 4px;
+    align-items: flex-end;
+    gap: 2px;
+    height: 11px;
   }
-  .mob-nav-btn {
+  .music-pill.playing .eq-bars { display: inline-flex; }
+  .music-pill.playing .music-static-icon { display: none; }
+  .eq-bars span {
+    width: 2.5px;
+    background: var(--gold);
+    border-radius: 2px;
+    animation: eqBounce 0.8s ease-in-out infinite alternate;
+  }
+  .eq-bars span:nth-child(1) { height: 5px; animation-delay: 0s; }
+  .eq-bars span:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+  .eq-bars span:nth-child(3) { height: 7px; animation-delay: 0.4s; }
+  @keyframes eqBounce {
+    0% { height: 3px; }
+    100% { height: 11px; }
+  }
+
+  /* Navegación Escritorio */
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    padding: 4px;
+    border-radius: 100px;
+  }
+  .nav-pill-btn {
     background: transparent;
     border: none;
     font-family: inherit;
-    color: var(--text-muted);
-    padding: 6px 2px;
-    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    padding: 7px 15px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+    white-space: nowrap;
+  }
+  .nav-pill-btn:hover { color: var(--text-primary); }
+  .nav-pill-btn.active {
+    background: var(--gold-grad);
+    color: var(--text-dark);
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(229, 184, 105, 0.25);
+  }
+
+  .header-cta-sorteo {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--gold-soft);
+    color: var(--gold-light);
+    border: 1px solid var(--gold-border);
+    padding: 8px 14px;
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+    flex-shrink: 0;
+  }
+  .header-cta-sorteo:hover {
+    background: var(--gold-grad);
+    color: var(--text-dark);
+    border-color: transparent;
+  }
+
+  /* ================= DOCK FLOTANTE MÓVIL (ESTILO iOS) ================= */
+  .mobile-floating-dock {
+    display: none;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 950;
+    background: rgba(18, 18, 24, 0.92);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(229, 184, 105, 0.24);
+    border-radius: 22px;
+    padding: 6px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .dock-btn {
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    color: var(--text-secondary);
+    padding: 7px 2px;
+    border-radius: 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    font-size: 10.5px;
+    gap: 3px;
+    font-size: 10px;
     font-weight: 700;
     cursor: pointer;
-    transition: color 0.18s, background 0.18s;
+    transition: all 0.2s var(--ease);
   }
-  .mob-nav-btn i { font-size: 15px; }
-  .mob-nav-btn.active {
-    color: var(--bg-dark);
+  .dock-btn i { font-size: 14.5px; transition: transform 0.2s var(--ease); }
+  .dock-btn.active {
+    background: var(--gold-soft);
+    color: var(--gold-light);
     font-weight: 800;
   }
-  .mob-nav-btn.active i { color: var(--accent); }
+  .dock-btn.active i {
+    color: var(--gold);
+    transform: translateY(-1px);
+  }
 
-  @media (max-width: 860px) {
-    .web-nav { display: none; }
-    .mobile-bottom-nav { display: grid; }
+  @media (max-width: 880px) {
+    .desktop-nav { display: none; }
+    .mobile-floating-dock { display: grid; }
     .header-inner { padding: 10px 14px; }
   }
   @media (max-width: 420px) {
-    .brand-img-original { height: 28px; }
-    .brand-wordmark { font-size: 15.5px; }
-    .sorteo-corner-btn { padding: 7px 11px; font-size: 10px; }
+    .brand-wordmark { font-size: 16.5px; }
+    .logo-frame { width: 32px; height: 32px; }
+    .music-pill span.music-txt { display: none; }
+    .music-pill { padding: 0 10px; }
+    .header-cta-sorteo { padding: 7px 11px; font-size: 10px; }
   }
 
-  /* ================= CONTENEDOR PRINCIPAL ================= */
-  .page-container {
+  /* ================= CONTENEDOR VISTAS ================= */
+  .main-shell {
     max-width: var(--max-w);
     margin: 0 auto;
-    padding: 24px 18px 64px;
-    min-height: 74vh;
+    padding: 26px 18px 64px;
+    min-height: 76vh;
   }
-  @media (max-width: 860px) {
-    .page-container {
-      padding: 18px 14px calc(var(--mob-nav-h) + 36px + env(safe-area-inset-bottom));
+  @media (max-width: 880px) {
+    .main-shell {
+      padding: 18px 14px calc(var(--dock-space) + 28px + env(safe-area-inset-bottom));
     }
   }
 
   .view-section { display: none; }
   .view-section.active {
     display: block;
-    animation: fadeUp 0.22s ease;
+    animation: revealView 0.32s var(--ease);
   }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(5px); }
+  @keyframes revealView {
+    from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* ================= 1. INICIO ================= */
-  .hero-web {
-    padding: 4px 0 20px;
+  /* ================= 1. INICIO: BENTO NOCTURNAL LUXURY ================= */
+  .hero-banner {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 16px;
-  }
-  .hero-eyebrow {
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 5px;
-  }
-  .hero-title {
-    font-size: clamp(26px, 4.5vw, 40px);
-    font-weight: 800;
-    letter-spacing: -0.9px;
-    line-height: 1.08;
-  }
-  .hero-title span { color: var(--accent); }
-  .hero-desc {
-    font-size: 14px;
-    color: var(--text-muted);
-    font-weight: 500;
-    margin-top: 5px;
-  }
-  .hero-emblem-box {
-    width: 70px;
-    height: 70px;
-    border-radius: 16px;
-    background: #FFFFFF;
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    padding: 9px;
-  }
-  .hero-emblem-box img { width: 100%; height: 100%; object-fit: contain; }
-  @media (max-width: 560px) {
-    .hero-emblem-box { width: 56px; height: 56px; border-radius: 14px; padding: 7px; }
-  }
-
-  .categories-web-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
     margin-bottom: 22px;
+    flex-wrap: wrap;
   }
-  @media (max-width: 660px) {
-    .categories-web-grid { grid-template-columns: 1fr; gap: 12px; }
-  }
-
-  .cat-showcase {
-    border-radius: 16px;
-    padding: 24px 22px;
-    border: 1px solid var(--border);
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 185px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .cat-showcase:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.06);
-  }
-  .cat-showcase.dark {
-    background: var(--bg-dark);
-    color: #FFF;
-    border-color: var(--bg-dark);
-  }
-  .cat-showcase.light {
-    background: var(--bg-subtle);
-    color: var(--text-main);
-  }
-
-  .cs-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-  }
-  .cs-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px;
-  }
-  .cat-showcase.dark .cs-icon { background: rgba(255, 255, 255, 0.1); color: var(--accent); }
-  .cat-showcase.light .cs-icon { background: #FFF; color: var(--text-main); border: 1px solid var(--border); }
-
-  .cs-badge {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 100px;
-  }
-  .cs-badge.orange { background: var(--accent); color: #FFF; }
-  .cs-badge.neutral { background: #FFF; color: var(--text-main); border: 1px solid var(--border); }
-
-  .cs-title { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 4px; }
-  .cs-desc { font-size: 13px; line-height: 1.4; opacity: 0.78; margin-bottom: 14px; }
-  .cs-link {
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
+  .status-chip {
     display: inline-flex;
     align-items: center;
     gap: 7px;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    color: var(--gold-light);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 10px;
   }
-  .cat-showcase.dark .cs-link { color: var(--accent); }
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 8px var(--emerald);
+  }
+  .hero-headline {
+    font-size: clamp(28px, 4.6vw, 44px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.05;
+  }
+  .hero-headline span {
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-subline {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    font-weight: 500;
+  }
 
-  /* Combos destacados en Inicio */
-  .home-combos-section { margin-bottom: 22px; }
-  .hc-sec-header {
+  /* Portales Bento con imagen en vivo */
+  .bento-portals {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 680px) {
+    .bento-portals { grid-template-columns: 1fr; gap: 14px; }
+  }
+
+  .portal-box {
+    position: relative;
+    border-radius: 24px;
+    min-height: 250px;
+    padding: 24px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
     display: flex;
-    align-items: baseline;
+    flex-direction: column;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
+    transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
   }
-  .hc-sec-title { font-size: clamp(18px, 2.6vw, 22px); font-weight: 800; letter-spacing: -0.3px; }
-  .hc-sec-sub { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+  .portal-box:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 25px rgba(229, 184, 105, 0.12);
+  }
+  .portal-bg-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .portal-bg-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.36;
+    filter: saturate(1.1);
+    transition: transform 0.6s var(--ease), opacity 0.4s;
+  }
+  .portal-box:hover .portal-bg-media img {
+    transform: scale(1.06);
+    opacity: 0.48;
+  }
+  .portal-bg-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 8, 11, 0.25) 0%, rgba(8, 8, 11, 0.88) 72%, rgba(8, 8, 11, 0.98) 100%);
+  }
 
-  .vibe-strip-card {
-    border-radius: 15px;
-    padding: 18px 20px;
-    background: var(--bg-dark);
-    color: #FFFFFF;
+  .portal-head, .portal-foot {
+    position: relative;
+    z-index: 2;
+  }
+  .portal-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    gap: 10px;
   }
-  .vibe-strip-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  .portal-pill {
+    background: rgba(8, 8, 11, 0.72);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--gold-border);
+    color: var(--gold-light);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
   }
-  .ih-title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; margin-bottom: 2px; }
-  .ih-title span { color: var(--accent); }
-  .ih-desc { font-size: 12.5px; color: rgba(255, 255, 255, 0.74); font-weight: 500; }
-  .ih-cta-circle {
+  .portal-arrow {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: var(--accent);
-    color: #FFF;
+    background: var(--gold-grad);
+    color: var(--text-dark);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 14px;
-    flex-shrink: 0;
+    transition: transform 0.25s var(--ease);
+  }
+  .portal-box:hover .portal-arrow { transform: rotate(-45deg) scale(1.06); }
+
+  .portal-title {
+    font-size: clamp(23px, 3vw, 29px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+  .portal-desc {
+    font-size: 13px;
+    color: rgba(247, 247, 250, 0.76);
+    margin-bottom: 14px;
+  }
+  .portal-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--gold-light);
   }
 
-  /* ================= ENCABEZADO DE CATÁLOGOS ================= */
-  .catalog-header {
+  /* Estudio de Combos en Inicio */
+  .studio-strip {
+    background: linear-gradient(145deg, #15151D 0%, #0E0E13 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+  }
+  .studio-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .studio-head h2 {
+    font-size: 17px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .studio-head h2 i { color: var(--gold); }
+  .studio-head span { font-size: 11.5px; color: var(--text-secondary); font-weight: 600; }
+
+  .studio-rail {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 820px) {
+    .studio-rail {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      gap: 10px;
+      padding-bottom: 2px;
+    }
+    .studio-rail::-webkit-scrollbar { display: none; }
+    .studio-card { min-width: 190px; scroll-snap-align: start; }
+  }
+  .studio-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 13px 14px;
+    text-align: left;
+    font-family: inherit;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: all 0.2s var(--ease);
+  }
+  .studio-card:hover {
+    background: var(--gold-soft);
+    border-color: var(--gold-border);
+    transform: translateY(-2px);
+  }
+  .sc-tag { font-size: 9.5px; font-weight: 800; text-transform: uppercase; color: var(--gold); letter-spacing: 0.5px; }
+  .sc-name { font-size: 13px; font-weight: 800; margin-top: 2px; }
+  .studio-card i { color: var(--gold); font-size: 13px; }
+
+  /* Sección Combos Publicados en Sheet */
+  .sheet-combos-block { margin-top: 6px; }
+  .block-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .block-header h2 { font-size: 19px; font-weight: 800; }
+  .block-header span { font-size: 11.5px; color: var(--text-secondary); }
+
+  /* ================= ENCABEZADOS Y BARRA INTELIGENTE DE CATÁLOGOS ================= */
+  .sec-header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 14px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--border);
   }
-  .catalog-title { font-size: clamp(22px, 3.4vw, 30px); font-weight: 800; letter-spacing: -0.6px; }
-  .catalog-desc { font-size: 13px; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
-
-  .concise-note {
-    background: var(--bg-subtle);
-    border-left: 3px solid var(--accent);
-    border-radius: 10px;
-    padding: 9px 13px;
-    margin-bottom: 14px;
+  .sec-kicker {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+  .sec-title { font-size: clamp(24px, 3.6vw, 32px); font-weight: 900; letter-spacing: -0.6px; }
+  .sec-note {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 12px;
+    padding: 10px 14px;
     font-size: 12.5px;
+    color: var(--text-secondary);
     line-height: 1.45;
-    font-weight: 500;
+    margin-bottom: 14px;
   }
-  .concise-note b { font-weight: 800; }
+  .sec-note b { color: var(--text-primary); font-weight: 700; }
 
-  .btn-cotizar-web {
-    background: var(--accent);
-    color: #FFF;
+  .btn-gold-pill {
+    background: var(--gold-grad);
+    color: var(--text-dark);
     border: none;
-    padding: 10px 15px;
-    border-radius: 10px;
+    padding: 10px 16px;
+    border-radius: 100px;
     font-family: inherit;
     font-size: 11.5px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.4px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    transition: 0.2s;
-    flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(229, 184, 105, 0.22);
+    transition: transform 0.16s, filter 0.16s;
   }
-  .btn-cotizar-web:hover { filter: brightness(1.05); }
+  .btn-gold-pill:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
-  /* ================= COMBOS RÁPIDOS (ORO 18K) ================= */
-  .combos-compact-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 9px;
-    margin-bottom: 16px;
-  }
-  @media (max-width: 780px) {
-    .combos-compact-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  }
-
-  .combo-pill-card {
-    background: var(--bg-dark);
-    color: #FFF;
-    border: none;
-    border-radius: 12px;
-    padding: 11px 13px;
-    text-align: left;
-    font-family: inherit;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    transition: transform 0.16s, background 0.2s;
-  }
-  .combo-pill-card:hover { background: #26262B; transform: translateY(-1px); }
-  .cpc-sub { font-size: 9.5px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.4px; }
-  .cpc-title { font-size: 12.5px; font-weight: 800; margin-top: 2px; }
-  .combo-pill-card i { color: var(--accent); font-size: 12px; flex-shrink: 0; }
-
-  /* ================= FILTROS Y BUSCADOR ================= */
-  .toolbar-web {
+  /* Barra pegajosa de búsqueda y filtros */
+  .sticky-controls {
+    position: sticky;
+    top: 59px;
+    z-index: 800;
+    background: rgba(8, 8, 11, 0.86);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 10px 0 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 18px;
   }
-  .quick-filters {
+  .filter-scroll {
     display: flex;
     gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
     max-width: 100%;
-    padding-bottom: 2px;
   }
-  .quick-filters::-webkit-scrollbar { display: none; }
+  .filter-scroll::-webkit-scrollbar { display: none; }
 
-  .filter-chip {
-    background: #FFF;
-    color: var(--text-main);
+  .f-chip {
+    background: var(--bg-card);
+    color: var(--text-secondary);
     border: 1px solid var(--border);
-    padding: 8px 12px;
-    border-radius: 9px;
+    padding: 8px 13px;
+    border-radius: 100px;
     font-family: inherit;
     font-size: 12px;
     font-weight: 700;
@@ -539,286 +681,309 @@
     align-items: center;
     gap: 6px;
     white-space: nowrap;
-    transition: 0.16s;
+    transition: 0.18s;
   }
-  .filter-chip:hover { border-color: var(--text-main); }
-  .filter-chip .fc-count {
+  .f-chip:hover { color: var(--text-primary); border-color: var(--border-strong); }
+  .f-chip .cnt {
     font-size: 10px;
     font-weight: 800;
-    color: var(--text-muted);
-    background: var(--bg-subtle);
+    background: rgba(255, 255, 255, 0.06);
     padding: 1px 6px;
     border-radius: 100px;
   }
-  .filter-chip.active { background: var(--bg-dark); color: #FFF; border-color: var(--bg-dark); }
-  .filter-chip.active .fc-count { background: var(--accent); color: #FFF; }
+  .f-chip.active {
+    background: var(--gold-grad);
+    color: var(--text-dark);
+    border-color: transparent;
+    font-weight: 800;
+  }
+  .f-chip.active .cnt {
+    background: rgba(10, 10, 13, 0.16);
+    color: var(--text-dark);
+  }
 
-  .search-box {
+  .search-field {
     display: flex;
     align-items: center;
-    background: #FFFFFF;
-    border-radius: 11px;
-    padding: 9px 14px;
-    border: 1.5px solid #D8D8DF;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 100px;
+    padding: 8px 14px;
     width: 100%;
-    max-width: 340px;
+    max-width: 330px;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
-  @media (max-width: 680px) {
-    .search-box { max-width: 100%; }
+  @media (max-width: 700px) { .search-field { max-width: 100%; } }
+  .search-field:focus-within {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-soft);
   }
-  .search-box:focus-within {
-    border-color: var(--text-main);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-  }
-  .search-box i.fa-magnifying-glass { color: var(--text-muted); font-size: 13.5px; margin-right: 9px; }
-  .search-box input {
+  .search-field i.fa-magnifying-glass { color: var(--text-secondary); font-size: 13px; margin-right: 9px; }
+  .search-field input {
     border: none;
     background: transparent;
     width: 100%;
-    font-size: 14px;
-    outline: none;
-    font-weight: 600;
     font-family: inherit;
-    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    outline: none;
   }
-  /* Evita el auto-zoom en Safari iOS al tocar buscadores */
+  .search-field input::placeholder { color: var(--text-secondary); }
   @media (max-width: 768px) {
-    .search-box input, .cm-search input { font-size: 16px; }
+    .search-field input, .cm-search input { font-size: 16px; }
   }
 
-  .search-clear {
+  .clear-btn {
     display: none;
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: var(--bg-subtle);
     border: none;
-    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
     font-size: 10px;
     cursor: pointer;
-    flex-shrink: 0;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
-  .search-clear.visible { display: flex; }
+  .clear-btn.visible { display: flex; }
 
-  .btn-ask-wa-inline {
+  .btn-wa-missing {
     display: none;
     align-items: center;
     gap: 8px;
-    background: var(--bg-dark);
-    color: #FFFFFF;
-    border: none;
-    padding: 11px 15px;
-    border-radius: 11px;
+    background: rgba(34, 197, 94, 0.14);
+    color: #4ADE80;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    padding: 10px 15px;
+    border-radius: 100px;
     font-family: inherit;
     font-size: 11.5px;
     font-weight: 800;
     text-transform: uppercase;
     cursor: pointer;
-    transition: background 0.2s;
   }
-  .btn-ask-wa-inline.visible { display: inline-flex; }
-  .btn-ask-wa-inline:hover { background: var(--accent); }
-  .btn-ask-wa-inline i { color: #25D366; font-size: 15px; }
+  .btn-wa-missing.visible { display: inline-flex; }
 
-  /* ================= GRILLA DE PRODUCTOS ================= */
+  /* ================= TARJETAS DE PRODUCTO (BOUTIQUE APP) ================= */
   .product-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
   }
-  @media (max-width: 960px) { .product-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+  @media (max-width: 960px) { .product-grid { grid-template-columns: repeat(3, 1fr); gap: 13px; } }
   @media (max-width: 640px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
 
   .prod-card {
-    background: #FFF;
+    background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 10px;
+    border-radius: 18px;
+    padding: 9px;
     display: flex;
     flex-direction: column;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: transform 0.22s var(--ease), border-color 0.22s, background 0.22s;
   }
   .prod-card:hover {
-    border-color: #CFCFD8;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    transform: translateY(-3px);
+    border-color: var(--gold-border);
+    background: var(--bg-card-hover);
   }
 
-  .prod-img {
+  .prod-media {
     width: 100%;
     aspect-ratio: 1 / 1;
-    background: var(--bg-subtle);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 9px;
+    background: #0D0D12;
+    border-radius: 13px;
     overflow: hidden;
     position: relative;
+    margin-bottom: 10px;
     cursor: pointer;
   }
-  .prod-img img {
+  .prod-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.25s ease;
+    transition: transform 0.35s var(--ease);
   }
-  .prod-card:hover .prod-img img { transform: scale(1.03); }
+  .prod-card:hover .prod-media img { transform: scale(1.04); }
 
-  .btn-zoom-pill {
+  /* Botón flotante (+) en esquina superior derecha */
+  .float-select-btn {
     position: absolute;
-    bottom: 7px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(24, 24, 27, 0.82);
-    color: #FFF;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    padding: 3px 8px;
-    border-radius: 100px;
-    font-family: inherit;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-    text-transform: uppercase;
+    top: 8px;
+    right: 8px;
+    z-index: 3;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(8, 8, 11, 0.72);
+    backdrop-filter: blur(8px);
+    color: #FFFFFF;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.18s var(--ease);
+  }
+  .float-select-btn:hover { transform: scale(1.08); border-color: var(--gold); }
+  .float-select-btn.added {
+    background: var(--gold-grad);
+    color: var(--text-dark);
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(229, 184, 105, 0.45);
+  }
+
+  .zoom-corner-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    z-index: 2;
+    background: rgba(8, 8, 11, 0.72);
+    backdrop-filter: blur(6px);
+    color: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    padding: 4px 7px;
+    font-size: 10px;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    white-space: nowrap;
-    cursor: pointer;
-    z-index: 1;
+    pointer-events: none;
   }
 
-  .prod-title {
-    font-size: 12.5px;
+  .soldout-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: rgba(8, 8, 11, 0.76);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .soldout-pill {
+    background: #1F1F28;
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    padding: 5px 10px;
+    border-radius: 100px;
+    text-transform: uppercase;
+  }
+
+  .prod-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0 3px 2px;
+  }
+  .prod-name {
+    font-size: 13px;
     font-weight: 700;
     line-height: 1.3;
+    color: var(--text-primary);
     margin-bottom: 3px;
-    color: var(--text-main);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .prod-subtitle {
+  .prod-meta {
     font-size: 11px;
     font-weight: 600;
-    color: var(--text-muted);
-    line-height: 1.25;
-    margin-bottom: 4px;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
   }
-  .prod-price {
-    font-size: 11.5px;
+  .prod-status {
+    font-size: 12px;
     font-weight: 800;
-    color: var(--text-muted);
-    margin-bottom: 9px;
+    color: var(--gold-light);
+    margin-bottom: 10px;
   }
-  .prod-actions-row {
-    display: flex;
-    gap: 6px;
+
+  .btn-order-card {
     margin-top: auto;
-  }
-  .btn-action {
-    flex: 1;
+    width: 100%;
     min-height: 38px;
-    padding: 8px;
-    border-radius: 9px;
-    border: none;
-    background: var(--bg-dark);
-    color: #FFF;
+    padding: 8px 10px;
+    border-radius: 11px;
+    border: 1px solid var(--gold-border);
+    background: rgba(229, 184, 105, 0.1);
+    color: var(--gold-light);
     font-family: inherit;
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.4px;
     cursor: pointer;
-    transition: background 0.2s;
-  }
-  .btn-action:hover { background: var(--accent); }
-
-  .btn-add-quote {
-    width: 38px;
-    min-height: 38px;
-    flex-shrink: 0;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--bg-subtle);
-    color: var(--text-main);
-    font-size: 13px;
-    cursor: pointer;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: 0.16s;
+    gap: 6px;
+    transition: all 0.2s var(--ease);
   }
-  .btn-add-quote.added {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #FFF;
+  .btn-order-card:hover:not(:disabled) {
+    background: var(--gold-grad);
+    color: var(--text-dark);
+    border-color: transparent;
   }
-
-  .overlay-soldout {
-    position: absolute;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.86);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 2;
-  }
-  .badge-soldout {
-    background: var(--bg-dark);
-    color: #FFF;
-    font-size: 9px;
-    font-weight: 800;
-    padding: 4px 8px;
-    border-radius: 6px;
+  .btn-order-card:disabled {
+    opacity: 0.35;
+    border-color: var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: not-allowed;
   }
 
-  /* ================= BARRA FLOTANTE SELECCIÓN MÚLTIPLE ================= */
-  .quote-bar {
+  /* ================= CÁPSULA FLOTANTE DE SELECCIÓN MÚLTIPLE ================= */
+  .quote-capsule {
     position: fixed;
-    right: 18px;
-    bottom: 18px;
+    right: 20px;
+    bottom: 20px;
     z-index: 960;
-    background: var(--bg-dark);
-    color: #FFF;
-    border-radius: 14px;
+    background: rgba(20, 20, 28, 0.96);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--gold);
+    border-radius: 18px;
     padding: 11px 15px;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.26);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), 0 0 20px rgba(229, 184, 105, 0.18);
     display: flex;
     align-items: center;
-    gap: 12px;
-    transform: translateY(130px);
+    gap: 14px;
+    transform: translateY(150px);
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.26s ease, opacity 0.2s;
-    max-width: calc(100vw - 28px);
+    transition: transform 0.28s var(--ease), opacity 0.22s;
   }
-  @media (max-width: 860px) {
-    .quote-bar {
-      left: 14px;
-      right: 14px;
-      bottom: calc(var(--mob-nav-h) + 10px + env(safe-area-inset-bottom));
+  @media (max-width: 880px) {
+    .quote-capsule {
+      left: 12px;
+      right: 12px;
+      bottom: calc(78px + env(safe-area-inset-bottom));
       justify-content: space-between;
     }
   }
-  .quote-bar.visible {
+  .quote-capsule.visible {
     transform: translateY(0);
     opacity: 1;
     pointer-events: auto;
   }
-  .qb-info { font-size: 12.5px; font-weight: 700; }
-  .qb-info span { color: var(--accent); font-weight: 800; }
-  .qb-actions { display: flex; align-items: center; gap: 7px; }
-  .qb-send {
-    background: var(--accent);
-    color: #FFF;
+  .qc-text { font-size: 12.5px; font-weight: 700; }
+  .qc-text span { color: var(--gold-light); font-weight: 800; }
+  .qc-btns { display: flex; align-items: center; gap: 7px; }
+  .qc-wa-btn {
+    background: var(--gold-grad);
+    color: var(--text-dark);
     border: none;
-    padding: 9px 13px;
-    border-radius: 9px;
+    padding: 9px 14px;
+    border-radius: 11px;
     font-family: inherit;
     font-size: 11.5px;
     font-weight: 800;
@@ -828,28 +993,35 @@
     align-items: center;
     gap: 6px;
   }
-  .qb-clear {
+  .qc-clear-btn {
     width: 34px;
     height: 34px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.12);
-    border: none;
-    color: #FFF;
-    font-size: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  /* ================= DINÁMICAS ================= */
-  .sorteo-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-  .sorteo-tab-btn {
-    padding: 9px 15px;
-    border-radius: 9px;
+  /* ================= 4. DINÁMICAS (TABLERO VIP) ================= */
+  .raffle-switch {
+    display: inline-flex;
+    background: var(--bg-surface);
     border: 1px solid var(--border);
-    background: #FFF;
-    color: var(--text-muted);
+    padding: 4px;
+    border-radius: 100px;
+    gap: 4px;
+    margin-bottom: 18px;
+  }
+  .raffle-sw-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 100px;
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 800;
@@ -857,38 +1029,54 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
+    transition: 0.2s;
   }
-  .sorteo-tab-btn.active { background: var(--bg-dark); color: #FFF; border-color: var(--bg-dark); }
-  .sorteo-tab-btn.active i { color: var(--accent); }
+  .raffle-sw-btn.active {
+    background: var(--gold-grad);
+    color: var(--text-dark);
+  }
 
   .sorteo-layout {
     display: grid;
     grid-template-columns: 310px 1fr;
-    gap: 20px;
+    gap: 18px;
     align-items: start;
   }
   @media (max-width: 860px) { .sorteo-layout { grid-template-columns: 1fr; } }
 
-  .sorteo-info-card {
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
+  .sorteo-prize-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 20px;
   }
   .sorteo-banner-img {
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 12px;
+    border-radius: 14px;
+    margin-bottom: 14px;
     display: block;
   }
+  .sorteo-price {
+    font-family: 'Outfit', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold-light);
+    margin: 8px 0;
+  }
 
-  .urgency-box {
-    background: #FFF;
+  .sorteo-board-card {
+    background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
+    border-radius: 22px;
+    padding: 18px;
+  }
+  .urgency-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 13px 15px;
     margin-bottom: 14px;
   }
   .urgency-top {
@@ -896,158 +1084,210 @@
     justify-content: space-between;
     font-size: 12px;
     font-weight: 800;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
     gap: 8px;
   }
-  .urgency-top span.u-left { color: var(--accent); }
-  .urgency-track { width: 100%; height: 7px; background: #E8E8EC; border-radius: 100px; overflow: hidden; }
-  .urgency-fill { height: 100%; background: var(--accent); border-radius: 100px; transition: width 0.4s ease; }
+  .urgency-top .u-left { color: var(--gold-light); }
+  .urgency-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .urgency-fill {
+    height: 100%;
+    background: var(--gold-grad);
+    border-radius: 100px;
+    transition: width 0.45s var(--ease);
+  }
+
+  .raffle-mini-filters {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 12px;
+  }
+  .raffle-mini-filters::-webkit-scrollbar { display: none; }
+  .rmf-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .rmf-btn.active {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    color: var(--gold-light);
+  }
 
   .puestos-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(10, 1fr);
     gap: 7px;
   }
-  @media (max-width: 390px) {
-    .puestos-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  }
+  @media (max-width: 1040px) { .puestos-grid { grid-template-columns: repeat(5, 1fr); } }
+  @media (max-width: 400px) { .puestos-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; } }
+
   .puesto-box {
-    background: #FFF;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 9px 4px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 9px 3px;
     text-align: center;
     cursor: pointer;
-    transition: 0.16s;
+    transition: transform 0.16s, border-color 0.16s, background 0.16s;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     min-height: 68px;
   }
-  .puesto-box:hover { border-color: var(--accent); }
-  .pb-label { font-size: 8.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
-  .pb-id { font-size: 16px; font-weight: 800; color: var(--text-main); margin: 2px 0; }
-  .pb-nums { font-size: 9.5px; font-weight: 700; color: var(--ok); }
-  .puesto-box.pendiente { border: 1.5px dashed var(--accent); background: var(--accent-soft); }
-  .puesto-box.pendiente .pb-nums { color: var(--accent); }
-  .puesto-box.ocupado { background: var(--bg-dark); border-color: var(--bg-dark); cursor: not-allowed; }
-  .puesto-box.ocupado .pb-label { color: #666; }
-  .puesto-box.ocupado .pb-id { color: #555; text-decoration: line-through; }
-  .puesto-box.ocupado .pb-nums { color: var(--accent); font-size: 8.5px; }
+  .puesto-box:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+    background: rgba(229, 184, 105, 0.08);
+  }
+  .pb-label { font-size: 8px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.4px; }
+  .pb-id { font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 800; color: var(--text-primary); margin: 2px 0; }
+  .pb-nums { font-size: 8.5px; font-weight: 800; color: var(--emerald); text-transform: uppercase; }
 
-  /* ================= INFORMACIÓN RESUMIDA ================= */
-  .info-compact-grid {
+  .puesto-box.pendiente {
+    border: 1.5px dashed var(--gold);
+    background: var(--gold-soft);
+  }
+  .puesto-box.pendiente .pb-nums { color: var(--gold-light); }
+
+  .puesto-box.ocupado {
+    background: #0B0B0F;
+    border-color: rgba(255, 255, 255, 0.04);
+    cursor: not-allowed;
+    opacity: 0.52;
+  }
+  .puesto-box.ocupado:hover { transform: none; }
+  .puesto-box.ocupado .pb-id { text-decoration: line-through; color: var(--text-secondary); }
+  .puesto-box.ocupado .pb-nums { color: var(--text-secondary); }
+
+  /* ================= 5. INFORMACIÓN RESUMIDA ================= */
+  .info-bento {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 14px;
   }
-  @media (max-width: 700px) { .info-compact-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) { .info-bento { grid-template-columns: 1fr; } }
 
   .info-card {
-    background: var(--bg-subtle);
+    background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px 18px;
+    border-radius: 20px;
+    padding: 20px;
   }
-  .info-card.highlight {
-    background: var(--bg-dark);
-    color: #FFF;
-    border-color: var(--bg-dark);
+  .info-card.gold-featured {
     grid-column: 1 / -1;
+    background: linear-gradient(145deg, rgba(229, 184, 105, 0.12) 0%, rgba(22, 22, 29, 0.95) 60%);
+    border-color: var(--gold-border);
   }
-  .ic-top { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
-  .ic-top i { color: var(--accent); font-size: 15px; }
-  .ic-top h3 { font-size: 15px; font-weight: 800; }
-
-  .ic-points {
+  .ic-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .ic-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .ic-head h3 { font-size: 16px; font-weight: 800; }
+  .ic-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    font-size: 12.8px;
-    line-height: 1.45;
-    font-weight: 500;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary);
   }
-  .info-card.highlight .ic-points { color: rgba(255, 255, 255, 0.88); }
-  .ic-points li { display: flex; align-items: flex-start; gap: 8px; }
-  .ic-points li i { color: var(--accent); font-size: 11px; margin-top: 4px; flex-shrink: 0; }
+  .ic-list b { color: var(--text-primary); }
+  .ic-list li { display: flex; align-items: flex-start; gap: 9px; }
+  .ic-list li i { color: var(--gold); font-size: 11px; margin-top: 5px; flex-shrink: 0; }
 
-  /* ================= MODALES (BOTTOM-SHEET EN CELULAR) ================= */
-  .combo-modal-overlay, .zoom-modal-overlay {
+  /* ================= MODALES (COMBOS Y LUPA HD) ================= */
+  .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 15, 18, 0.8);
-    backdrop-filter: blur(7px);
-    -webkit-backdrop-filter: blur(7px);
     z-index: 10000;
+    background: rgba(4, 4, 7, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 16px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.22s ease;
   }
-  .combo-modal-overlay.active, .zoom-modal-overlay.active {
+  .modal-backdrop.active {
     opacity: 1;
     pointer-events: auto;
   }
 
-  .combo-modal-card {
-    background: #FFFFFF;
-    border-radius: 18px;
+  .combo-sheet, .zoom-sheet {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
     width: 100%;
-    max-width: 700px;
-    max-height: 88dvh;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
   }
-  .zoom-modal-card {
-    background: #FFF;
-    border-radius: 18px;
-    padding: 15px;
-    width: 100%;
-    max-width: 460px;
-    max-height: 90dvh;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+  .combo-sheet { max-width: 700px; max-height: 88dvh; }
+  .zoom-sheet { max-width: 460px; max-height: 90dvh; padding: 15px; gap: 11px; }
 
   @media (max-width: 640px) {
-    .combo-modal-overlay, .zoom-modal-overlay {
-      align-items: flex-end;
-      padding: 0;
-    }
-    .combo-modal-card, .zoom-modal-card {
-      border-radius: 22px 22px 0 0;
-      padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    .modal-backdrop { align-items: flex-end; padding: 0; }
+    .combo-sheet, .zoom-sheet {
+      border-radius: 24px 24px 0 0;
+      border-bottom: none;
       max-width: 100%;
+      padding-bottom: calc(14px + env(safe-area-inset-bottom));
     }
   }
 
-  .cm-header {
-    padding: 14px 18px;
+  .cm-top {
+    padding: 15px 18px;
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
   }
-  .cm-title { font-size: 16px; font-weight: 800; }
-  .cm-sub { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
-  .cm-close {
+  .cm-title { font-size: 16.5px; font-weight: 800; }
+  .cm-sub { font-size: 11.5px; color: var(--text-secondary); }
+  .icon-close-btn {
     width: 34px;
     height: 34px;
-    border-radius: 9px;
-    background: var(--bg-subtle);
-    border: none;
-    color: var(--text-main);
-    font-size: 15px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 14px;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -1055,38 +1295,39 @@
     flex-shrink: 0;
   }
 
-  .cm-steps-bar {
+  .cm-steps {
     display: flex;
     gap: 8px;
     padding: 10px 18px;
-    background: var(--bg-subtle);
+    background: rgba(255, 255, 255, 0.02);
     border-bottom: 1px solid var(--border);
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .cm-steps-bar::-webkit-scrollbar { display: none; }
-  .cm-step-pill {
+  .cm-steps::-webkit-scrollbar { display: none; }
+  .cm-step-btn {
     flex: 1;
     min-width: 145px;
-    background: #FFF;
+    background: var(--bg-card);
     border: 1.5px solid var(--border);
-    border-radius: 11px;
+    border-radius: 12px;
     padding: 8px 12px;
     display: flex;
     align-items: center;
     gap: 9px;
     cursor: pointer;
     font-family: inherit;
+    color: var(--text-primary);
     text-align: left;
   }
-  .cm-step-pill.active { border-color: var(--bg-dark); }
-  .cm-step-pill.done { border-color: var(--accent); background: var(--accent-soft); }
-  .cm-step-num {
+  .cm-step-btn.active { border-color: var(--gold); }
+  .cm-step-btn.done { border-color: var(--gold); background: var(--gold-soft); }
+  .cm-step-idx {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: var(--bg-subtle);
-    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-secondary);
     font-size: 11px;
     font-weight: 800;
     display: flex;
@@ -1094,39 +1335,43 @@
     justify-content: center;
     flex-shrink: 0;
   }
-  .cm-step-pill.active .cm-step-num { background: var(--bg-dark); color: #FFF; }
-  .cm-step-pill.done .cm-step-num { background: var(--accent); color: #FFF; }
-  .cm-step-info { overflow: hidden; }
-  .cm-step-label { font-size: 9.5px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
-  .cm-step-val { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cm-step-btn.active .cm-step-idx,
+  .cm-step-btn.done .cm-step-idx {
+    background: var(--gold-grad);
+    color: var(--text-dark);
+  }
+  .cm-step-meta { overflow: hidden; }
+  .cm-step-lbl { font-size: 9.5px; font-weight: 800; text-transform: uppercase; color: var(--text-secondary); }
+  .cm-step-pick { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .cm-body { padding: 14px 18px; overflow-y: auto; flex: 1; min-height: 0; }
+  .cm-content { padding: 14px 18px; overflow-y: auto; flex: 1; min-height: 0; }
   .cm-search {
     display: flex;
     align-items: center;
     gap: 9px;
-    background: #FFF;
-    border: 1.5px solid #D8D8DF;
-    border-radius: 11px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
     padding: 9px 13px;
     margin-bottom: 14px;
   }
+  .cm-search i { color: var(--text-secondary); font-size: 13px; }
   .cm-search input {
     border: none;
     background: transparent;
     width: 100%;
     font-family: inherit;
-    font-size: 14px;
     font-weight: 600;
+    color: var(--text-primary);
     outline: none;
   }
-  .cm-items-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  @media (max-width: 560px) { .cm-items-grid { grid-template-columns: repeat(2, 1fr); } }
+  .cm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 560px) { .cm-grid { grid-template-columns: repeat(2, 1fr); } }
 
-  .cm-item {
-    background: #FFF;
+  .cm-card {
+    background: var(--bg-card);
     border: 1.5px solid var(--border);
-    border-radius: 12px;
+    border-radius: 13px;
     padding: 8px;
     cursor: pointer;
     display: flex;
@@ -1134,28 +1379,28 @@
     gap: 5px;
     position: relative;
   }
-  .cm-item.selected { border-color: var(--accent); background: var(--accent-soft); }
-  .cm-item-check {
+  .cm-card.selected { border-color: var(--gold); background: var(--gold-soft); }
+  .cm-check {
     position: absolute;
     top: 7px;
     right: 7px;
     width: 21px;
     height: 21px;
     border-radius: 50%;
-    background: var(--accent);
-    color: #FFF;
+    background: var(--gold-grad);
+    color: var(--text-dark);
     font-size: 10px;
     display: none;
     align-items: center;
     justify-content: center;
   }
-  .cm-item.selected .cm-item-check { display: flex; }
-  .cm-item-img { width: 100%; aspect-ratio: 1 / 1; background: var(--bg-subtle); border-radius: 8px; overflow: hidden; }
-  .cm-item-img img { width: 100%; height: 100%; object-fit: cover; }
-  .cm-item-name { font-size: 12px; font-weight: 700; line-height: 1.25; }
-  .cm-item-sub { font-size: 10.5px; font-weight: 600; color: var(--text-muted); }
+  .cm-card.selected .cm-check { display: flex; }
+  .cm-img { width: 100%; aspect-ratio: 1 / 1; border-radius: 9px; overflow: hidden; background: #0B0B0F; }
+  .cm-img img { width: 100%; height: 100%; object-fit: cover; }
+  .cm-name { font-size: 12px; font-weight: 700; line-height: 1.25; }
+  .cm-subtxt { font-size: 10.5px; color: var(--gold-light); font-weight: 600; }
 
-  .cm-footer {
+  .cm-bottom {
     padding: 12px 18px;
     border-top: 1px solid var(--border);
     display: flex;
@@ -1163,14 +1408,14 @@
     justify-content: space-between;
     gap: 10px;
   }
-  .cm-progress-txt { font-size: 12px; font-weight: 700; color: var(--text-muted); }
-  .cm-progress-txt b { color: var(--text-main); }
-  .cm-send-btn {
-    background: var(--bg-dark);
-    color: #FFF;
+  .cm-prog { font-size: 12px; color: var(--text-secondary); font-weight: 700; }
+  .cm-prog b { color: var(--gold-light); }
+  .cm-wa-btn {
+    background: var(--gold-grad);
+    color: var(--text-dark);
     border: none;
     padding: 11px 16px;
-    border-radius: 10px;
+    border-radius: 11px;
     font-family: inherit;
     font-size: 11.5px;
     font-weight: 800;
@@ -1180,43 +1425,29 @@
     gap: 7px;
     cursor: pointer;
   }
-  .cm-send-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-  .cm-send-btn i { color: #25D366; font-size: 15px; }
+  .cm-wa-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
-  /* Zoom HD */
-  .zoom-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .zoom-hint {
+  /* Lupa HD */
+  .zoom-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .zoom-tip {
     font-size: 11px;
     font-weight: 700;
-    color: var(--text-muted);
-    display: flex;
+    color: var(--gold-light);
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    padding: 5px 11px;
+    border-radius: 100px;
+    display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: var(--bg-subtle);
-    padding: 6px 11px;
-    border-radius: 8px;
-  }
-  .zoom-hint i { color: var(--accent); }
-  .zoom-close-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    background: var(--bg-dark);
-    color: #FFF;
-    border: none;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
   }
   .zoom-stage {
     width: 100%;
     aspect-ratio: 1 / 1;
     max-height: 52dvh;
-    background: var(--bg-subtle);
-    border-radius: 12px;
+    background: #09090D;
     border: 1px solid var(--border);
+    border-radius: 14px;
     overflow: hidden;
     position: relative;
     display: flex;
@@ -1236,15 +1467,15 @@
     pointer-events: none;
   }
   .zoom-stage.dragging .zoom-modal-img { transition: none; }
-  .zoom-controls { display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .zoom-ctrl-btn {
+  .zoom-ctrls { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .z-btn {
     height: 34px;
     min-width: 34px;
-    padding: 0 11px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg-subtle);
-    color: var(--text-main);
+    padding: 0 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text-primary);
     font-family: inherit;
     font-size: 12px;
     font-weight: 800;
@@ -1254,58 +1485,63 @@
     gap: 5px;
     cursor: pointer;
   }
-  .zoom-ctrl-btn.accent-btn { background: var(--accent-soft); color: var(--accent); border-color: rgba(245, 130, 13, 0.25); }
-  .zoom-level-badge {
-    min-width: 52px;
+  .z-btn.gold { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold-light); }
+  .z-badge {
+    min-width: 54px;
     height: 34px;
     font-size: 12px;
     font-weight: 800;
-    background: #FFF;
+    background: #0B0B0F;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 9px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
-  .zoom-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .zoom-modal-title { font-size: 13.5px; font-weight: 800; text-align: left; }
-  .zoom-modal-status {
+  .zoom-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .zoom-title { font-size: 13.5px; font-weight: 800; }
+  .zoom-status {
     font-size: 10.5px;
     font-weight: 800;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 4px 9px;
+    color: var(--gold-light);
+    background: var(--gold-soft);
+    padding: 4px 10px;
     border-radius: 100px;
     white-space: nowrap;
   }
-  .zoom-wa-btn {
+  .zoom-order-btn {
     width: 100%;
     padding: 13px;
-    background: var(--bg-dark);
-    color: #FFF;
+    border-radius: 12px;
     border: none;
-    border-radius: 10px;
+    background: var(--gold-grad);
+    color: var(--text-dark);
     font-family: inherit;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 900;
     text-transform: uppercase;
+    letter-spacing: 0.4px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     cursor: pointer;
   }
-  .zoom-wa-btn i { color: #25D366; font-size: 16px; }
 
-  /* Skeletons & Estados vacíos */
-  .skeleton-card { background: #FFF; border-radius: 14px; padding: 10px; border: 1px solid var(--border); }
+  /* Skeletons Oscuros & Empty States */
+  .skeleton-card {
+    background: var(--bg-card);
+    border-radius: 18px;
+    padding: 9px;
+    border: 1px solid var(--border);
+  }
   .skel-box {
-    background: linear-gradient(90deg, #EFEFF2 25%, #F8F8FA 50%, #EFEFF2 75%);
+    background: linear-gradient(90deg, #181820 25%, #23232F 50%, #181820 75%);
     background-size: 200% 100%;
     animation: shimmer 1.3s infinite linear;
-    border-radius: 8px;
+    border-radius: 10px;
   }
-  .skel-img { width: 100%; aspect-ratio: 1 / 1; margin-bottom: 9px; }
+  .skel-img { width: 100%; aspect-ratio: 1 / 1; margin-bottom: 10px; }
   .skel-line { height: 11px; margin-bottom: 6px; }
   .skel-line.short { width: 55%; }
   .skel-btn { height: 36px; margin-top: 8px; }
@@ -1314,11 +1550,11 @@
   .empty-box {
     grid-column: 1 / -1;
     text-align: center;
-    padding: 32px 18px;
-    background: var(--bg-subtle);
+    padding: 34px 18px;
+    background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    color: var(--text-muted);
+    border-radius: 18px;
+    color: var(--text-secondary);
     font-size: 13px;
     font-weight: 600;
     display: flex;
@@ -1327,15 +1563,15 @@
     gap: 12px;
   }
 
-  /* ================= PIE DE PÁGINA ================= */
+  /* ================= FOOTER ================= */
   .site-footer {
     border-top: 1px solid var(--border);
-    background: var(--bg-subtle);
-    padding: 24px 18px;
+    background: #050507;
+    padding: 26px 18px;
   }
-  @media (max-width: 860px) {
+  @media (max-width: 880px) {
     .site-footer {
-      padding-bottom: calc(var(--mob-nav-h) + 24px + env(safe-area-inset-bottom));
+      padding-bottom: calc(var(--dock-space) + 20px + env(safe-area-inset-bottom));
     }
   }
   .footer-inner {
@@ -1347,263 +1583,220 @@
     justify-content: space-between;
     gap: 14px;
   }
-  .footer-brand p { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
-  .footer-socials { display: flex; gap: 8px; flex-wrap: wrap; }
-  .footer-social-btn {
+  .footer-sub { font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
+  .footer-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .social-chip {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    background: #FFF;
-    border: 1px solid var(--border);
-    padding: 8px 13px;
-    border-radius: 10px;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    padding: 9px 14px;
+    border-radius: 100px;
     text-decoration: none;
-    color: var(--text-main);
+    color: var(--text-primary);
     font-size: 12px;
     font-weight: 700;
+    transition: border-color 0.2s;
   }
-  .footer-social-btn i.fa-whatsapp { color: #25D366; font-size: 15px; }
+  .social-chip:hover { border-color: var(--gold); }
+  .social-chip i.fa-whatsapp { color: var(--emerald); font-size: 15px; }
+  .social-chip i.fa-tiktok { color: var(--gold-light); font-size: 14px; }
 </style>
 </head>
 <body>
 
 <audio id="bgMusic" loop preload="auto"></audio>
 
-<!-- ================= MODAL ARMADOR DE COMBOS ================= -->
-<div class="combo-modal-overlay" id="comboModalOverlay" onclick="closeComboModal(event)">
-  <div class="combo-modal-card" onclick="event.stopPropagation()">
-    <div class="cm-header">
-      <div>
-        <h3 class="cm-title" id="comboModalTitle">Arma tu combo</h3>
-        <p class="cm-sub" id="comboModalSub">Elige cada pieza a tu gusto</p>
-      </div>
-      <button type="button" class="cm-close" onclick="closeComboModal()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <div class="cm-steps-bar" id="comboStepsBar"></div>
-    <div class="cm-body">
-      <div class="cm-search">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="comboSearchInput" placeholder="Buscar referencia..." oninput="renderComboStepItems()">
-      </div>
-      <div class="cm-items-grid" id="comboItemsGrid"></div>
-    </div>
-    <div class="cm-footer">
-      <div class="cm-progress-txt" id="comboProgressTxt">Selecciona tus piezas</div>
-      <button type="button" class="cm-send-btn" id="comboSendBtn" onclick="sendComboToWhatsApp()" disabled>
-        <i class="fa-brands fa-whatsapp"></i> Cotizar
-      </button>
-    </div>
+<!-- ================= MARQUESINA CINÉTICA ================= -->
+<div class="kinetic-ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-item"><i class="fa-solid fa-diamond"></i> <b>Oro Laminado 18k</b> · 5 años de garantía</div>
+    <div class="ticker-item"><i class="fa-solid fa-diamond"></i> <b>Perfumería 100 % Original</b> · +1.500 referencias</div>
+    <div class="ticker-item"><i class="fa-solid fa-diamond"></i> Domicilios en Medellín hasta las <b>10:00 p. m.</b></div>
+    <div class="ticker-item"><i class="fa-solid fa-diamond"></i> Envíos nacionales por <b>Interrapidísimo</b> (corte 6:00 p. m.)</div>
+    <div class="ticker-item"><i class="fa-solid fa-diamond"></i> <b>Oro Laminado 18k</b> · 5 años de garantía</div>
+    <div class="ticker-item"><i class="fa-solid fa-diamond"></i> <b>Perfumería 100 % Original</b> · +1.500 referencias</div>
+    <div class="ticker-item"><i class="fa-solid fa-diamond"></i> Domicilios en Medellín hasta las <b>10:00 p. m.</b></div>
+    <div class="ticker-item"><i class="fa-solid fa-diamond"></i> Envíos nacionales por <b>Interrapidísimo</b> (corte 6:00 p. m.)</div>
   </div>
 </div>
 
-<!-- ================= MODAL ZOOM HD ================= -->
-<div class="zoom-modal-overlay" id="zoomModalOverlay" onclick="closeZoomModal(event)">
-  <div class="zoom-modal-card" onclick="event.stopPropagation()">
-    <div class="zoom-top-bar">
-      <div class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Acerca o arrastra</div>
-      <button type="button" class="zoom-close-btn" onclick="closeZoomModal()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <div class="zoom-stage" id="zoomStage">
-      <img id="zoomModalImg" class="zoom-modal-img" src="" alt="Vista ampliada">
-    </div>
-    <div class="zoom-controls">
-      <button type="button" class="zoom-ctrl-btn" onclick="stepZoom(-1)" aria-label="Alejar"><i class="fa-solid fa-minus"></i></button>
-      <div class="zoom-level-badge" id="zoomLevelText">100%</div>
-      <button type="button" class="zoom-ctrl-btn accent-btn" onclick="stepZoom(1)" aria-label="Acercar"><i class="fa-solid fa-plus"></i> Zoom</button>
-      <button type="button" class="zoom-ctrl-btn" onclick="resetZoom()" aria-label="Restablecer"><i class="fa-solid fa-rotate-left"></i></button>
-    </div>
-    <div class="zoom-title-row">
-      <div id="zoomModalTitle" class="zoom-modal-title"></div>
-      <div id="zoomModalStatus" class="zoom-modal-status"></div>
-    </div>
-    <button type="button" class="zoom-wa-btn" onclick="askFromZoomModal()">
-      <i class="fa-brands fa-whatsapp"></i> <span>Pedir por WhatsApp</span>
-    </button>
-  </div>
-</div>
-
-<!-- ================= BARRA FLOTANTE SELECCIÓN MÚLTIPLE ================= -->
-<div class="quote-bar" id="quoteBar">
-  <div class="qb-info"><span id="quoteCount">0</span> seleccionados</div>
-  <div class="qb-actions">
-    <button type="button" class="qb-send" onclick="sendQuoteList()"><i class="fa-brands fa-whatsapp"></i> Consultar</button>
-    <button type="button" class="qb-clear" onclick="clearQuoteList()" aria-label="Vaciar selección"><i class="fa-solid fa-xmark"></i></button>
-  </div>
-</div>
-
-<!-- ================= BARRA SUPERIOR ================= -->
-<div class="top-announcement">
-  Medellín hasta 10:00&nbsp;p.&nbsp;m. · <span>Oro Laminado 18k (5 años de garantía)</span> · Envíos por Interrapidísimo
-</div>
-
-<!-- ================= ENCABEZADO ================= -->
+<!-- ================= HEADER ================= -->
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand-audio-group">
+    <div class="brand-group">
       <div class="brand-logo" onclick="switchView('home')">
-        <img src="logo.png"
-             onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w400';}else{this.style.display='none';}"
-             class="brand-img-original"
-             alt="Logo John Stiven">
+        <div class="logo-frame">
+          <img src="logo.png"
+               onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w400';}else{this.parentElement.style.display='none';}"
+               alt="Logo John Stiven">
+        </div>
         <div class="brand-wordmark">JOHN<span>STIVEN</span></div>
       </div>
-      <button type="button" class="music-only-btn" id="musicToggleBtn" onclick="toggleBgMusic()" aria-label="Reproducir música">
-        <i class="fa-solid fa-music" id="musicPlayIcon"></i>
+
+      <button type="button" class="music-pill" id="musicToggleBtn" onclick="toggleBgMusic()" aria-label="Música ambiental">
+        <i class="fa-solid fa-music music-static-icon"></i>
+        <div class="eq-bars"><span></span><span></span><span></span></div>
+        <span class="music-txt">Audio</span>
       </button>
     </div>
 
-    <nav class="web-nav">
-      <button type="button" class="nav-link active" data-view="home" onclick="switchView('home')">Inicio</button>
-      <button type="button" class="nav-link" data-view="joyeria" onclick="switchView('joyeria')">Oro 18k</button>
-      <button type="button" class="nav-link" data-view="perfumes" onclick="switchView('perfumes')">Perfumería</button>
-      <button type="button" class="nav-link" data-view="sorteos" onclick="switchView('sorteos')">Dinámicas</button>
-      <button type="button" class="nav-link" data-view="info" onclick="switchView('info')">Información</button>
+    <nav class="desktop-nav" aria-label="Menú principal">
+      <button type="button" class="nav-pill-btn active" data-view="home" onclick="switchView('home')">Inicio</button>
+      <button type="button" class="nav-pill-btn" data-view="joyeria" onclick="switchView('joyeria')">Oro 18k</button>
+      <button type="button" class="nav-pill-btn" data-view="perfumes" onclick="switchView('perfumes')">Perfumería</button>
+      <button type="button" class="nav-pill-btn" data-view="sorteos" onclick="switchView('sorteos')">Dinámicas</button>
+      <button type="button" class="nav-pill-btn" data-view="info" onclick="switchView('info')">Garantía y Envíos</button>
     </nav>
 
-    <button type="button" class="sorteo-corner-btn" onclick="switchView('sorteos')">
-      <i class="fa-solid fa-gift"></i> Sorteo
+    <button type="button" class="header-cta-sorteo" onclick="switchView('sorteos')">
+      <i class="fa-solid fa-ticket"></i> Sorteo
     </button>
   </div>
 </header>
 
-<!-- ================= NAVEGACIÓN INFERIOR EN CELULARES ================= -->
-<nav class="mobile-bottom-nav" aria-label="Navegación móvil">
-  <button type="button" class="mob-nav-btn active" data-view="home" onclick="switchView('home')">
-    <i class="fa-solid fa-house"></i><span>Inicio</span>
+<!-- ================= DOCK FLOTANTE MÓVIL ================= -->
+<nav class="mobile-floating-dock" aria-label="Navegación móvil">
+  <button type="button" class="dock-btn active" data-view="home" onclick="switchView('home')">
+    <i class="fa-solid fa-compass"></i><span>Inicio</span>
   </button>
-  <button type="button" class="mob-nav-btn" data-view="joyeria" onclick="switchView('joyeria')">
+  <button type="button" class="dock-btn" data-view="joyeria" onclick="switchView('joyeria')">
     <i class="fa-solid fa-gem"></i><span>Oro 18k</span>
   </button>
-  <button type="button" class="mob-nav-btn" data-view="perfumes" onclick="switchView('perfumes')">
-    <i class="fa-solid fa-droplet"></i><span>Perfumes</span>
+  <button type="button" class="dock-btn" data-view="perfumes" onclick="switchView('perfumes')">
+    <i class="fa-solid fa-spray-can-sparkles"></i><span>Perfumes</span>
   </button>
-  <button type="button" class="mob-nav-btn" data-view="sorteos" onclick="switchView('sorteos')">
-    <i class="fa-solid fa-gift"></i><span>Dinámicas</span>
+  <button type="button" class="dock-btn" data-view="sorteos" onclick="switchView('sorteos')">
+    <i class="fa-solid fa-ticket"></i><span>Dinámicas</span>
   </button>
-  <button type="button" class="mob-nav-btn" data-view="info" onclick="switchView('info')">
-    <i class="fa-solid fa-circle-info"></i><span>Info</span>
+  <button type="button" class="dock-btn" data-view="info" onclick="switchView('info')">
+    <i class="fa-solid fa-shield-halved"></i><span>Info</span>
   </button>
 </nav>
 
 <!-- ================= CONTENIDO PRINCIPAL ================= -->
-<main class="page-container">
+<main class="main-shell">
 
   <!-- 1. INICIO -->
   <section id="view-home" class="view-section active">
-    <div class="hero-web">
+    <div class="hero-banner">
       <div>
-        <div class="hero-eyebrow">Bienvenido</div>
-        <h1 class="hero-title" id="dynamicGreeting">¡BUENOS <span>DÍAS</span>!</h1>
-        <p class="hero-desc">Oro Laminado 18k y Perfumería 100&nbsp;% Original.</p>
-      </div>
-      <div class="hero-emblem-box">
-        <img src="logo.png"
-             onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w400';}else{this.parentElement.style.display='none';}"
-             alt="Emblema John Stiven">
+        <div class="status-chip"><span class="pulse-dot"></span> Medellín & Envíos a toda Colombia</div>
+        <h1 class="hero-headline" id="dynamicGreeting">¡BUENAS <span>NOCHES</span>!</h1>
+        <p class="hero-subline">Joyería certificada por 5 años y alta perfumería 100&nbsp;% original.</p>
       </div>
     </div>
 
-    <div class="categories-web-grid">
-      <div class="cat-showcase dark" onclick="switchView('joyeria')">
-        <div class="cs-top">
-          <div class="cs-icon"><i class="fa-solid fa-gem"></i></div>
-          <span class="cs-badge orange">5 años de garantía</span>
+    <!-- Portales Bento con fotos reales del inventario -->
+    <div class="bento-portals">
+      <div class="portal-box" onclick="switchView('joyeria')">
+        <div class="portal-bg-media">
+          <img id="portalOroCover" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80" alt="Oro Laminado 18k">
         </div>
-        <div>
-          <h2 class="cs-title">Oro Laminado 18k</h2>
-          <p class="cs-desc">Cadenas, topos y dijes listos para entrega.</p>
-          <span class="cs-link">Ver joyas <i class="fa-solid fa-arrow-right"></i></span>
+        <div class="portal-head">
+          <span class="portal-pill"><i class="fa-solid fa-gem"></i> Garantía 5 años</span>
+          <div class="portal-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+        <div class="portal-foot">
+          <h2 class="portal-title">Oro Laminado 18k</h2>
+          <p class="portal-desc">Cadenas, topos y dijes resistentes al uso diario.</p>
+          <span class="portal-action">Explorar colección <i class="fa-solid fa-chevron-right"></i></span>
         </div>
       </div>
 
-      <div class="cat-showcase light" onclick="switchView('perfumes')">
-        <div class="cs-top">
-          <div class="cs-icon"><i class="fa-solid fa-droplet"></i></div>
-          <span class="cs-badge neutral">+1.500 ref.</span>
+      <div class="portal-box" onclick="switchView('perfumes')">
+        <div class="portal-bg-media">
+          <img id="portalPerfumeCover" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80" alt="Perfumería Original">
         </div>
-        <div>
-          <h2 class="cs-title">Perfumería Original</h2>
-          <p class="cs-desc">Entrega inmediata en Medellín y envíos nacionales.</p>
-          <span class="cs-link">Ver perfumes <i class="fa-solid fa-arrow-right"></i></span>
+        <div class="portal-head">
+          <span class="portal-pill"><i class="fa-solid fa-spray-can-sparkles"></i> +1.500 referencias</span>
+          <div class="portal-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+        <div class="portal-foot">
+          <h2 class="portal-title">Perfumería Original</h2>
+          <p class="portal-desc">Árabes, diseñador y nicho con entrega inmediata.</p>
+          <span class="portal-action">Explorar fragancias <i class="fa-solid fa-chevron-right"></i></span>
         </div>
       </div>
     </div>
 
-    <!-- Combos publicados desde Google Sheets -->
-    <div class="home-combos-section" id="homeCombosSection" style="display: none;">
-      <div class="hc-sec-header">
-        <h2 class="hc-sec-title">Combos destacados</h2>
-        <span class="hc-sec-sub">Toca la foto para ampliar</span>
+    <!-- Estudio interactivo de combos -->
+    <div class="studio-strip">
+      <div class="studio-head">
+        <h2><i class="fa-solid fa-layer-group"></i> Estudio de Combos</h2>
+        <span>Personalízalo a tu gusto</span>
+      </div>
+      <div class="studio-rail">
+        <button type="button" class="studio-card" onclick="openComboModal('combo-mixto')">
+          <div>
+            <div class="sc-tag">Más pedido</div>
+            <div class="sc-name">Perfume + Cadena</div>
+          </div>
+          <i class="fa-solid fa-fire"></i>
+        </button>
+        <button type="button" class="studio-card" onclick="openComboModal('cadena-dije')">
+          <div>
+            <div class="sc-tag">2 piezas</div>
+            <div class="sc-name">Cadena + Dije</div>
+          </div>
+          <i class="fa-solid fa-plus"></i>
+        </button>
+        <button type="button" class="studio-card" onclick="openComboModal('cadena-aretes')">
+          <div>
+            <div class="sc-tag">2 piezas</div>
+            <div class="sc-name">Cadena + Aretes</div>
+          </div>
+          <i class="fa-solid fa-plus"></i>
+        </button>
+        <button type="button" class="studio-card" onclick="openComboModal('completo')">
+          <div>
+            <div class="sc-tag">3 piezas</div>
+            <div class="sc-name">Trío Completo 18k</div>
+          </div>
+          <i class="fa-solid fa-crown"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Combos publicados en Google Sheets -->
+    <div class="sheet-combos-block" id="homeCombosSection" style="display: none;">
+      <div class="block-header">
+        <h2>Combos sugeridos</h2>
+        <span>Toca para ampliar en HD</span>
       </div>
       <div class="product-grid" id="grid-home-combos"></div>
-    </div>
-
-    <div class="vibe-strip-card" onclick="openComboModal('combo-mixto')">
-      <div>
-        <h3 class="ih-title"><span>Arma tu combo:</span> Perfume + Cadena</h3>
-        <p class="ih-desc">Elige 1 perfume original + 1 cadena 18k y cotízalos juntos.</p>
-      </div>
-      <div class="ih-cta-circle"><i class="fa-solid fa-plus"></i></div>
     </div>
   </section>
 
   <!-- 2. ORO LAMINADO 18K -->
   <section id="view-joyeria" class="view-section">
-    <div class="catalog-header">
+    <div class="sec-header">
       <div>
-        <div class="hero-eyebrow">5 años de garantía</div>
-        <h1 class="catalog-title">Oro Laminado 18k</h1>
-        <p class="catalog-desc">Usa el botón <b>+</b> para consultar varias piezas a la vez.</p>
+        <div class="sec-kicker">Garantía escrita de 5 años</div>
+        <h1 class="sec-title">Oro Laminado 18k</h1>
       </div>
-    </div>
-
-    <div class="concise-note">
-      <b>Entregas:</b> Medellín hasta las 10:00&nbsp;p.&nbsp;m. (domicilio con costo o recogida). Envíos por <b>Interrapidísimo</b> hasta las 6:00&nbsp;p.&nbsp;m.
-    </div>
-
-    <div class="combos-compact-row">
-      <button type="button" class="combo-pill-card" onclick="openComboModal('cadena-dije')">
-        <div>
-          <div class="cpc-sub">2 piezas</div>
-          <div class="cpc-title">Cadena + Dije</div>
-        </div>
-        <i class="fa-solid fa-arrow-right"></i>
-      </button>
-      <button type="button" class="combo-pill-card" onclick="openComboModal('cadena-aretes')">
-        <div>
-          <div class="cpc-sub">2 piezas</div>
-          <div class="cpc-title">Cadena + Aretes</div>
-        </div>
-        <i class="fa-solid fa-arrow-right"></i>
-      </button>
-      <button type="button" class="combo-pill-card" onclick="openComboModal('completo')">
-        <div>
-          <div class="cpc-sub">3 piezas</div>
-          <div class="cpc-title">Combo Completo</div>
-        </div>
-        <i class="fa-solid fa-arrow-right"></i>
-      </button>
-      <button type="button" class="combo-pill-card" onclick="openComboModal('combo-mixto')">
-        <div>
-          <div class="cpc-sub">Dúo</div>
-          <div class="cpc-title">Perfume + Cadena</div>
-        </div>
-        <i class="fa-solid fa-fire"></i>
+      <button type="button" class="btn-gold-pill" onclick="openComboModal('cadena-dije')">
+        <i class="fa-solid fa-layer-group"></i> Armar combo
       </button>
     </div>
 
-    <div class="toolbar-web">
-      <div class="quick-filters" id="joyasQuickFilters">
-        <button type="button" class="filter-chip active" onclick="setJoyaFilter('todos', this)">Todos <span class="fc-count" id="count-todos">0</span></button>
-        <button type="button" class="filter-chip" onclick="setJoyaFilter('cadenas', this)">Cadenas <span class="fc-count" id="count-cadenas">0</span></button>
-        <button type="button" class="filter-chip" onclick="setJoyaFilter('topos', this)">Topos <span class="fc-count" id="count-topos">0</span></button>
-        <button type="button" class="filter-chip" onclick="setJoyaFilter('dijes', this)">Dijes <span class="fc-count" id="count-dijes">0</span></button>
+    <div class="sec-note">
+      <b>Medellín:</b> Domicilios hasta las 10:00&nbsp;p.&nbsp;m. (con costo según zona) o recogida personal. <b>Nacional:</b> Interrapidísimo hasta las 6:00&nbsp;p.&nbsp;m.
+    </div>
+
+    <div class="sticky-controls">
+      <div class="filter-scroll" id="joyasQuickFilters">
+        <button type="button" class="f-chip active" onclick="setJoyaFilter('todos', this)">Todos <span class="cnt" id="count-todos">0</span></button>
+        <button type="button" class="f-chip" onclick="setJoyaFilter('cadenas', this)">Cadenas <span class="cnt" id="count-cadenas">0</span></button>
+        <button type="button" class="f-chip" onclick="setJoyaFilter('topos', this)">Topos <span class="cnt" id="count-topos">0</span></button>
+        <button type="button" class="f-chip" onclick="setJoyaFilter('dijes', this)">Dijes <span class="cnt" id="count-dijes">0</span></button>
       </div>
 
-      <div class="search-box">
+      <div class="search-field">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="search-joyas-catalogo" placeholder="Buscar joya..." oninput="filtrarCatalogo('joyas-catalogo')">
-        <button type="button" class="search-clear" id="clear-joyas-catalogo" onclick="limpiarBusqueda('joyas-catalogo')" aria-label="Limpiar búsqueda"><i class="fa-solid fa-xmark"></i></button>
+        <input type="text" id="search-joyas-catalogo" placeholder="Buscar cadena, dije, medida..." oninput="filtrarCatalogo('joyas-catalogo')">
+        <button type="button" class="clear-btn" id="clear-joyas-catalogo" onclick="limpiarBusqueda('joyas-catalogo')" aria-label="Limpiar"><i class="fa-solid fa-xmark"></i></button>
       </div>
     </div>
 
@@ -1612,30 +1805,29 @@
 
   <!-- 3. PERFUMERÍA -->
   <section id="view-perfumes" class="view-section">
-    <div class="catalog-header">
+    <div class="sec-header">
       <div>
-        <div class="hero-eyebrow">100 % Original</div>
-        <h1 class="catalog-title">Perfumería</h1>
-        <p class="catalog-desc">Entrega inmediata en Medellín y despachos nacionales.</p>
+        <div class="sec-kicker">Fragancias 100 % Originales</div>
+        <h1 class="sec-title">Perfumería</h1>
       </div>
-      <button type="button" class="btn-cotizar-web" onclick="openWhatsApp('Hola John, quiero cotizar mejores precios con envío por Interrapidísimo:\n- ')">
-        <i class="fa-solid fa-tags"></i> Cotizar envío
+      <button type="button" class="btn-gold-pill" onclick="openWhatsApp('Hola John, quiero cotizar mejores precios con envío por Interrapidísimo:\n- ')">
+        <i class="fa-solid fa-tags"></i> Cotizar por envío
       </button>
     </div>
 
-    <div class="concise-note">
-      <b>+1.500 referencias:</b> Los precios especiales de cotización aplican únicamente por envío <b>Interrapidísimo</b> (corte 6:00&nbsp;p.&nbsp;m.).
+    <div class="sec-note">
+      <b>+1.500 referencias:</b> Entrega inmediata en Medellín. Los precios especiales de cotización aplican solo por envío <b>Interrapidísimo</b> (hasta las 6:00&nbsp;p.&nbsp;m.).
     </div>
 
-    <div class="toolbar-web">
-      <div class="search-box">
+    <div class="sticky-controls">
+      <div class="search-field">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="search-perfumes-inmediata" placeholder="Buscar perfume..." oninput="filtrarCatalogo('perfumes-inmediata')">
-        <button type="button" class="search-clear" id="clear-perfumes-inmediata" onclick="limpiarBusqueda('perfumes-inmediata')" aria-label="Limpiar búsqueda"><i class="fa-solid fa-xmark"></i></button>
+        <input type="text" id="search-perfumes-inmediata" placeholder="Buscar perfume o marca..." oninput="filtrarCatalogo('perfumes-inmediata')">
+        <button type="button" class="clear-btn" id="clear-perfumes-inmediata" onclick="limpiarBusqueda('perfumes-inmediata')" aria-label="Limpiar"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
-      <button type="button" class="btn-ask-wa-inline" id="btnAskPerfumeWa" onclick="preguntarDisponibilidadPerfume()">
-        <i class="fa-brands fa-whatsapp"></i> Preguntar por WhatsApp
+      <button type="button" class="btn-wa-missing" id="btnAskPerfumeWa" onclick="preguntarDisponibilidadPerfume()">
+        <i class="fa-brands fa-whatsapp"></i> Consultar disponibilidad
       </button>
     </div>
 
@@ -1644,19 +1836,18 @@
 
   <!-- 4. DINÁMICAS -->
   <section id="view-sorteos" class="view-section">
-    <div class="catalog-header">
+    <div class="sec-header">
       <div>
-        <div class="hero-eyebrow">Sorteos activos</div>
-        <h1 class="catalog-title">Dinámicas</h1>
-        <p class="catalog-desc">Toca cualquier puesto disponible para separarlo por WhatsApp.</p>
+        <div class="sec-kicker">Tablero en tiempo real</div>
+        <h1 class="sec-title">Dinámicas Activas</h1>
       </div>
     </div>
 
-    <div class="sorteo-tabs">
-      <button type="button" class="sorteo-tab-btn active" id="seg-perfumes" onclick="switchSorteoType('perfumes')">
-        <i class="fa-solid fa-droplet"></i> Perfumería
+    <div class="raffle-switch">
+      <button type="button" class="raffle-sw-btn active" id="seg-perfumes" onclick="switchSorteoType('perfumes')">
+        <i class="fa-solid fa-spray-can-sparkles"></i> Perfumería
       </button>
-      <button type="button" class="sorteo-tab-btn" id="seg-joyas" onclick="switchSorteoType('joyas')">
+      <button type="button" class="raffle-sw-btn" id="seg-joyas" onclick="switchSorteoType('joyas')">
         <i class="fa-solid fa-gem"></i> Oro 18k
       </button>
     </div>
@@ -1665,50 +1856,50 @@
     <div id="board-dinamica-joyas" style="display: none;"></div>
   </section>
 
-  <!-- 5. INFORMACIÓN RESUMIDA -->
+  <!-- 5. INFORMACIÓN -->
   <section id="view-info" class="view-section">
-    <div class="catalog-header">
+    <div class="sec-header">
       <div>
-        <div class="hero-eyebrow">Resumen</div>
-        <h1 class="catalog-title">Entregas y Garantía</h1>
+        <div class="sec-kicker">Respaldo y logística</div>
+        <h1 class="sec-title">Garantía y Entregas</h1>
       </div>
-      <button type="button" class="btn-cotizar-web" onclick="openWhatsApp('Hola John, tengo una consulta sobre entregas o disponibilidad.')">
-        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+      <button type="button" class="btn-gold-pill" onclick="openWhatsApp('Hola John, tengo una consulta sobre entregas o disponibilidad.')">
+        <i class="fa-brands fa-whatsapp"></i> Atención directa
       </button>
     </div>
 
-    <div class="info-compact-grid">
-      <div class="info-card highlight">
-        <div class="ic-top">
-          <i class="fa-solid fa-award"></i>
+    <div class="info-bento">
+      <div class="info-card gold-featured">
+        <div class="ic-head">
+          <div class="ic-icon"><i class="fa-solid fa-award"></i></div>
           <h3>Garantía Oro Laminado 18k · 5 años</h3>
         </div>
-        <ul class="ic-points">
-          <li><i class="fa-solid fa-check"></i><span><b>Cubre:</b> Cambio de color anormal, defectos de fábrica, broches o caída de circones sin golpes.</span></li>
-          <li><i class="fa-solid fa-xmark"></i><span><b>No cubre:</b> Golpes, tirones, cadenas reventadas o contacto directo con químicos.</span></li>
-          <li><i class="fa-solid fa-wand-magic-sparkles"></i><span><b>Cuidado:</b> Aplica el perfume 5 minutos antes de ponerte la joya y retírala en piscina o mar.</span></li>
+        <ul class="ic-list">
+          <li><i class="fa-solid fa-check"></i><span><b>Cubre:</b> Cambio de color anormal, defectos de fabricación, broches o caída de circones sin golpes.</span></li>
+          <li><i class="fa-solid fa-xmark"></i><span><b>No cubre:</b> Tirones, golpes, cadenas reventadas, reparaciones externas ni contacto directo con químicos.</span></li>
+          <li><i class="fa-solid fa-sparkles"></i><span><b>Cuidado:</b> Aplica tu perfume 5 minutos antes de usar la pieza y retírala en piscina o mar.</span></li>
         </ul>
       </div>
 
       <div class="info-card">
-        <div class="ic-top">
-          <i class="fa-solid fa-motorcycle"></i>
-          <h3>Medellín</h3>
+        <div class="ic-head">
+          <div class="ic-icon"><i class="fa-solid fa-motorcycle"></i></div>
+          <h3>Entregas en Medellín</h3>
         </div>
-        <ul class="ic-points">
+        <ul class="ic-list">
           <li><i class="fa-solid fa-circle"></i><span><b>Perfumería:</b> Domicilio gratis sujeto a disponibilidad hasta las 10:00&nbsp;p.&nbsp;m.</span></li>
-          <li><i class="fa-solid fa-circle"></i><span><b>Oro 18k:</b> Domicilio con costo adicional según zona o recogida personal.</span></li>
+          <li><i class="fa-solid fa-circle"></i><span><b>Oro 18k:</b> Domicilio con costo adicional según sector o recogida personal.</span></li>
         </ul>
       </div>
 
       <div class="info-card">
-        <div class="ic-top">
-          <i class="fa-solid fa-truck-fast"></i>
-          <h3>Interrapidísimo</h3>
+        <div class="ic-head">
+          <div class="ic-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <h3>Envíos por Interrapidísimo</h3>
         </div>
-        <ul class="ic-points">
-          <li><i class="fa-solid fa-circle"></i><span><b>Despacho:</b> Pedidos antes de las 6:00&nbsp;p.&nbsp;m. salen el mismo día hábil.</span></li>
-          <li><i class="fa-solid fa-circle"></i><span><b>Precios especiales:</b> En perfumería aplican únicamente por envío Interrapidísimo.</span></li>
+        <ul class="ic-list">
+          <li><i class="fa-solid fa-circle"></i><span><b>Despacho ágil:</b> Pedidos confirmados hasta las 6:00&nbsp;p.&nbsp;m. viajan el mismo día hábil.</span></li>
+          <li><i class="fa-solid fa-circle"></i><span><b>Cotización especial:</b> Los mejores precios de perfumería aplican únicamente por envío Interrapidísimo.</span></li>
         </ul>
       </div>
     </div>
@@ -1716,24 +1907,88 @@
 
 </main>
 
-<!-- ================= PIE DE PÁGINA ================= -->
+<!-- ================= CÁPSULA FLOTANTE DE COTIZACIÓN MÚLTIPLE ================= -->
+<div class="quote-capsule" id="quoteBar">
+  <div class="qc-text"><span id="quoteCount">0</span> en tu lista</div>
+  <div class="qc-btns">
+    <button type="button" class="qc-wa-btn" onclick="sendQuoteList()"><i class="fa-brands fa-whatsapp"></i> Cotizar lista</button>
+    <button type="button" class="qc-clear-btn" onclick="clearQuoteList()" aria-label="Limpiar lista"><i class="fa-solid fa-trash-can"></i></button>
+  </div>
+</div>
+
+<!-- ================= MODAL ESTUDIO DE COMBOS ================= -->
+<div class="modal-backdrop" id="comboModalOverlay" onclick="closeComboModal(event)">
+  <div class="combo-sheet" onclick="event.stopPropagation()">
+    <div class="cm-top">
+      <div>
+        <h3 class="cm-title" id="comboModalTitle">Arma tu combo</h3>
+        <p class="cm-sub" id="comboModalSub">Selecciona cada pieza</p>
+      </div>
+      <button type="button" class="icon-close-btn" onclick="closeComboModal()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cm-steps" id="comboStepsBar"></div>
+    <div class="cm-content">
+      <div class="cm-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="comboSearchInput" placeholder="Filtrar opciones..." oninput="renderComboStepItems()">
+      </div>
+      <div class="cm-grid" id="comboItemsGrid"></div>
+    </div>
+    <div class="cm-bottom">
+      <div class="cm-prog" id="comboProgressTxt">Selecciona tus piezas</div>
+      <button type="button" class="cm-wa-btn" id="comboSendBtn" onclick="sendComboToWhatsApp()" disabled>
+        <i class="fa-brands fa-whatsapp"></i> Cotizar combo
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL LUPA HD ================= -->
+<div class="modal-backdrop" id="zoomModalOverlay" onclick="closeZoomModal(event)">
+  <div class="zoom-sheet" onclick="event.stopPropagation()">
+    <div class="zoom-head">
+      <div class="zoom-tip"><i class="fa-solid fa-magnifying-glass-plus"></i> Pellizca o arrastra para acercar</div>
+      <button type="button" class="icon-close-btn" onclick="closeZoomModal()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="zoom-stage" id="zoomStage">
+      <img id="zoomModalImg" class="zoom-modal-img" src="" alt="Vista en alta definición">
+    </div>
+    <div class="zoom-ctrls">
+      <button type="button" class="z-btn" onclick="stepZoom(-1)" aria-label="Alejar"><i class="fa-solid fa-minus"></i></button>
+      <div class="z-badge" id="zoomLevelText">100%</div>
+      <button type="button" class="z-btn gold" onclick="stepZoom(1)" aria-label="Acercar"><i class="fa-solid fa-plus"></i> Zoom</button>
+      <button type="button" class="z-btn" onclick="resetZoom()" aria-label="Restablecer"><i class="fa-solid fa-rotate-left"></i></button>
+    </div>
+    <div class="zoom-meta-row">
+      <div id="zoomModalTitle" class="zoom-title"></div>
+      <div id="zoomModalStatus" class="zoom-status"></div>
+    </div>
+    <button type="button" class="zoom-order-btn" onclick="askFromZoomModal()">
+      <i class="fa-brands fa-whatsapp" style="font-size: 16px;"></i> Pedir por WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
 <footer class="site-footer">
   <div class="footer-inner">
-    <div class="footer-brand">
+    <div>
       <div class="brand-logo" onclick="switchView('home')">
-        <img src="logo.png"
-             onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w400';}else{this.style.display='none';}"
-             class="brand-img-original"
-             alt="Logo John Stiven">
-        <div class="brand-wordmark">JOHN<span>STIVEN</span></div>
+        <div class="logo-frame" style="width: 30px; height: 30px;">
+          <img src="logo.png"
+               onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w400';}else{this.parentElement.style.display='none';}"
+               alt="Logo John Stiven">
+        </div>
+        <div class="brand-wordmark" style="font-size: 16px;">JOHN<span>STIVEN</span></div>
       </div>
-      <p>Medellín, Colombia</p>
+      <p class="footer-sub">Medellín, Colombia · Joyería 18k & Perfumería Original</p>
     </div>
-    <div class="footer-socials">
-      <a href="https://wa.me/573245706274?text=Hola%20John%2C%20agr%C3%A9game%20para%20ver%20tus%20estados%20de%20WhatsApp." class="footer-social-btn" target="_blank" rel="noopener">
+
+    <div class="footer-links">
+      <a href="https://wa.me/573245706274?text=Hola%20John%2C%20agr%C3%A9game%20para%20ver%20tus%20estados%20de%20WhatsApp." class="social-chip" target="_blank" rel="noopener">
         <i class="fa-brands fa-whatsapp"></i> Estados de WhatsApp
       </a>
-      <a href="https://www.tiktok.com/@soyjohnstiven" class="footer-social-btn" target="_blank" rel="noopener">
+      <a href="https://www.tiktok.com/@soyjohnstiven" class="social-chip" target="_blank" rel="noopener">
         <i class="fa-brands fa-tiktok"></i> @soyjohnstiven
       </a>
     </div>
@@ -1742,7 +1997,7 @@
 
 <script>
   const PHONE = "573245706274";
-  const DEF_IMG = 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=400&q=80';
+  const DEF_IMG = 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80';
 
   const SHEET_PUB_BASE = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQlEU_5RcCDy9eUMUupjhGSTr1AwbN7ZxUTQOb9IiDZH8rbxayJ-o17nEXxGGwi7rgmUpCOoc9DlMel/pub';
   const URL_PERFUMES_INM = `${SHEET_PUB_BASE}?gid=0&single=true&output=csv`;
@@ -1751,6 +2006,8 @@
   const URL_JOYAS_SORTEOS = `${SHEET_PUB_BASE}?gid=1408527128&single=true&output=csv`;
 
   let globalData = { 'perfumes-inmediata': [], 'joyas-catalogo': [] };
+  let rawSorteoCSVs = { perfumes: '', joyas: '' };
+  let sorteoStatusFilter = { perfumes: 'all', joyas: 'all' };
   let activeJoyaFilter = 'todos';
   let quoteList = [];
 
@@ -1852,10 +2109,7 @@
 
   function updateMusicUI() {
     const btn = document.getElementById('musicToggleBtn');
-    const icon = document.getElementById('musicPlayIcon');
-    if (!btn || !icon) return;
-    btn.classList.toggle('playing', musicPlaying);
-    icon.className = musicPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-music';
+    if (btn) btn.classList.toggle('playing', musicPlaying);
   }
 
   function toggleBgMusic() {
@@ -1885,7 +2139,7 @@
     }
   }
 
-  // ================= NAVEGACIÓN Y WHATSAPP =================
+  // ================= NAVEGACIÓN Y UTILIDADES =================
   function openWhatsApp(msg) {
     window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
   }
@@ -1931,14 +2185,14 @@
 
   function switchView(viewName) {
     document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
-    document.querySelectorAll('.nav-link, .mob-nav-btn').forEach(btn => {
+    document.querySelectorAll('.nav-pill-btn, .dock-btn').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
     });
     const target = document.getElementById('view-' + viewName);
     if (target) target.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (viewName === 'sorteos' && typeof confetti === 'function') {
-      confetti({ particleCount: 60, spread: 55, origin: { y: 0.6 }, colors: ['#F5820D', '#18181B', '#FFFFFF'] });
+      confetti({ particleCount: 55, spread: 60, origin: { y: 0.6 }, colors: ['#E5B869', '#F7DDA4', '#FFFFFF'] });
     }
   }
 
@@ -1957,6 +2211,7 @@
     updateQuoteUI();
     filtrarCatalogo('joyas-catalogo');
     filtrarCatalogo('perfumes-inmediata');
+    renderHomeCombosFromGlobal();
   }
 
   function clearQuoteList() {
@@ -1964,6 +2219,7 @@
     updateQuoteUI();
     filtrarCatalogo('joyas-catalogo');
     filtrarCatalogo('perfumes-inmediata');
+    renderHomeCombosFromGlobal();
   }
 
   function updateQuoteUI() {
@@ -1978,38 +2234,38 @@
     openWhatsApp(`Hola John, ¿qué precio tienen estos productos?\n${lines}`);
   }
 
-  // ================= ARMADOR DE COMBOS =================
+  // ================= ESTUDIO DE COMBOS =================
   const COMBO_PRESETS = {
     'cadena-dije': {
-      title: 'Cadena + Dije',
-      sub: 'Elige las 2 piezas a tu gusto',
+      title: 'Combo: Cadena + Dije',
+      sub: 'Selecciona las 2 piezas de Oro Laminado 18k',
       steps: [
         { key: 'cadenas', source: 'joyas', label: 'Cadena' },
         { key: 'dijes', source: 'joyas', label: 'Dije' }
       ]
     },
     'cadena-aretes': {
-      title: 'Cadena + Aretes',
-      sub: 'Elige las 2 piezas a tu gusto',
+      title: 'Combo: Cadena + Aretes',
+      sub: 'Selecciona las 2 piezas de Oro Laminado 18k',
       steps: [
         { key: 'cadenas', source: 'joyas', label: 'Cadena' },
-        { key: 'topos', source: 'joyas', label: 'Aretes / Topos' }
+        { key: 'topos', source: 'joyas', label: 'Topos / Aretes' }
       ]
     },
     'completo': {
-      title: 'Combo 3 Piezas',
+      title: 'Trío Completo 18k',
       sub: 'Cadena + Dije + Aretes',
       steps: [
         { key: 'cadenas', source: 'joyas', label: 'Cadena' },
         { key: 'dijes', source: 'joyas', label: 'Dije' },
-        { key: 'topos', source: 'joyas', label: 'Aretes / Topos' }
+        { key: 'topos', source: 'joyas', label: 'Topos / Aretes' }
       ]
     },
     'combo-mixto': {
-      title: 'Perfume + Cadena',
-      sub: 'Fragancia original + Oro Laminado 18k',
+      title: 'Dúo: Perfume + Cadena',
+      sub: 'Fragancia 100 % Original + Cadena 18k',
       steps: [
-        { key: 'perfumes', source: 'perfumes', label: 'Perfume Original' },
+        { key: 'perfumes', source: 'perfumes', label: 'Perfume' },
         { key: 'cadenas', source: 'joyas', label: 'Cadena 18k' }
       ]
     }
@@ -2063,11 +2319,11 @@
       const cls = (isActive ? ' active' : '') + (picked ? ' done' : '');
       const shortPicked = picked ? (s.source === 'joyas' ? splitJoyaTitle(picked).title : picked) : 'Sin elegir';
       return `
-        <button type="button" class="cm-step-pill${cls}" onclick="setComboStep(${idx})">
-          <div class="cm-step-num">${picked ? '<i class="fa-solid fa-check"></i>' : (idx + 1)}</div>
-          <div class="cm-step-info">
-            <div class="cm-step-label">${esc(s.label)}</div>
-            <div class="cm-step-val">${esc(shortPicked)}</div>
+        <button type="button" class="cm-step-btn${cls}" onclick="setComboStep(${idx})">
+          <div class="cm-step-idx">${picked ? '<i class="fa-solid fa-check"></i>' : (idx + 1)}</div>
+          <div class="cm-step-meta">
+            <div class="cm-step-lbl">${esc(s.label)}</div>
+            <div class="cm-step-pick">${esc(shortPicked)}</div>
           </div>
         </button>
       `;
@@ -2075,7 +2331,7 @@
 
     const pickedCount = preset.steps.filter(s => comboState.selections[s.key]).length;
     const total = preset.steps.length;
-    document.getElementById('comboProgressTxt').innerHTML = `<b>${pickedCount} de ${total}</b> listos`;
+    document.getElementById('comboProgressTxt').innerHTML = `<b>${pickedCount} de ${total}</b> elegidos`;
     document.getElementById('comboSendBtn').disabled = pickedCount < total;
     renderComboStepItems();
   }
@@ -2099,7 +2355,7 @@
 
     const grid = document.getElementById('comboItemsGrid');
     if (disponibles.length === 0) {
-      grid.innerHTML = '<div class="empty-box">No hay referencias disponibles con ese filtro.</div>';
+      grid.innerHTML = '<div class="empty-box">No hay opciones disponibles con ese filtro.</div>';
       return;
     }
 
@@ -2108,14 +2364,14 @@
       const isSelected = selectedName === p.nombre;
       const parts = currentStep.source === 'joyas' ? splitJoyaTitle(p.nombre) : { title: p.nombre, subtitle: p.estado };
       return `
-        <div class="cm-item${isSelected ? ' selected' : ''}"
+        <div class="cm-card${isSelected ? ' selected' : ''}"
              data-step="${esc(currentStep.key)}"
              data-name="${esc(p.nombre)}"
              onclick="selectComboItem(this.getAttribute('data-step'), this.getAttribute('data-name'))">
-          <div class="cm-item-check"><i class="fa-solid fa-check"></i></div>
-          <div class="cm-item-img"><img src="${esc(p.foto)}" onerror="this.src='${DEF_IMG}'" loading="lazy" alt="${esc(p.nombre)}"></div>
-          <div class="cm-item-name">${esc(parts.title)}</div>
-          ${parts.subtitle ? `<div class="cm-item-sub">${esc(parts.subtitle)}</div>` : ''}
+          <div class="cm-check"><i class="fa-solid fa-check"></i></div>
+          <div class="cm-img"><img src="${esc(p.foto)}" onerror="this.src='${DEF_IMG}'" loading="lazy" alt="${esc(p.nombre)}"></div>
+          <div class="cm-name">${esc(parts.title)}</div>
+          ${parts.subtitle ? `<div class="cm-subtxt">${esc(parts.subtitle)}</div>` : ''}
         </div>
       `;
     }).join('');
@@ -2133,7 +2389,7 @@
     openWhatsApp(`${header}\n${lines}`);
   }
 
-  // ================= SKELETON LOADERS =================
+  // ================= SKELETONS & LUPA HD =================
   function renderSkeletons(containerId, count = 8) {
     const el = document.getElementById(containerId);
     if (!el) return;
@@ -2147,7 +2403,6 @@
     `).join('');
   }
 
-  // ================= MODAL ZOOM HD TÁCTIL =================
   const ZOOM_STEPS = [1, 1.8, 2.6, 3.5];
   let zoomState = {
     scale: 1, panX: 0, panY: 0,
@@ -2221,7 +2476,7 @@
     if (zoomState.currentWaMsg) openWhatsApp(zoomState.currentWaMsg);
   }
 
-  // ================= CARGA DESDE GOOGLE SHEETS =================
+  // ================= PARSEO Y DATOS DE GOOGLE SHEETS =================
   function parseCSV(t) {
     const rows = [];
     let row = [], f = '', inQ = false;
@@ -2279,7 +2534,7 @@
 
   function setJoyaFilter(filterKey, btnEl) {
     activeJoyaFilter = filterKey;
-    document.querySelectorAll('#joyasQuickFilters .filter-chip').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('#joyasQuickFilters .f-chip').forEach(el => el.classList.remove('active'));
     if (btnEl) btnEl.classList.add('active');
     filtrarCatalogo('joyas-catalogo');
   }
@@ -2289,15 +2544,16 @@
     return n.startsWith('combo') || n === 'duo perfecto' || n.startsWith('duo ');
   }
 
-  function renderHomeCombos(combos) {
+  let cachedHomeCombos = [];
+  function renderHomeCombosFromGlobal() {
     const sec = document.getElementById('homeCombosSection');
     if (!sec) return;
-    if (!combos || combos.length === 0) {
+    if (!cachedHomeCombos || cachedHomeCombos.length === 0) {
       sec.style.display = 'none';
       return;
     }
     sec.style.display = 'block';
-    renderGrid(combos.slice(0, 4), 'grid-home-combos', 'joyas');
+    renderGrid(cachedHomeCombos.slice(0, 4), 'grid-home-combos', 'joyas');
   }
 
   function cargarConCache(cacheKey, url, onData) {
@@ -2329,8 +2585,8 @@
         grid.innerHTML = `
           <div class="empty-box">
             <span>No encontramos ese perfume en entrega inmediata.</span>
-            <button type="button" class="btn-ask-wa-inline visible" onclick="preguntarDisponibilidadPerfume()">
-              <i class="fa-brands fa-whatsapp"></i> Preguntar disponibilidad por WhatsApp
+            <button type="button" class="btn-gold-pill" onclick="preguntarDisponibilidadPerfume()">
+              <i class="fa-brands fa-whatsapp"></i> Preguntar por WhatsApp
             </button>
           </div>`;
       } else {
@@ -2342,52 +2598,53 @@
     grid.innerHTML = lista.map(p => {
       const isAgotado = p.estado.toLowerCase().includes('agotad');
       const isInQuote = quoteList.includes(p.nombre);
-      const btnTxt = isAgotado ? 'Agotado' : 'Pedir';
       const wspMsg = tipo === 'joyas'
-        ? `Hola John, ¿qué precio tiene esta joya?\n- ${p.nombre}`
+        ? `Hola John, ¿qué precio tiene esta pieza?\n- ${p.nombre}`
         : `Hola John, ¿qué precio tiene hoy este perfume?\n- ${p.nombre}`;
 
       const btnAttr = isAgotado
-        ? 'disabled style="opacity:0.38; cursor:not-allowed;"'
+        ? 'disabled'
         : `data-wa="${esc(wspMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))"`;
 
-      const addQuoteBtn = isAgotado ? '' : `
+      const selectBtnHtml = isAgotado ? '' : `
         <button type="button"
-                class="btn-add-quote${isInQuote ? ' added' : ''}"
+                class="float-select-btn${isInQuote ? ' added' : ''}"
                 data-name="${esc(p.nombre)}"
-                aria-label="${isInQuote ? 'Quitar de la lista' : 'Agregar para cotizar varios'}"
-                onclick="toggleQuoteItem(this.getAttribute('data-name'))">
+                aria-label="${isInQuote ? 'Quitar de la lista' : 'Sumar a mi lista'}"
+                onclick="event.stopPropagation(); toggleQuoteItem(this.getAttribute('data-name'))">
           <i class="fa-solid ${isInQuote ? 'fa-check' : 'fa-plus'}"></i>
         </button>`;
 
-      const overlayHtml = isAgotado
-        ? `<div class="overlay-soldout"><div class="badge-soldout">LLEGAN PRONTO</div></div>`
-        : `<button type="button" class="btn-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar</button>`;
+      const mediaOverlay = isAgotado
+        ? `<div class="soldout-veil"><span class="soldout-pill">Llegan pronto</span></div>`
+        : `<span class="zoom-corner-badge"><i class="fa-solid fa-expand"></i> HD</span>`;
 
       const titleInfo = tipo === 'joyas'
         ? splitJoyaTitle(p.nombre)
         : { title: p.nombre, subtitle: '' };
 
       return `
-        <div class="prod-card">
-          <div class="prod-img"
+        <article class="prod-card">
+          <div class="prod-media"
                data-img="${esc(p.foto)}"
                data-img-hd="${esc(p.fotoHD)}"
                data-title="${esc(p.nombre)}"
                data-estado="${esc(p.estado)}"
                data-wa="${esc(wspMsg)}"
                onclick="${isAgotado ? '' : 'openZoomModal(this)'}">
-            ${overlayHtml}
+            ${selectBtnHtml}
+            ${mediaOverlay}
             <img src="${esc(p.foto)}" onerror="this.src='${DEF_IMG}'" loading="lazy" decoding="async" alt="${esc(p.nombre)}">
           </div>
-          <div class="prod-title">${esc(titleInfo.title)}</div>
-          ${titleInfo.subtitle ? `<div class="prod-subtitle">${esc(titleInfo.subtitle)}</div>` : ''}
-          <div class="prod-price">${esc(p.estado)}</div>
-          <div class="prod-actions-row">
-            <button type="button" class="btn-action" ${btnAttr}>${btnTxt}</button>
-            ${addQuoteBtn}
+          <div class="prod-body">
+            <h3 class="prod-name">${esc(titleInfo.title)}</h3>
+            ${titleInfo.subtitle ? `<div class="prod-meta">${esc(titleInfo.subtitle)}</div>` : ''}
+            <div class="prod-status">${esc(p.estado)}</div>
+            <button type="button" class="btn-order-card" ${btnAttr}>
+              ${isAgotado ? 'Agotado' : '<i class="fa-brands fa-whatsapp"></i> Pedir'}
+            </button>
           </div>
-        </div>`;
+        </article>`;
     }).join('');
   }
 
@@ -2419,8 +2676,15 @@
     filtrarCatalogo(dataKey);
   }
 
-  // ================= DINÁMICAS (ADAPTABLE A 30 O 50 PUESTOS) =================
+  // ================= DINÁMICAS CON FILTROS EN VIVO =================
+  function setSorteoFilter(tipo, filterVal) {
+    sorteoStatusFilter[tipo] = filterVal;
+    const targetId = tipo === 'perfumes' ? 'board-dinamica-perfumes' : 'board-dinamica-joyas';
+    document.getElementById(targetId).innerHTML = procesarSorteoCSV(rawSorteoCSVs[tipo], tipo);
+  }
+
   function procesarSorteoCSV(csv, tipo) {
+    if (!csv) return '<div class="empty-box">Cargando tablero...</div>';
     const rows = parseCSV(csv).slice(1);
     if (rows.length === 0 || rows[0].length < 7) {
       return '<div class="empty-box">Organizando la próxima dinámica...</div>';
@@ -2457,26 +2721,35 @@
       return { id: numId, numeros: arr, estado };
     }).filter(Boolean);
 
-    const totalSlots = tipo === 'perfumes' ? Math.max(50, maxId) : (maxId > 30 ? maxId : 30);
+    const totalSlots = tipo === 'perfumes' ? Math.max(50, maxId) : Math.max(30, maxId);
+    const curFilter = sorteoStatusFilter[tipo] || 'all';
+
     let ocupadosCount = 0;
+    let pendientesCount = 0;
+    let libresCount = 0;
     let gridHtml = '';
 
     for (let i = 1; i <= totalSlots; i++) {
       const p = pData.find(x => x.id === i);
       const estado = p ? p.estado : 'libre';
+      if (estado === 'ocupado') ocupadosCount++;
+      else if (estado === 'pendiente') pendientesCount++;
+      else libresCount++;
+
+      if (curFilter !== 'all' && estado !== curFilter) continue;
+
       const padId = String(i).padStart(2, '0');
       const numText = (p && p.numeros.length > 0) ? p.numeros.join(' - ') : '';
 
       if (estado === 'ocupado') {
-        ocupadosCount++;
         gridHtml += `
           <div class="puesto-box ocupado">
             <div class="pb-label">Puesto</div>
             <div class="pb-id">#${padId}</div>
-            <div class="pb-nums">OCUPADO</div>
+            <div class="pb-nums">Ocupado</div>
           </div>`;
       } else {
-        const statusLabel = estado === 'pendiente' ? 'PENDIENTE' : (numText || 'DISPONIBLE');
+        const statusLabel = estado === 'pendiente' ? 'Pendiente' : (numText || 'Disponible');
         const waMsg = `Juega hoy por la Lotería de Medellín.\nEste es tu puesto: #${padId}\nEstos son tus números: ${numText || 'Por asignar'}`;
         gridHtml += `
           <div class="puesto-box ${estado}" data-wa="${esc(waMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))">
@@ -2487,20 +2760,27 @@
       }
     }
 
+    if (!gridHtml) {
+      gridHtml = '<div class="empty-box" style="padding:20px;">No hay puestos en este estado.</div>';
+    }
+
     const disponibles = totalSlots - ocupadosCount;
     const porcentaje = Math.round((ocupadosCount / totalSlots) * 100);
 
     return `
       <div class="sorteo-layout">
-        <div class="sorteo-info-card">
+        <div class="sorteo-prize-card">
           ${fotoHtml}
-          <div style="font-size: 19px; font-weight: 800; margin-bottom: 6px;">${esc(title)}</div>
-          ${desc ? `<div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.45;">${esc(desc)}</div>` : ''}
-          ${price ? `<div style="font-size: 25px; font-weight: 800; color: var(--accent); margin-bottom: 8px;">${esc(price)}</div>` : ''}
-          <p style="font-size: 12px; font-weight: 700;">Dinámica de <b>${totalSlots} puestos</b> · Cada puesto tiene 2 posibilidades de ganar.</p>
+          <div class="sec-kicker">${tipo === 'joyas' ? 'Oro Laminado 18k' : 'Perfumería Original'}</div>
+          <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 6px;">${esc(title)}</h3>
+          ${desc ? `<p style="font-size: 13px; color: var(--text-secondary); line-height: 1.45; margin-bottom: 10px;">${esc(desc)}</p>` : ''}
+          ${price ? `<div class="sorteo-price">${esc(price)}</div>` : ''}
+          <p style="font-size: 12px; color: var(--text-secondary); font-weight: 600; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 8px;">
+            Tablero de <b style="color:var(--text-primary);">${totalSlots} puestos</b> · Cada puesto tiene 2 posibilidades de ganar.
+          </p>
         </div>
 
-        <div>
+        <div class="sorteo-board-card">
           <div class="urgency-box">
             <div class="urgency-top">
               <span class="u-left">Quedan ${disponibles} de ${totalSlots} disponibles</span>
@@ -2509,6 +2789,13 @@
             <div class="urgency-track">
               <div class="urgency-fill" style="width: ${porcentaje}%;"></div>
             </div>
+          </div>
+
+          <div class="raffle-mini-filters">
+            <button type="button" class="rmf-btn ${curFilter === 'all' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}', 'all')">Todos (${totalSlots})</button>
+            <button type="button" class="rmf-btn ${curFilter === 'libre' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}', 'libre')">Disponibles (${libresCount})</button>
+            <button type="button" class="rmf-btn ${curFilter === 'pendiente' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}', 'pendiente')">Pendientes (${pendientesCount})</button>
+            <button type="button" class="rmf-btn ${curFilter === 'ocupado' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}', 'ocupado')">Ocupados (${ocupadosCount})</button>
           </div>
 
           <div class="puestos-grid">${gridHtml}</div>
@@ -2604,9 +2891,12 @@
         const nombre = String(cols[0] || '').replace(/"/g, '').trim();
         if (!nombre) return null;
         const estado = String(cols[1] || '').replace(/"/g, '').trim();
-        return { nombre, estado, foto: formatImageLink(cols[2], 400), fotoHD: formatImageLink(cols[2], 2000) };
+        return { nombre, estado, foto: formatImageLink(cols[2], 500), fotoHD: formatImageLink(cols[2], 2000) };
       }).filter(Boolean);
+
       globalData['perfumes-inmediata'] = shuffleItems(parsedPerfumes);
+      const firstAvail = globalData['perfumes-inmediata'].find(p => !p.estado.toLowerCase().includes('agotad'));
+      if (firstAvail) document.getElementById('portalPerfumeCover').src = firstAvail.foto;
       filtrarCatalogo('perfumes-inmediata');
     });
 
@@ -2616,23 +2906,27 @@
         const nombre = String(cols[0] || '').replace(/"/g, '').trim();
         if (!nombre) return null;
         const estado = String(cols[1] || '').replace(/"/g, '').trim();
-        return { nombre, estado, foto: formatImageLink(cols[2], 400), fotoHD: formatImageLink(cols[2], 2000) };
+        return { nombre, estado, foto: formatImageLink(cols[2], 500), fotoHD: formatImageLink(cols[2], 2000) };
       }).filter(Boolean);
 
-      const combosInicio = parsedJoyas.filter(p => isComboPublished(p.nombre));
+      cachedHomeCombos = parsedJoyas.filter(p => isComboPublished(p.nombre));
       const joyasNormales = parsedJoyas.filter(p => !isComboPublished(p.nombre));
 
-      renderHomeCombos(combosInicio);
+      renderHomeCombosFromGlobal();
       globalData['joyas-catalogo'] = shuffleItems(joyasNormales);
+      const firstJoya = globalData['joyas-catalogo'].find(p => !p.estado.toLowerCase().includes('agotad'));
+      if (firstJoya) document.getElementById('portalOroCover').src = firstJoya.foto;
       updateJoyaFilterCounts(globalData['joyas-catalogo']);
       filtrarCatalogo('joyas-catalogo');
     });
 
     cargarConCache('cache_perfumes_sorteos', URL_PERFUMES_SORTEOS, (csv) => {
+      rawSorteoCSVs.perfumes = csv;
       document.getElementById('board-dinamica-perfumes').innerHTML = procesarSorteoCSV(csv, 'perfumes');
     });
 
     cargarConCache('cache_joyas_sorteos', URL_JOYAS_SORTEOS, (csv) => {
+      rawSorteoCSVs.joyas = csv;
       document.getElementById('board-dinamica-joyas').innerHTML = procesarSorteoCSV(csv, 'joyas');
     });
   });
