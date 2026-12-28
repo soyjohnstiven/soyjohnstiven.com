@@ -20,28 +20,31 @@
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
   :root {
     --bg-main: #FFFFFF;
-    --bg-pastel: #F7F8FC;
+    --bg-pastel: #F8F9FC;
     --bg-warm: #FFF5EE;
     --bg-mint: #ECFDF5;
-    --card-bg: #FFFFFF;
     --accent: #FF6600;
-    --accent-hover: #E65C00;
-    --accent-border: rgba(255, 102, 0, 0.24);
-    --text-dark: #1E293B;
+    --accent-hover: #E65800;
+    --accent-glow: rgba(255, 102, 0, 0.22);
+    --accent-border: rgba(255, 102, 0, 0.25);
+    --gold-soft: #FDF7EC;
+    --text-dark: #0F172A;
     --text-muted: #64748B;
     --green-wa: #16A34A;
     --border: #E8ECF4;
     --border-strong: #D5DCE8;
-    --shadow-soft: 0 6px 20px rgba(30, 41, 59, 0.04);
-    --shadow-hover: 0 14px 32px rgba(30, 41, 59, 0.08);
-    --radius-lg: 22px;
-    --radius-md: 16px;
-    --radius-sm: 11px;
-    --max-w: 1180px;
+    --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 18px 42px rgba(15, 23, 42, 0.08);
+    --shadow-orange: 0 14px 30px rgba(255, 102, 0, 0.24);
+    --radius-xl: 26px;
+    --radius-lg: 20px;
+    --radius-md: 15px;
+    --max-w: 1200px;
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   *, *::before, *::after {
@@ -59,37 +62,85 @@
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
+    scroll-behavior: smooth;
   }
 
   body.modal-open { overflow: hidden; }
 
   h1, h2, h3, .font-heading {
     font-family: 'Montserrat', sans-serif;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
-  /* ================= BARRA SUPERIOR CLARA ================= */
-  .top-notice {
-    background: var(--bg-warm);
+  /* Halos decorativos suaves y animados en el fondo */
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+    animation: floatOrb 14s ease-in-out infinite alternate;
+  }
+  .ambient-orb.orb-1 {
+    width: 380px;
+    height: 380px;
+    background: rgba(255, 102, 0, 0.11);
+    top: -100px;
+    right: -80px;
+  }
+  .ambient-orb.orb-2 {
+    width: 340px;
+    height: 340px;
+    background: rgba(251, 191, 36, 0.1);
+    bottom: 8%;
+    left: -100px;
+    animation-delay: -6s;
+  }
+  @keyframes floatOrb {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(28px, 34px, 0) scale(1.1); }
+  }
+
+  /* ================= CINTA SUPERIOR FLUIDA ================= */
+  .top-marquee {
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(90deg, #FFF5EE 0%, #FFFFFF 50%, #FFF5EE 100%);
     border-bottom: 1px solid var(--accent-border);
-    color: var(--text-dark);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 8px 0;
     font-size: 11.5px;
-    font-weight: 600;
-    text-align: center;
-    padding: 8px 14px;
-    line-height: 1.35;
+    font-weight: 700;
+    color: var(--text-dark);
   }
-  .top-notice b { color: var(--accent); font-weight: 800; }
+  .marquee-track {
+    display: inline-flex;
+    gap: 42px;
+    animation: slideMarquee 26s linear infinite;
+  }
+  .marquee-track span b { color: var(--accent); font-weight: 800; }
+  @keyframes slideMarquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
 
-  /* ================= HEADER WEB BLANCO Y LIMPIO ================= */
+  /* ================= HEADER GLASSMORPHISM ================= */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 900;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(232, 236, 244, 0.9);
+    transition: box-shadow 0.3s var(--spring);
   }
   .header-row {
     max-width: var(--max-w);
@@ -103,7 +154,7 @@
   .brand-wrap {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
   }
   .brand-click {
     display: inline-flex;
@@ -111,46 +162,57 @@
     gap: 9px;
     cursor: pointer;
     user-select: none;
+    transition: transform 0.2s var(--spring);
   }
+  .brand-click:active { transform: scale(0.96); }
   .logo-box {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
     background: #FFFFFF;
     border: 1px solid var(--border);
     padding: 3px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: var(--shadow-soft);
+    box-shadow: var(--shadow-sm);
   }
   .logo-box img { width: 100%; height: 100%; object-fit: contain; }
   .brand-name {
     font-family: 'Montserrat', sans-serif;
-    font-size: 18px;
-    font-weight: 800;
+    font-size: 18.5px;
+    font-weight: 900;
     color: var(--text-dark);
   }
   .brand-name span { color: var(--accent); }
 
+  /* Botón de Música con ondas animadas cuando está sonando */
   .music-btn {
-    width: 34px;
-    height: 34px;
+    width: 37px;
+    height: 37px;
     border-radius: 50%;
-    border: 1px solid var(--border-strong);
-    background: var(--bg-pastel);
+    border: 1.5px solid var(--border-strong);
+    background: #FFFFFF;
     color: var(--text-muted);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
-    transition: 0.2s;
+    font-size: 13px;
+    position: relative;
+    transition: all 0.25s var(--spring);
   }
+  .music-btn:hover { transform: scale(1.07); border-color: var(--accent); color: var(--accent); }
   .music-btn.playing {
     background: var(--bg-warm);
     border-color: var(--accent);
     color: var(--accent);
+    animation: musicPulse 2s infinite;
+  }
+  @keyframes musicPulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.35); }
+    70% { box-shadow: 0 0 0 9px rgba(255, 102, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0); }
   }
 
   .web-nav {
@@ -158,7 +220,7 @@
     align-items: center;
     gap: 4px;
     background: var(--bg-pastel);
-    padding: 4px;
+    padding: 5px;
     border-radius: 100px;
     border: 1px solid var(--border);
   }
@@ -169,17 +231,18 @@
     font-size: 13px;
     font-weight: 700;
     color: var(--text-muted);
-    padding: 8px 15px;
+    padding: 8px 16px;
     border-radius: 100px;
     cursor: pointer;
-    transition: 0.2s;
+    transition: all 0.25s var(--spring);
     white-space: nowrap;
   }
   .nav-tab:hover { color: var(--text-dark); }
   .nav-tab.active {
     background: #FFFFFF;
     color: var(--accent);
-    box-shadow: 0 2px 8px rgba(30, 41, 59, 0.06);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+    transform: translateY(-1px);
   }
 
   .header-right {
@@ -191,7 +254,7 @@
     background: var(--bg-warm);
     color: var(--accent);
     border: 1px solid var(--accent-border);
-    padding: 8px 13px;
+    padding: 9px 14px;
     border-radius: 100px;
     font-family: inherit;
     font-size: 12px;
@@ -200,12 +263,15 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    transition: all 0.22s var(--spring);
   }
+  .btn-raffle-top:hover { background: var(--accent); color: #FFFFFF; transform: translateY(-1px); }
+
   .btn-cart-top {
     background: var(--accent);
     color: #FFFFFF;
     border: none;
-    padding: 8px 14px;
+    padding: 9px 15px;
     border-radius: 100px;
     font-family: inherit;
     font-size: 12px;
@@ -214,8 +280,10 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.22);
+    box-shadow: 0 6px 16px rgba(255, 102, 0, 0.26);
+    transition: all 0.22s var(--spring);
   }
+  .btn-cart-top:hover { background: var(--accent-hover); transform: translateY(-1px); }
   .cart-pill-num {
     background: #FFFFFF;
     color: var(--accent);
@@ -230,10 +298,9 @@
     padding: 0 5px;
   }
 
-  /* Sub-menú horizontal limpio en celular (sin barra flotante de app) */
   .mobile-menu-bar {
     display: none;
-    background: #FFFFFF;
+    background: rgba(255, 255, 255, 0.96);
     border-top: 1px solid var(--border);
     padding: 8px 14px;
     gap: 6px;
@@ -248,177 +315,261 @@
     .btn-raffle-top span { display: none; }
   }
   @media (max-width: 430px) {
-    .brand-name { font-size: 16px; }
+    .brand-name { font-size: 16.5px; }
     .btn-cart-top .lbl-cart { display: none; }
   }
 
-  /* ================= CONTENEDOR ================= */
+  /* ================= CONTENEDOR PRINCIPAL ================= */
   .page-wrap {
+    position: relative;
+    z-index: 2;
     max-width: var(--max-w);
     margin: 0 auto;
-    padding: 24px 18px 72px;
-    min-height: 75vh;
+    padding: 26px 18px 80px;
+    min-height: 76vh;
   }
-  @media (max-width: 768px) { .page-wrap { padding: 16px 12px 60px; } }
+  @media (max-width: 768px) { .page-wrap { padding: 16px 12px 68px; } }
 
   .view-section { display: none; }
   .view-section.active {
     display: block;
-    animation: smoothIn 0.25s ease;
+    animation: viewReveal 0.42s var(--spring);
   }
-  @keyframes smoothIn {
-    from { opacity: 0; transform: translateY(6px); }
+  @keyframes viewReveal {
+    from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* ================= 1. PORTADA CERCANA + BUSCADOR GLOBAL ================= */
-  .welcome-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 16px;
-    margin-bottom: 18px;
+  /* Animaciones escalonadas de entrada */
+  .stagger-1 { animation: staggerUp 0.55s var(--spring) 0.04s both; }
+  .stagger-2 { animation: staggerUp 0.55s var(--spring) 0.12s both; }
+  .stagger-3 { animation: staggerUp 0.55s var(--spring) 0.20s both; }
+  .stagger-4 { animation: staggerUp 0.55s var(--spring) 0.28s both; }
+  @keyframes staggerUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
   }
-  @media (max-width: 880px) { .welcome-grid { grid-template-columns: 1fr; } }
 
-  .welcome-card {
-    background: #FFFFFF;
+  /* ================= 1. HERO PRINCIPAL ELEGANTE & FLUIDO ================= */
+  .hero-bento {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 900px) { .hero-bento { grid-template-columns: 1fr; gap: 14px; } }
+
+  .hero-main-card {
+    background: linear-gradient(135deg, #FFFFFF 0%, #FFFBF8 100%);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 26px;
-    box-shadow: var(--shadow-soft);
+    border-radius: var(--radius-xl);
+    padding: 30px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 16px;
+    gap: 20px;
+    transition: box-shadow 0.35s var(--spring), transform 0.35s var(--spring);
   }
-  @media (max-width: 600px) { .welcome-card { padding: 20px 16px; } }
+  .hero-main-card:hover { box-shadow: var(--shadow-md); }
+  @media (max-width: 600px) { .hero-main-card { padding: 22px 18px; } }
 
-  .online-pill {
+  /* Píldora "192 personas activas" con pulso vivo */
+  .live-visitors-pill {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     background: var(--bg-mint);
+    border: 1px solid rgba(22, 163, 74, 0.22);
     color: #15803D;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
-    padding: 5px 12px;
+    padding: 6px 13px;
     border-radius: 100px;
     width: fit-content;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
   }
-  .online-dot {
-    width: 7px;
-    height: 7px;
+  .pulse-ring {
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: #16A34A;
+    position: relative;
   }
-  .welcome-title {
-    font-size: clamp(23px, 3.4vw, 34px);
-    font-weight: 800;
-    line-height: 1.15;
-    color: var(--text-dark);
-    margin-bottom: 10px;
+  .pulse-ring::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid #16A34A;
+    animation: pingDot 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
-  .welcome-title span { color: var(--accent); }
-  .welcome-text {
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--text-muted);
+  @keyframes pingDot {
+    75%, 100% { transform: scale(1.9); opacity: 0; }
   }
-  .welcome-text b { color: var(--text-dark); }
 
-  /* Buscador rápido desde el Inicio */
-  .quick-finder {
-    background: var(--bg-pastel);
+  .hero-headline {
+    font-size: clamp(25px, 3.7vw, 38px);
+    font-weight: 900;
+    line-height: 1.12;
+    color: var(--text-dark);
+    margin-bottom: 11px;
+  }
+  .hero-headline span {
+    background: linear-gradient(135deg, #FF6600 0%, #FF8C38 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-lead {
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--text-muted);
+    max-width: 580px;
+  }
+  .hero-lead b { color: var(--text-dark); }
+
+  /* Buscador interactivo con brillo */
+  .hero-search-bar {
+    background: #FFFFFF;
     border: 1.5px solid var(--border-strong);
-    border-radius: 14px;
-    padding: 6px 8px 6px 14px;
+    border-radius: 16px;
+    padding: 7px 9px 7px 16px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    transition: all 0.25s var(--spring);
   }
-  .quick-finder:focus-within {
-    background: #FFFFFF;
+  .hero-search-bar:focus-within {
     border-color: var(--accent);
+    box-shadow: 0 10px 26px rgba(255, 102, 0, 0.14);
+    transform: translateY(-1px);
   }
-  .quick-finder i { color: var(--accent); font-size: 15px; }
-  .quick-finder input {
+  .hero-search-bar i.fa-magnifying-glass { color: var(--accent); font-size: 16px; }
+  .hero-search-bar input {
     border: none;
     background: transparent;
     width: 100%;
     font-family: inherit;
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 600;
     color: var(--text-dark);
     outline: none;
-    padding: 7px 0;
+    padding: 8px 0;
   }
-  @media (max-width: 768px) { .quick-finder input { font-size: 16px; } }
+  @media (max-width: 768px) { .hero-search-bar input { font-size: 16px; } }
+
+  .quick-tags-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .q-tag {
+    background: var(--bg-pastel);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.2s var(--spring);
+  }
+  .q-tag:hover {
+    background: var(--bg-warm);
+    color: var(--accent);
+    border-color: var(--accent-border);
+    transform: translateY(-1px);
+  }
 
   .quick-results-box {
     display: none;
     background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 16px;
-    margin-bottom: 18px;
-    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-md);
+    animation: viewReveal 0.3s var(--spring);
   }
   .quick-results-box.visible { display: block; }
 
-  /* Tarjeta Derecha: Dinámica en Vivo + Contacto Directo */
-  .live-side-card {
-    background: linear-gradient(145deg, #FFFFFF 0%, #FFF6EF 100%);
+  /* Tarjeta Derecha: Dinámica en Vivo Interactiva */
+  .live-raffle-card {
+    background: linear-gradient(150deg, #FFFFFF 0%, #FFF3E8 100%);
     border: 1px solid var(--accent-border);
-    border-radius: var(--radius-lg);
-    padding: 22px;
-    box-shadow: var(--shadow-soft);
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 14px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s var(--spring), box-shadow 0.3s var(--spring);
   }
-  .lsc-tag {
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    color: var(--accent);
+  .live-raffle-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .lrc-kicker {
     display: flex;
     align-items: center;
     justify-content: space-between;
-  }
-  .lsc-title {
-    font-size: 18px;
+    font-size: 11px;
     font-weight: 800;
-    line-height: 1.25;
-    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
   }
-  .lsc-bar {
+  .lrc-badge {
+    background: #FFFFFF;
+    border: 1px solid var(--accent-border);
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .lrc-title {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.22;
+    color: var(--text-dark);
+    margin-top: 6px;
+  }
+  .lrc-progress-track {
     width: 100%;
-    height: 9px;
-    background: #FFE4D1;
+    height: 10px;
+    background: rgba(255, 102, 0, 0.14);
     border-radius: 100px;
     overflow: hidden;
-    margin-top: 8px;
+    margin-top: 10px;
   }
-  .lsc-fill {
+  .lrc-progress-fill {
     height: 100%;
-    background: var(--accent);
+    background: linear-gradient(90deg, #FF6600, #FF9248);
     border-radius: 100px;
     width: 0%;
-    transition: width 0.4s ease;
+    transition: width 0.7s var(--spring);
   }
-  .lsc-actions {
+  .lrc-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 9px;
   }
+
   .btn-orange {
     background: var(--accent);
     color: #FFFFFF;
     border: none;
-    padding: 11px 15px;
-    border-radius: 12px;
+    padding: 12px 16px;
+    border-radius: 13px;
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 800;
@@ -427,15 +578,24 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    transition: 0.18s;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.22s var(--spring);
+    box-shadow: 0 6px 16px rgba(255, 102, 0, 0.22);
   }
-  .btn-orange:hover { background: var(--accent-hover); }
+  .btn-orange:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-orange);
+  }
+  .btn-orange:active { transform: scale(0.97); }
+
   .btn-soft {
     background: #FFFFFF;
     color: var(--text-dark);
     border: 1px solid var(--border-strong);
-    padding: 11px 15px;
-    border-radius: 12px;
+    padding: 12px 16px;
+    border-radius: 13px;
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 700;
@@ -444,111 +604,133 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    transition: 0.18s;
+    transition: all 0.22s var(--spring);
   }
-  .btn-soft:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-soft:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
 
-  /* ================= LAS 2 FORMAS DE COMPRAR (CLARO Y SIN ENREDOS) ================= */
-  .two-ways-grid {
+  /* ================= PORTALES VISUALES GRANDES (ORO 18K & PERFUMERÍA) ================= */
+  .showcase-portals {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    margin-bottom: 20px;
+    gap: 18px;
+    margin-bottom: 22px;
   }
-  @media (max-width: 820px) { .two-ways-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 780px) { .showcase-portals { grid-template-columns: 1fr; gap: 14px; } }
 
-  .way-card {
+  .portal-showcase-card {
     background: #FFFFFF;
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 20px;
-    box-shadow: var(--shadow-soft);
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .way-head {
+    border-radius: var(--radius-xl);
+    padding: 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 18px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.35s var(--spring), box-shadow 0.35s var(--spring), border-color 0.35s;
   }
-  .way-badge {
-    font-size: 11px;
+  .portal-showcase-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.65s var(--spring);
+    pointer-events: none;
+  }
+  .portal-showcase-card:hover::after { left: 140%; }
+  .portal-showcase-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-border);
+  }
+
+  .psc-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .psc-badge {
+    font-size: 10.5px;
     font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     padding: 5px 11px;
     border-radius: 100px;
-    background: var(--bg-pastel);
-    color: var(--text-dark);
-  }
-  .way-badge.orange { background: var(--bg-warm); color: var(--accent); }
-
-  .mini-cat-pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  @media (max-width: 440px) { .mini-cat-pair { grid-template-columns: 1fr; } }
-
-  .mini-cat-box {
-    background: var(--bg-pastel);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  .mini-cat-box:hover {
     background: var(--bg-warm);
-    border-color: var(--accent);
-    transform: translateY(-2px);
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
-  .mini-cat-box img {
-    width: 58px;
-    height: 58px;
-    border-radius: 11px;
-    object-fit: cover;
-    background: #FFFFFF;
-    flex-shrink: 0;
-  }
-  .mini-cat-box strong { display: block; font-size: 14px; font-weight: 800; }
-  .mini-cat-box small { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
-
-  .bodega-quote-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: auto;
-  }
-  .bodega-quote-row input {
-    flex: 1;
-    min-width: 180px;
-    background: var(--bg-pastel);
-    border: 1px solid var(--border-strong);
-    border-radius: 12px;
-    padding: 11px 13px;
-    font-family: inherit;
-    font-size: 13.5px;
-    font-weight: 600;
+  .psc-title {
+    font-size: clamp(20px, 2.4vw, 25px);
+    font-weight: 900;
     color: var(--text-dark);
-    outline: none;
+    margin-bottom: 6px;
   }
-  @media (max-width: 768px) { .bodega-quote-row input { font-size: 16px; } }
-  .bodega-quote-row input:focus { background: #FFFFFF; border-color: var(--accent); }
+  .psc-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+  .psc-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--accent);
+    transition: gap 0.25s var(--spring);
+  }
+  .portal-showcase-card:hover .psc-cta { gap: 12px; }
 
-  /* ================= RECOMENDADOR INTERACTIVO DE PAREJAS ================= */
-  .matcher-box {
+  .psc-media {
+    width: 132px;
+    height: 132px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--bg-pastel);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.07);
+  }
+  .psc-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s var(--spring);
+  }
+  .portal-showcase-card:hover .psc-media img { transform: scale(1.1) rotate(1.5deg); }
+  @media (max-width: 440px) {
+    .psc-media { width: 104px; height: 104px; border-radius: 16px; }
+    .portal-showcase-card { padding: 18px; }
+  }
+
+  /* ================= VITRINA EN VIVO INTERACTIVA (CARRUSEL EN PORTADA) ================= */
+  .live-showcase-strip {
     background: #FFFFFF;
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     padding: 22px;
-    margin-bottom: 20px;
-    box-shadow: var(--shadow-soft);
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-sm);
   }
-  .matcher-top {
+  .lss-header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -556,136 +738,149 @@
     gap: 12px;
     margin-bottom: 16px;
   }
-  .matcher-pills {
+  .lss-title-group h2 {
+    font-size: 19px;
+    font-weight: 800;
     display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lss-title-group p {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .lss-controls {
+    display: flex;
+    align-items: center;
     gap: 6px;
     flex-wrap: wrap;
   }
-  .m-pill {
+  .lss-tab {
     background: var(--bg-pastel);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border);
     color: var(--text-muted);
     padding: 7px 13px;
     border-radius: 100px;
     font-family: inherit;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
+    transition: all 0.22s var(--spring);
   }
-  .m-pill.active {
-    background: var(--accent);
-    border-color: var(--accent);
+  .lss-tab.active {
+    background: var(--text-dark);
     color: #FFFFFF;
+    border-color: var(--text-dark);
   }
-  .matcher-pair-grid {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 12px;
-    align-items: center;
-    background: var(--bg-pastel);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px;
-    margin-bottom: 14px;
-  }
-  @media (max-width: 680px) {
-    .matcher-pair-grid { grid-template-columns: 1fr; }
-    .matcher-plus { display: none; }
-  }
-  .mp-item {
-    background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 11px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .mp-item img {
-    width: 66px;
-    height: 66px;
-    border-radius: 10px;
-    object-fit: cover;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-  .mp-kicker { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--accent); }
-  .mp-name { font-size: 13.5px; font-weight: 800; line-height: 1.25; margin-top: 2px; }
-  .mp-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
-  .matcher-plus {
+  .lss-arrow {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: var(--bg-warm);
-    color: var(--accent);
-    display: flex;
+    border: 1px solid var(--border-strong);
+    background: #FFFFFF;
+    color: var(--text-dark);
+    cursor: pointer;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
+    transition: all 0.2s var(--spring);
   }
+  .lss-arrow:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.06); }
 
-  /* ================= TIRA DE COMBOS PERSONALIZADOS ================= */
-  .combos-strip {
-    background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 20px;
-    margin-bottom: 24px;
-    box-shadow: var(--shadow-soft);
-  }
-  .combos-rail {
+  .horizontal-reel {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-top: 12px;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(25% - 11px);
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    scroll-behavior: smooth;
   }
-  @media (max-width: 820px) { .combos-rail { grid-template-columns: repeat(2, 1fr); } }
-  .combo-btn-card {
-    background: var(--bg-pastel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 13px;
-    text-align: left;
-    font-family: inherit;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    transition: 0.18s;
-  }
-  .combo-btn-card:hover {
-    background: var(--bg-warm);
-    border-color: var(--accent);
-  }
-  .combo-btn-card small { display: block; font-size: 10.5px; font-weight: 800; color: var(--accent); text-transform: uppercase; }
-  .combo-btn-card strong { font-size: 13px; font-weight: 800; color: var(--text-dark); }
-  .combo-btn-card i { color: var(--accent); }
+  .horizontal-reel::-webkit-scrollbar { display: none; }
+  @media (max-width: 960px) { .horizontal-reel { grid-auto-columns: calc(33.33% - 10px); } }
+  @media (max-width: 640px) { .horizontal-reel { grid-auto-columns: calc(64% - 6px); gap: 11px; } }
 
-  /* ================= CATÁLOGOS Y TARJETAS LUMINOSAS ================= */
+  .horizontal-reel .prod-card { scroll-snap-align: start; }
+
+  /* ================= BANNER INTERACTIVO DE COTIZACIÓN BODEGA (+1.500 REFS) ================= */
+  .bodega-interactive-card {
+    background: linear-gradient(135deg, #FFFFFF 0%, #FFF6EE 100%);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 20px;
+    align-items: center;
+  }
+  @media (max-width: 860px) { .bodega-interactive-card { grid-template-columns: 1fr; padding: 20px; } }
+
+  .bic-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent);
+    background: #FFFFFF;
+    border: 1px solid var(--accent-border);
+    padding: 5px 11px;
+    border-radius: 100px;
+    margin-bottom: 8px;
+  }
+  .bic-form {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bic-form input {
+    flex: 1;
+    min-width: 190px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 13px;
+    padding: 13px 15px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  @media (max-width: 768px) { .bic-form input { font-size: 16px; } }
+  .bic-form input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(255, 102, 0, 0.12);
+  }
+
+  /* ================= CATÁLOGOS Y TARJETAS DE PRODUCTO ================= */
   .cat-top-box {
     background: #FFFFFF;
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 20px 22px;
+    border-radius: var(--radius-xl);
+    padding: 22px 24px;
     margin-bottom: 14px;
-    box-shadow: var(--shadow-soft);
+    box-shadow: var(--shadow-sm);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
   }
-  .cat-top-box h1 { font-size: clamp(22px, 3vw, 29px); font-weight: 800; }
-  .cat-top-box p { font-size: 13px; color: var(--text-muted); margin-top: 4px; max-width: 650px; line-height: 1.45; }
+  .cat-top-box h1 { font-size: clamp(22px, 3vw, 29px); font-weight: 900; }
+  .cat-top-box p { font-size: 13.5px; color: var(--text-muted); margin-top: 4px; max-width: 680px; line-height: 1.48; }
 
   .filter-bar {
     position: sticky;
-    top: 61px;
+    top: 63px;
     z-index: 800;
-    background: rgba(247, 248, 252, 0.95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(248, 249, 252, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     padding: 10px 0 12px;
     margin-bottom: 14px;
     display: flex;
@@ -694,7 +889,7 @@
     justify-content: space-between;
     gap: 10px;
   }
-  @media (max-width: 920px) { .filter-bar { top: 104px; } }
+  @media (max-width: 920px) { .filter-bar { top: 108px; } }
 
   .chips-row {
     display: flex;
@@ -707,7 +902,7 @@
     background: #FFFFFF;
     border: 1px solid var(--border-strong);
     color: var(--text-muted);
-    padding: 8px 13px;
+    padding: 8px 14px;
     border-radius: 100px;
     font-family: inherit;
     font-size: 12.5px;
@@ -717,6 +912,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    transition: all 0.2s var(--spring);
   }
   .chip-btn span {
     background: var(--bg-pastel);
@@ -729,6 +925,7 @@
     background: var(--accent);
     border-color: var(--accent);
     color: #FFFFFF;
+    box-shadow: 0 5px 14px rgba(255, 102, 0, 0.24);
   }
   .chip-btn.active span {
     background: rgba(255, 255, 255, 0.24);
@@ -744,6 +941,7 @@
     padding: 8px 14px;
     width: 100%;
     max-width: 330px;
+    transition: border-color 0.2s;
   }
   @media (max-width: 700px) { .search-pill { max-width: 100%; } }
   .search-pill:focus-within { border-color: var(--accent); }
@@ -761,8 +959,8 @@
   @media (max-width: 768px) { .search-pill input { font-size: 16px; } }
   .clear-x {
     display: none;
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     border: none;
     background: var(--bg-pastel);
@@ -770,6 +968,7 @@
     align-items: center;
     justify-content: center;
     font-size: 10px;
+    flex-shrink: 0;
   }
   .clear-x.visible { display: flex; }
 
@@ -788,13 +987,13 @@
     padding: 10px;
     display: flex;
     flex-direction: column;
-    box-shadow: var(--shadow-soft);
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s var(--spring), box-shadow 0.3s var(--spring), border-color 0.3s;
     min-width: 0;
   }
   .prod-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
     border-color: var(--accent-border);
   }
   .prod-photo {
@@ -811,9 +1010,9 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
+    transition: transform 0.45s var(--spring);
   }
-  .prod-card:hover .prod-photo img { transform: scale(1.04); }
+  .prod-card:hover .prod-photo img { transform: scale(1.06); }
   .hd-tag {
     position: absolute;
     bottom: 7px;
@@ -878,7 +1077,7 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    transition: 0.18s;
+    transition: all 0.2s var(--spring);
   }
   .btn-ask-wa:hover:not(:disabled) {
     background: var(--accent);
@@ -902,15 +1101,16 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: 0.18s;
+    transition: all 0.2s var(--spring);
   }
+  .btn-plus-cart:hover { border-color: var(--accent); color: var(--accent); }
   .btn-plus-cart.added {
     background: var(--accent);
     border-color: var(--accent);
     color: #FFFFFF;
   }
 
-  /* ================= 4. DINÁMICAS LUMINOSAS ================= */
+  /* ================= 4. DINÁMICAS ================= */
   .sorteo-bar {
     display: flex;
     flex-wrap: wrap;
@@ -937,6 +1137,7 @@
     font-weight: 800;
     color: var(--text-muted);
     cursor: pointer;
+    transition: 0.2s;
   }
   .sw-btn.active {
     background: var(--accent);
@@ -954,6 +1155,7 @@
     justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
+    animation: viewReveal 0.3s var(--spring);
   }
   .lucky-box.visible { display: flex; }
 
@@ -968,9 +1170,9 @@
   .prize-panel, .board-panel {
     background: #FFFFFF;
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     padding: 18px;
-    box-shadow: var(--shadow-soft);
+    box-shadow: var(--shadow-sm);
   }
   .prize-panel img {
     width: 100%;
@@ -982,7 +1184,7 @@
   .prize-price {
     font-family: 'Montserrat', sans-serif;
     font-size: 26px;
-    font-weight: 800;
+    font-weight: 900;
     color: var(--accent);
     margin: 6px 0;
   }
@@ -1005,17 +1207,18 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    transition: 0.16s;
+    transition: all 0.2s var(--spring);
   }
   .puesto-tile:hover {
     border-color: var(--accent);
     background: var(--bg-warm);
+    transform: translateY(-2px);
   }
   .puesto-tile.lucky-pick {
     border: 2px solid var(--accent);
     background: var(--bg-warm);
     box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.2);
-    transform: scale(1.05);
+    transform: scale(1.06);
   }
   .pt-lbl { font-size: 7px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
   .pt-id { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 800; margin: 2px 0; }
@@ -1033,10 +1236,11 @@
     opacity: 0.6;
     cursor: not-allowed;
   }
+  .puesto-tile.ocupado:hover { transform: none; }
   .puesto-tile.ocupado .pt-id { text-decoration: line-through; color: var(--text-muted); }
   .puesto-tile.ocupado .pt-nums { color: var(--text-muted); }
 
-  /* ================= 5. INFO CLARA ================= */
+  /* ================= 5. GARANTÍA Y ENVÍOS ================= */
   .info-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1046,25 +1250,27 @@
   .info-box {
     background: #FFFFFF;
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 22px;
-    box-shadow: var(--shadow-soft);
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s var(--spring);
   }
+  .info-box:hover { transform: translateY(-3px); }
   .info-box h3 { font-size: 17px; font-weight: 800; margin-bottom: 12px; color: var(--text-dark); }
   .info-box ul { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
   .info-box b { color: var(--text-dark); }
 
-  /* ================= CARRITO Y MODALES CLAROS ================= */
+  /* ================= CARRITO Y ZOOM HD ================= */
   .overlay-bg {
     position: fixed;
     inset: 0;
     z-index: 10500;
-    background: rgba(30, 41, 59, 0.35);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
+    background: rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.22s ease;
+    transition: opacity 0.25s ease;
     display: flex;
     justify-content: flex-end;
   }
@@ -1078,8 +1284,8 @@
     display: flex;
     flex-direction: column;
     transform: translateX(100%);
-    transition: transform 0.28s ease;
-    box-shadow: -12px 0 36px rgba(30, 41, 59, 0.12);
+    transition: transform 0.32s var(--spring);
+    box-shadow: -12px 0 36px rgba(15, 23, 42, 0.14);
   }
   .overlay-bg.active .cart-panel { transform: translateX(0); }
 
@@ -1121,6 +1327,7 @@
     font-family: inherit;
     cursor: pointer;
     text-align: center;
+    transition: 0.2s;
   }
   .del-opt.selected { border-color: var(--accent); background: var(--bg-warm); }
   .del-opt strong { display: block; font-size: 12px; }
@@ -1153,7 +1360,7 @@
     color: #FFFFFF;
     padding: 12px 18px;
     border-radius: 100px;
-    box-shadow: 0 12px 28px rgba(255, 102, 0, 0.32);
+    box-shadow: 0 12px 28px rgba(255, 102, 0, 0.34);
     display: flex;
     align-items: center;
     gap: 10px;
@@ -1163,7 +1370,7 @@
     transform: translateY(120px);
     opacity: 0;
     pointer-events: none;
-    transition: 0.25s ease;
+    transition: 0.3s var(--spring);
   }
   .float-cart-btn.visible { transform: translateY(0); opacity: 1; pointer-events: auto; }
 
@@ -1171,7 +1378,7 @@
     position: fixed;
     inset: 0;
     z-index: 10800;
-    background: rgba(30, 41, 59, 0.4);
+    background: rgba(15, 23, 42, 0.42);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     display: flex;
@@ -1180,7 +1387,7 @@
     padding: 16px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.22s ease;
   }
   .modal-center.active { opacity: 1; pointer-events: auto; }
   .sheet-box {
@@ -1190,9 +1397,8 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 24px 60px rgba(30, 41, 59, 0.18);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
   }
-  .combo-w { max-width: 680px; max-height: 88dvh; }
   .zoom-w { max-width: 450px; max-height: 90dvh; padding: 16px; gap: 11px; }
 
   .close-circle {
@@ -1203,32 +1409,6 @@
     background: var(--bg-pastel);
     cursor: pointer;
   }
-
-  .steps-strip { display: flex; gap: 8px; padding: 10px 18px; background: var(--bg-pastel); overflow-x: auto; }
-  .step-pill {
-    flex: 1;
-    min-width: 135px;
-    background: #FFFFFF;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 8px 11px;
-    text-align: left;
-    font-family: inherit;
-    cursor: pointer;
-  }
-  .step-pill.active { border-color: var(--text-dark); }
-  .step-pill.done { border-color: var(--accent); background: var(--bg-warm); }
-
-  .combo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  @media (max-width: 560px) { .combo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .combo-item-card {
-    border: 1.5px solid var(--border);
-    border-radius: 13px;
-    padding: 8px;
-    cursor: pointer;
-  }
-  .combo-item-card.selected { border-color: var(--accent); background: var(--bg-warm); }
-  .combo-item-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 9px; margin-bottom: 6px; }
 
   .zoom-stage {
     width: 100%;
@@ -1278,12 +1458,14 @@
     font-size: 12.5px;
     font-weight: 700;
     opacity: 0;
-    transition: 0.25s ease;
+    transition: 0.28s var(--spring);
     pointer-events: none;
   }
   .toast-pill.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
   .site-footer {
+    position: relative;
+    z-index: 2;
     background: #FFFFFF;
     border-top: 1px solid var(--border);
     padding: 28px 18px;
@@ -1309,17 +1491,35 @@
     color: var(--text-dark);
     font-size: 12.5px;
     font-weight: 700;
+    transition: all 0.2s var(--spring);
   }
+  .social-pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 </style>
 </head>
 <body>
 
-<audio id="bgMusic" loop preload="auto"></audio>
+<div class="ambient-bg" aria-hidden="true">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+</div>
+
+<!-- AUDIO CONFIGURADO PARA AUTO-ACTIVARSE -->
+<audio id="bgMusic" loop autoplay preload="auto"></audio>
+
 <div class="toast-pill" id="toastMsg">Listo, agregado al carrito</div>
 
-<!-- BARRA SUPERIOR CLARA -->
-<div class="top-notice">
-  Domicilios en Medellín hasta las <b>10:00 p. m.</b> · Oro Laminado 18k con <b>5 años de garantía</b> · Envíos por <b>Interrapidísimo</b>
+<!-- CINTA SUPERIOR EN MOVIMIENTO FLUIDO -->
+<div class="top-marquee">
+  <div class="marquee-track">
+    <span>Domicilios hoy en Medellín hasta las <b>10:00 p. m.</b></span>
+    <span>Oro Laminado 18k con <b>5 años de garantía</b></span>
+    <span>Perfumería <b>100 % Original</b> (+1.500 referencias)</span>
+    <span>Despachos nacionales hoy por <b>Interrapidísimo</b> (corte 6:00 p. m.)</span>
+    <span>Domicilios hoy en Medellín hasta las <b>10:00 p. m.</b></span>
+    <span>Oro Laminado 18k con <b>5 años de garantía</b></span>
+    <span>Perfumería <b>100 % Original</b> (+1.500 referencias)</span>
+    <span>Despachos nacionales hoy por <b>Interrapidísimo</b> (corte 6:00 p. m.)</span>
+  </div>
 </div>
 
 <!-- HEADER PRINCIPAL -->
@@ -1334,7 +1534,7 @@
         </div>
         <div class="brand-name">JOHN<span>STIVEN</span></div>
       </div>
-      <button type="button" class="music-btn" id="musicToggleBtn" onclick="toggleBgMusic()" aria-label="Música">
+      <button type="button" class="music-btn" id="musicToggleBtn" onclick="toggleBgMusic(event)" title="Pausar o reproducir música" aria-label="Música">
         <i class="fa-solid fa-music" id="musicIcon"></i>
       </button>
     </div>
@@ -1359,7 +1559,7 @@
     </div>
   </div>
 
-  <!-- Sub-menú móvil limpio arriba -->
+  <!-- Sub-menú móvil limpio -->
   <div class="mobile-menu-bar">
     <button type="button" class="nav-tab active" data-view="home" onclick="switchView('home')">Inicio</button>
     <button type="button" class="nav-tab" data-view="joyeria" onclick="switchView('joyeria')">Oro 18k</button>
@@ -1371,47 +1571,59 @@
 
 <main class="page-wrap">
 
-  <!-- ================= 1. INICIO ================= -->
+  <!-- ================= 1. INICIO ELEGANTE & INTERACTIVO ================= -->
   <section id="view-home" class="view-section active">
 
-    <div class="welcome-grid">
-      <div class="welcome-card">
+    <!-- HERO BENTO -->
+    <div class="hero-bento stagger-1">
+      <div class="hero-main-card">
         <div>
-          <div class="online-pill"><span class="online-dot"></span> Atención directa conmigo · Medellín y toda Colombia</div>
-          <h1 class="welcome-title" id="dynamicGreeting">¡Qué gusto <span>verte por acá</span>!</h1>
-          <p class="welcome-text">
-            Chismosea con toda confianza. Todo lo que manejo es <b>Perfumería 100&nbsp;% Original</b> y <b>Oro Laminado 18k</b> (cadenas, dijes y topos con 5 años de garantía). Si te antojas de algo me escribes y te asesoro de una.
+          <div class="live-visitors-pill">
+            <span class="pulse-ring"></span>
+            <span><b id="activePeopleCount">192</b> personas activas</span>
+          </div>
+          <h1 class="hero-headline" id="dynamicGreeting">¡Qué gusto <span>verte por acá</span>!</h1>
+          <p class="hero-lead">
+            Mira el catálogo con toda confianza. Manejo <b>Perfumería 100&nbsp;% Original</b> y <b>Oro Laminado 18k</b> con 5 años de garantía. Entrega hoy mismo en Medellín hasta las 10:00&nbsp;p.&nbsp;m. o envío nacional por Interrapidísimo.
           </p>
         </div>
 
         <div>
-          <div class="quick-finder">
+          <div class="hero-search-bar">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="homeGlobalSearch" placeholder="Busca aquí un perfume, cadena, dije o topo..." oninput="runHomeQuickSearch()">
+            <input type="text" id="homeGlobalSearch" placeholder="Busca aquí tu perfume, cadena, dije o topo..." oninput="runHomeQuickSearch()">
             <button type="button" class="clear-x" id="clearHomeSearch" onclick="clearHomeQuickSearch()"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="quick-tags-row">
+            <span style="font-size:11px; font-weight:700; color:var(--text-muted);">Lo más buscado:</span>
+            <button type="button" class="q-tag" onclick="quickSearchTag('Khamrah')">Khamrah</button>
+            <button type="button" class="q-tag" onclick="quickSearchTag('9pm')">9pm</button>
+            <button type="button" class="q-tag" onclick="quickSearchTag('Cadena')">Cadenas 18k</button>
+            <button type="button" class="q-tag" onclick="quickSearchTag('Yara')">Yara</button>
+            <button type="button" class="q-tag" onclick="quickSearchTag('Topos')">Topos</button>
           </div>
         </div>
       </div>
 
       <!-- Tarjeta Dinámica Activa en Vivo -->
-      <div class="live-side-card">
+      <div class="live-raffle-card">
         <div>
-          <div class="lsc-tag">
-            <span><i class="fa-solid fa-gift"></i> DINÁMICA ACTIVA</span>
-            <span id="hlrRemaining">Cargando puestos...</span>
+          <div class="lrc-kicker">
+            <span><i class="fa-solid fa-bolt"></i> DINÁMICA EN VIVO</span>
+            <span class="lrc-badge" id="hlrRemaining">Ver cupos</span>
           </div>
-          <h2 class="lsc-title" id="hlrTitle">Participa hoy por la Lotería de Medellín</h2>
-          <div class="lsc-bar"><div class="lsc-fill" id="hlrFill"></div></div>
+          <h2 class="lrc-title" id="hlrTitle">Participa hoy por la Lotería de Medellín</h2>
+          <div class="lrc-progress-track"><div class="lrc-progress-fill" id="hlrFill"></div></div>
         </div>
-        <p style="font-size:12.5px; color:var(--text-muted); line-height:1.45;">
-          ¿No sabes qué número escoger? Toca el dado y el sistema te elige un puesto libre a la suerte.
+        <p style="font-size:13px; color:var(--text-muted); line-height:1.48;">
+          Cada puesto juega con 2 oportunidades. ¿No sabes cuál elegir? Toca el dado y te escojo uno disponible al azar.
         </p>
-        <div class="lsc-actions">
+        <div class="lrc-actions">
           <button type="button" class="btn-soft" onclick="goLuckyFromHome()">
-            <i class="fa-solid fa-dice" style="color:var(--accent);"></i> Puesto al azar
+            <i class="fa-solid fa-dice" style="color:var(--accent);"></i> Al azar
           </button>
           <button type="button" class="btn-orange" onclick="switchView('sorteos')">
-            Ver puestos <i class="fa-solid fa-arrow-right"></i>
+            Ver tablero <i class="fa-solid fa-arrow-right"></i>
           </button>
         </div>
       </div>
@@ -1420,117 +1632,72 @@
     <!-- Resultados instantáneos cuando buscan desde el Inicio -->
     <div class="quick-results-box" id="homeSearchResultsBox">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <strong style="font-size:14px;">Resultados en mi stock de entrega inmediata:</strong>
-        <span id="homeSearchCount" style="font-size:12px; color:var(--text-muted); font-weight:700;"></span>
+        <strong style="font-size:14.5px;">Resultados en stock de entrega inmediata:</strong>
+        <span id="homeSearchCount" style="font-size:12px; color:var(--accent); font-weight:800;"></span>
       </div>
       <div class="product-grid" id="grid-home-search"></div>
     </div>
 
-    <!-- EXPLICACIÓN CLARA DE TUS 2 MODALIDADES -->
-    <div class="two-ways-grid">
-      <!-- Opción 1: Entrega hoy -->
-      <div class="way-card">
-        <div class="way-head">
-          <h2 style="font-size:18px; font-weight:800;">1. Lo tengo acá pa' entregar hoy</h2>
-          <span class="way-badge orange">Medellín hasta 10 p. m.</span>
+    <!-- PORTALES GRANDES INTERACTIVOS -->
+    <div class="showcase-portals stagger-2">
+      <div class="portal-showcase-card" onclick="switchView('joyeria')">
+        <div class="psc-info">
+          <span class="psc-badge"><i class="fa-solid fa-gem"></i> 5 años de garantía</span>
+          <h2 class="psc-title">Oro Laminado 18k</h2>
+          <p class="psc-desc">Cadenas, dijes y topos listos para entregar hoy mismo o despachar a tu ciudad.</p>
+          <span class="psc-cta">Explorar joyería <i class="fa-solid fa-arrow-right"></i></span>
         </div>
-        <p style="font-size:13px; color:var(--text-muted); line-height:1.45;">
-          Stock real en mis manos listo para despachar hoy mismo en Medellín (o enviar hoy a tu ciudad):
+        <div class="psc-media">
+          <img id="portalOroCover" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=500&q=80" alt="Oro Laminado 18k">
+        </div>
+      </div>
+
+      <div class="portal-showcase-card" onclick="switchView('perfumes')">
+        <div class="psc-info">
+          <span class="psc-badge"><i class="fa-solid fa-spray-can-sparkles"></i> 100 % Original</span>
+          <h2 class="psc-title">Perfumería en Stock</h2>
+          <p class="psc-desc">Árabes, diseñador y nicho en mis manos para domicilio inmediato en Medellín.</p>
+          <span class="psc-cta">Explorar perfumes <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+        <div class="psc-media">
+          <img id="portalPerfumeCover" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80" alt="Perfumería Original">
+        </div>
+      </div>
+    </div>
+
+    <!-- VITRINA EN VIVO INTERACTIVA (CARRUSEL FLUIDO) -->
+    <div class="live-showcase-strip stagger-3">
+      <div class="lss-header">
+        <div class="lss-title-group">
+          <h2><i class="fa-solid fa-fire" style="color:var(--accent);"></i> Disponibles hoy para entrega inmediata</h2>
+          <p>Desliza o toca cualquier foto para abrir la lupa en alta definición</p>
+        </div>
+        <div class="lss-controls">
+          <button type="button" class="lss-tab active" onclick="setReelCategory('mix', this)">Destacados</button>
+          <button type="button" class="lss-tab" onclick="setReelCategory('perfumes', this)">Perfumes</button>
+          <button type="button" class="lss-tab" onclick="setReelCategory('joyas', this)">Oro 18k</button>
+          <button type="button" class="lss-arrow" onclick="scrollHomeReel(-1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+          <button type="button" class="lss-arrow" onclick="scrollHomeReel(1)" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+      <div class="horizontal-reel" id="homeLiveReel"></div>
+    </div>
+
+    <!-- COTIZADOR DIRECTO BODEGA (+1.500 REFERENCIAS) -->
+    <div class="bodega-interactive-card stagger-4">
+      <div>
+        <span class="bic-pill"><i class="fa-solid fa-truck-fast"></i> +1.500 REFERENCIAS EN BODEGA</span>
+        <h2 style="font-size:20px; font-weight:900; margin-bottom:6px;">¿Buscas precio más económico sin afán de hoy?</h2>
+        <p style="font-size:13.5px; color:var(--text-muted); line-height:1.5;">
+          Los precios más bajos salen directo desde bodega exclusivamente por envío en <b>Interrapidísimo</b> (así estés en Medellín). Escribe qué perfumes buscas y te los cotizo de una:
         </p>
-        <div class="mini-cat-pair">
-          <div class="mini-cat-box" onclick="switchView('joyeria')">
-            <img id="portalOroCover" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80" alt="Oro 18k">
-            <div>
-              <strong>Oro 18k</strong>
-              <small>Garantía 5 años</small>
-            </div>
-          </div>
-          <div class="mini-cat-box" onclick="switchView('perfumes')">
-            <img id="portalPerfumeCover" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=400&q=80" alt="Perfumes">
-            <div>
-              <strong>Perfumes</strong>
-              <small>Entrega hoy</small>
-            </div>
-          </div>
-        </div>
       </div>
-
-      <!-- Opción 2: Precios económicos por envío (Dropshipping) -->
-      <div class="way-card">
-        <div class="way-head">
-          <h2 style="font-size:18px; font-weight:800;">2. Quiero mejores precios (+1.500 refs)</h2>
-          <span class="way-badge">Solo por envío</span>
-        </div>
-        <p style="font-size:13px; color:var(--text-muted); line-height:1.45;">
-          <b>Importante pa' no mezclar precios:</b> Las tarifas más económicas salen directo desde bodega únicamente por envío en <b>Interrapidísimo</b> (así estés en Medellín). Escribe qué perfumes buscas y te los cotizo:
-        </p>
-        <div class="bodega-quote-row">
-          <input type="text" id="bodegaInput" placeholder="Ej: Khamrah, 9pm, Bharara King...">
-          <button type="button" class="btn-orange" onclick="cotizarBodega()">
-            <i class="fa-brands fa-whatsapp"></i> Cotizar
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- RECOMENDADOR INTERACTIVO DE PAREJAS (PERFUME + ORO 18K) -->
-    <div class="matcher-box">
-      <div class="matcher-top">
-        <div>
-          <h2 style="font-size:18px; font-weight:800;">¿Te armo una pinta ganadora? (Perfume + Joya 18k)</h2>
-          <p style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">Elige pa' qué ocasión la quieres y mira combinaciones reales de mi inventario:</p>
-        </div>
-        <div class="matcher-pills" id="matcherPills">
-          <button type="button" class="m-pill active" onclick="setMatcherVibe('diario', this)">Pa' todos los días</button>
-          <button type="button" class="m-pill" onclick="setMatcherVibe('noche', this)">Pa' salir de noche</button>
-          <button type="button" class="m-pill" onclick="setMatcherVibe('regalo', this)">Pa' un regalo</button>
-        </div>
-      </div>
-
-      <div id="matcherStage"></div>
-
-      <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <button type="button" class="btn-orange" onclick="askMatcherPairWa()">
-          <i class="fa-brands fa-whatsapp"></i> Preguntar cuánto queda este dúo
-        </button>
-        <button type="button" class="btn-soft" onclick="addMatcherPairToCart()">
-          <i class="fa-solid fa-bag-shopping"></i> Meter ambos al carrito
-        </button>
-        <button type="button" class="btn-soft" onclick="nextMatcherPair()">
-          <i class="fa-solid fa-shuffle" style="color:var(--accent);"></i> Muéstrame otra combinación
+      <div class="bic-form">
+        <input type="text" id="bodegaInput" placeholder="Ej: Khamrah, 9pm, Bharara King...">
+        <button type="button" class="btn-orange" onclick="cotizarBodega()">
+          <i class="fa-brands fa-whatsapp"></i> Cotizar por envío
         </button>
       </div>
-    </div>
-
-    <!-- ARMADOR DE COMBOS A TU GUSTO -->
-    <div class="combos-strip">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h2 style="font-size:17px; font-weight:800;">O arma tu combo pieza por pieza</h2>
-        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Tú eliges exactamente cuál te gusta</span>
-      </div>
-      <div class="combos-rail">
-        <button type="button" class="combo-btn-card" onclick="openComboModal('combo-mixto')">
-          <div><small>Dúo</small><strong>Perfume + Cadena</strong></div>
-          <i class="fa-solid fa-fire"></i>
-        </button>
-        <button type="button" class="combo-btn-card" onclick="openComboModal('cadena-dije')">
-          <div><small>2 Piezas</small><strong>Cadena + Dije</strong></div>
-          <i class="fa-solid fa-plus"></i>
-        </button>
-        <button type="button" class="combo-btn-card" onclick="openComboModal('cadena-aretes')">
-          <div><small>2 Piezas</small><strong>Cadena + Topos</strong></div>
-          <i class="fa-solid fa-plus"></i>
-        </button>
-        <button type="button" class="combo-btn-card" onclick="openComboModal('completo')">
-          <div><small>3 Piezas</small><strong>Combo Completo</strong></div>
-          <i class="fa-solid fa-gem"></i>
-        </button>
-      </div>
-    </div>
-
-    <div id="homeCombosSection" style="display:none;">
-      <h2 style="font-size:18px; font-weight:800; margin-bottom:12px;">Combos listos para pedir</h2>
-      <div class="product-grid" id="grid-home-combos"></div>
     </div>
 
   </section>
@@ -1542,8 +1709,8 @@
         <h1>ORO LAMINADO 18K</h1>
         <p>Cadenas, dijes y topos con <b>5 años de garantía</b>. Domicilios hoy en Medellín hasta las 10:00 p. m. o envíos nacionales por Interrapidísimo.</p>
       </div>
-      <button type="button" class="btn-orange" onclick="openComboModal('cadena-dije')">
-        <i class="fa-solid fa-layer-group"></i> Armar mi combo
+      <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, quiero asesoría para elegir una joya en Oro Laminado 18k.')">
+        <i class="fa-brands fa-whatsapp"></i> Asesoría directa
       </button>
     </div>
 
@@ -1630,7 +1797,7 @@
     <div class="cat-top-box">
       <div>
         <h1>GARANTÍA Y ENVÍOS</h1>
-        <p>Todo claro desde el principio para que compres tranquilo.</p>
+        <p>Todo claro desde el principio para que compres con total tranquilidad.</p>
       </div>
       <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, tengo una duda antes de hacer un pedido.')">
         <i class="fa-brands fa-whatsapp"></i> Hablar con John
@@ -1643,7 +1810,7 @@
         <ul>
           <li><b>Sí cubre:</b> Cambio de color anormal, imperfectos de fábrica, broches o caída de circones sin golpes.</li>
           <li><b>No cubre:</b> Cadenas reventadas por tirones, golpes o contacto directo con químicos fuertes.</li>
-          <li><b>Tip clave:</b> Échate el perfume 5 minutos antes de ponerte la joya y quítatela en piscina o mar.</li>
+          <li><b>Tip clave:</b> Aplícate el perfume 5 minutos antes de ponerte la joya y quítatela en piscina o mar.</li>
         </ul>
       </div>
 
@@ -1659,7 +1826,7 @@
       <div class="info-box">
         <h3>Envíos por Interrapidísimo</h3>
         <ul>
-          <li><b>Despacho rápido:</b> Lo que quede pago antes de las <b>6:00 p. m.</b> se despacha ese mismo día hábil.</li>
+          <li><b>Despacho rápido:</b> Lo que quede confirmado antes de las <b>6:00 p. m.</b> sale ese mismo día hábil.</li>
           <li><b>Precios económicos:</b> Los precios más bajos de cotización en perfumería son exclusivos por envío, incluso si vives en Medellín.</li>
         </ul>
       </div>
@@ -1705,34 +1872,6 @@
         <i class="fa-brands fa-whatsapp" style="font-size:17px;"></i> Enviar pedido a John
       </button>
       <button type="button" class="btn-soft" style="padding:9px;" onclick="clearCart()">Vaciar carrito</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL ARMADOR DE COMBOS -->
-<div class="modal-center" id="comboModalOverlay" onclick="closeComboModal(event)">
-  <div class="sheet-box combo-w" onclick="event.stopPropagation()">
-    <div class="cp-head">
-      <div>
-        <h3 id="comboModalTitle" style="font-size:16px; font-weight:800;">Arma tu combo</h3>
-        <p id="comboModalSub" style="font-size:12px; color:var(--text-muted);">Elige cada pieza a tu gusto</p>
-      </div>
-      <button type="button" class="close-circle" onclick="closeComboModal()"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-
-    <div class="steps-strip" id="comboStepsBar"></div>
-
-    <div style="padding:14px 18px; overflow-y:auto; flex:1; min-height:0;">
-      <div class="search-pill" style="max-width:100%; margin-bottom:12px;">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="comboSearchInput" placeholder="Buscar referencia..." oninput="renderComboStepItems()">
-      </div>
-      <div class="combo-grid" id="comboItemsGrid"></div>
-    </div>
-
-    <div style="padding:12px 18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
-      <span id="comboProgressTxt" style="font-size:12.5px; font-weight:700; color:var(--text-muted);">0 elegidos</span>
-      <button type="button" class="btn-orange" id="comboSendBtn" onclick="addComboToCartOrWa()" disabled>Agregar combo</button>
     </div>
   </div>
 </div>
@@ -1808,7 +1947,7 @@
   let sorteoStatusFilter = { perfumes: 'all', joyas: 'all' };
   let currentSorteoType = 'perfumes';
   let activeJoyaFilter = 'todos';
-  let cachedHomeCombos = [];
+  let currentReelCat = 'mix';
 
   function esc(s) {
     return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1837,6 +1976,18 @@
     if (el) el.innerHTML = txt;
   }
 
+  // Variación natural suave alrededor de 192 personas activas
+  function startLivePeopleTicker() {
+    const el = document.getElementById('activePeopleCount');
+    if (!el) return;
+    let base = 192;
+    setInterval(() => {
+      const delta = Math.floor(Math.random() * 5) - 2; // -2 a +2
+      base = Math.max(186, Math.min(204, base + delta));
+      el.textContent = base;
+    }, 6500);
+  }
+
   function switchView(viewName) {
     document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
     document.querySelectorAll('.nav-tab').forEach(btn => {
@@ -1846,7 +1997,7 @@
     if (target) target.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (viewName === 'sorteos' && typeof confetti === 'function') {
-      confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 }, colors: ['#FF6600', '#FFA94D', '#1E293B'] });
+      confetti({ particleCount: 55, spread: 65, origin: { y: 0.6 }, colors: ['#FF6600', '#FFA94D', '#0F172A'] });
     }
   }
 
@@ -1858,7 +2009,15 @@
     openWhatsApp(msg);
   }
 
-  // ================= BUSCADOR INSTANTÁNEO EN PORTADA =================
+  // ================= BUSCADOR INSTANTÁNEO + TAGS RÁPIDOS =================
+  function quickSearchTag(term) {
+    const inp = document.getElementById('homeGlobalSearch');
+    if (!inp) return;
+    inp.value = term;
+    runHomeQuickSearch();
+    document.getElementById('homeSearchResultsBox')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
   function runHomeQuickSearch() {
     const inp = document.getElementById('homeGlobalSearch');
     const clearBtn = document.getElementById('clearHomeSearch');
@@ -1873,13 +2032,13 @@
     const combined = [...pHits, ...jHits].slice(0, 8);
 
     box.classList.add('visible');
-    document.getElementById('homeSearchCount').textContent = `${combined.length} encontrados`;
+    document.getElementById('homeSearchCount').textContent = `${combined.length} disponibles`;
 
     if (!combined.length) {
       const raw = inp.value.trim();
       document.getElementById('grid-home-search').innerHTML = `
         <div class="empty-state">
-          <span>No veo "${esc(raw)}" en entrega inmediata, pero fácil te lo consigo entre las +1.500 referencias de bodega.</span>
+          <span>No veo "${esc(raw)}" en entrega inmediata, pero te lo puedo revisar ya mismo entre las +1.500 referencias de bodega.</span>
           <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, estoy buscando \\'${esc(raw)}\\' en tu página. ¿Me lo cotizas?')">
             <i class="fa-brands fa-whatsapp"></i> Preguntarle a John
           </button>
@@ -1895,102 +2054,44 @@
     runHomeQuickSearch();
   }
 
-  // ================= RECOMENDADOR INTERACTIVO DE PAREJAS =================
-  let matcherState = { vibe: 'diario', idx: 0 };
-
-  function setMatcherVibe(vibe, btn) {
-    matcherState.vibe = vibe;
-    matcherState.idx = 0;
-    document.querySelectorAll('#matcherPills .m-pill').forEach(b => b.classList.remove('active'));
+  // ================= VITRINA EN VIVO INTERACTIVA (CARRUSEL EN PORTADA) =================
+  function setReelCategory(cat, btn) {
+    currentReelCat = cat;
+    document.querySelectorAll('.lss-tab').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
-    renderMatcherPair();
+    renderHomeLiveReel();
   }
 
-  function nextMatcherPair() {
-    matcherState.idx += 1;
-    renderMatcherPair();
+  function scrollHomeReel(dir) {
+    const reel = document.getElementById('homeLiveReel');
+    if (!reel) return;
+    const step = Math.max(260, reel.clientWidth * 0.72);
+    reel.scrollBy({ left: dir * step, behavior: 'smooth' });
   }
 
-  function getCurrentMatcherPair() {
-    const perfs = (globalData['perfumes-inmediata'] || []).filter(p => !p.estado.toLowerCase().includes('agotad'));
-    const joyas = (globalData['joyas-catalogo'] || []).filter(j => !j.estado.toLowerCase().includes('agotad'));
-    if (!perfs.length || !joyas.length) return null;
+  function renderHomeLiveReel() {
+    const reel = document.getElementById('homeLiveReel');
+    if (!reel) return;
 
-    let pPool = perfs;
-    if (matcherState.vibe === 'noche') {
-      const f = perfs.filter(p => /oud|elixir|intense|noir|night|khamrah|asad|club|amber|gold/i.test(p.nombre));
-      if (f.length) pPool = f;
-    } else if (matcherState.vibe === 'diario') {
-      const f = perfs.filter(p => /aqua|blue|fresh|sport|blanc|light|cool|eau|yara|hawas/i.test(p.nombre));
-      if (f.length) pPool = f;
+    const perfs = (globalData['perfumes-inmediata'] || []).filter(p => !p.estado.toLowerCase().includes('agotad')).map(p => ({ ...p, _t: 'perfumes' }));
+    const joyas = (globalData['joyas-catalogo'] || []).filter(j => !j.estado.toLowerCase().includes('agotad')).map(j => ({ ...j, _t: 'joyas' }));
+
+    let pool = [];
+    if (currentReelCat === 'perfumes') pool = perfs.slice(0, 12);
+    else if (currentReelCat === 'joyas') pool = joyas.slice(0, 12);
+    else {
+      const maxLen = Math.max(perfs.length, joyas.length);
+      for (let i = 0; i < maxLen && pool.length < 12; i++) {
+        if (perfs[i]) pool.push(perfs[i]);
+        if (joyas[i] && pool.length < 12) pool.push(joyas[i]);
+      }
     }
 
-    const cadenas = joyas.filter(j => matchesJoyaCategory(j.nombre, 'cadenas'));
-    const jPool = cadenas.length ? cadenas : joyas;
-
-    return {
-      perfume: pPool[matcherState.idx % pPool.length],
-      joya: jPool[(matcherState.idx * 2 + 1) % jPool.length]
-    };
-  }
-
-  function renderMatcherPair() {
-    const stage = document.getElementById('matcherStage');
-    if (!stage) return;
-    const pair = getCurrentMatcherPair();
-    if (!pair) {
-      stage.innerHTML = '<div class="empty-state" style="margin-bottom:12px;">Cargando combinaciones de mi inventario...</div>';
+    if (!pool.length) {
+      reel.innerHTML = Array.from({ length: 4 }).map(() => '<div class="skel-box"></div>').join('');
       return;
     }
-    const jInfo = splitJoyaTitle(pair.joya.nombre);
-    const pWa = `Hola John, ¿qué precio tiene hoy este perfume?\n- ${pair.perfume.nombre}`;
-    const jWa = `Hola John, ¿qué precio tiene esta joya?\n- ${pair.joya.nombre}`;
-
-    stage.innerHTML = `
-      <div class="matcher-pair-grid">
-        <div class="mp-item">
-          <img src="${esc(pair.perfume.foto)}" onerror="this.src='${DEF_IMG}'" alt="${esc(pair.perfume.nombre)}"
-               data-img="${esc(pair.perfume.foto)}" data-img-hd="${esc(pair.perfume.fotoHD)}"
-               data-title="${esc(pair.perfume.nombre)}" data-estado="${esc(pair.perfume.estado)}"
-               data-wa="${esc(pWa)}" onclick="openZoomModal(this)">
-          <div style="min-width:0;">
-            <div class="mp-kicker">Perfume 100 % Original</div>
-            <div class="mp-name">${esc(pair.perfume.nombre)}</div>
-            <div class="mp-sub">${esc(pair.perfume.estado)}</div>
-          </div>
-        </div>
-        <div class="matcher-plus"><i class="fa-solid fa-plus"></i></div>
-        <div class="mp-item">
-          <img src="${esc(pair.joya.foto)}" onerror="this.src='${DEF_IMG}'" alt="${esc(pair.joya.nombre)}"
-               data-img="${esc(pair.joya.foto)}" data-img-hd="${esc(pair.joya.fotoHD)}"
-               data-title="${esc(pair.joya.nombre)}" data-estado="${esc(pair.joya.estado)}"
-               data-wa="${esc(jWa)}" onclick="openZoomModal(this)">
-          <div style="min-width:0;">
-            <div class="mp-kicker">Oro Laminado 18k</div>
-            <div class="mp-name">${esc(jInfo.title)}</div>
-            <div class="mp-sub">${esc(jInfo.subtitle || pair.joya.estado)}</div>
-          </div>
-        </div>
-      </div>`;
-  }
-
-  function askMatcherPairWa() {
-    const pair = getCurrentMatcherPair();
-    if (!pair) return;
-    openWhatsApp(`Hola John, me gustó este dúo que vi en tu página:\n• ${pair.perfume.nombre}\n• ${pair.joya.nombre}\n\n¿En cuánto me dejas los dos?`);
-  }
-
-  function addMatcherPairToCart() {
-    const pair = getCurrentMatcherPair();
-    if (!pair) return;
-    [pair.perfume, pair.joya].forEach(it => {
-      const f = cart.find(x => x.nombre === it.nombre);
-      if (f) f.qty += 1;
-      else cart.push({ nombre: it.nombre, foto: it.foto || DEF_IMG, estado: it.estado || 'Disponible', qty: 1 });
-    });
-    saveCart();
-    refreshAllGrids();
-    toggleCartDrawer(true);
+    renderGrid(pool, 'homeLiveReel', 'perfumes');
   }
 
   // ================= CARRITO =================
@@ -2089,9 +2190,10 @@
     openWhatsApp(`Hola John, quiero hacer este pedido:\n${lines}\n\n${datos}`);
   }
 
-  // ================= MÚSICA =================
-  const MUSIC_START_SEC = 20, MUSIC_SOFT_VOL = 0.15;
-  let musicJumped = false, musicPlaying = false, musicSources = [], musicSourceIdx = 0;
+  // ================= MÚSICA AUTO-ACTIVA (SOLO SE PAUSA TOCANDO EL BOTÓN) =================
+  const MUSIC_START_SEC = 20, MUSIC_SOFT_VOL = 0.16;
+  let musicJumped = false, musicPlaying = false, userPausedMusic = false;
+  let musicSources = [], musicSourceIdx = 0;
 
   function addTimeFragment(u) { return u ? `${u.split('#')[0]}#t=${MUSIC_START_SEC}` : u; }
   function buildAudioCandidates(raw) {
@@ -2103,14 +2205,47 @@
     }
     return [addTimeFragment(u)];
   }
+
   function jumpToStartSecond(a) {
     if (musicJumped) return;
-    try { if (a.readyState >= 1) { a.currentTime = MUSIC_START_SEC; if (a.currentTime >= MUSIC_START_SEC - 1) musicJumped = true; } } catch (e) {}
+    try {
+      if (a.readyState >= 1) {
+        a.currentTime = MUSIC_START_SEC;
+        if (a.currentTime >= MUSIC_START_SEC - 1) musicJumped = true;
+      }
+    } catch (e) {}
   }
+
   function applyNextAudioSource(a) {
     if (musicSourceIdx >= musicSources.length) return;
-    a.src = musicSources[musicSourceIdx]; a.volume = MUSIC_SOFT_VOL; a.load();
+    a.src = musicSources[musicSourceIdx];
+    a.volume = MUSIC_SOFT_VOL;
+    a.load();
   }
+
+  function tryForceAutoPlay() {
+    if (userPausedMusic || musicPlaying) return;
+    const a = document.getElementById('bgMusic');
+    if (!a) return;
+    if (!a.src && musicSources.length) applyNextAudioSource(a);
+    if (!a.src) return;
+
+    a.volume = MUSIC_SOFT_VOL;
+    a.play().then(() => {
+      jumpToStartSecond(a);
+      musicPlaying = true;
+      updateMusicUI();
+    }).catch(() => {});
+  }
+
+  // Desbloqueo inmediato en la primera interacción física si el navegador bloqueó el autoplay inicial
+  ['pointerdown', 'touchstart', 'scroll', 'keydown', 'click'].forEach(evt => {
+    window.addEventListener(evt, (e) => {
+      if (e.target && e.target.closest && e.target.closest('#musicToggleBtn')) return;
+      if (!userPausedMusic && !musicPlaying) tryForceAutoPlay();
+    }, { passive: true });
+  });
+
   function setupBgMusicFromCSV(rows) {
     if (!rows || rows.length < 2) return;
     let colIdx = 4;
@@ -2121,31 +2256,57 @@
     if (!rawLink) return;
     const audio = document.getElementById('bgMusic');
     if (!audio || audio.getAttribute('data-sheet-url') === rawLink) return;
+
     audio.setAttribute('data-sheet-url', rawLink);
-    musicSources = buildAudioCandidates(rawLink); musicSourceIdx = 0; musicJumped = false;
+    musicSources = buildAudioCandidates(rawLink);
+    musicSourceIdx = 0;
+    musicJumped = false;
+
     audio.onerror = () => {
       musicSourceIdx++;
-      if (musicSourceIdx < musicSources.length) { applyNextAudioSource(audio); if (musicPlaying) audio.play().catch(() => {}); }
-      else { musicPlaying = false; updateMusicUI(); }
+      if (musicSourceIdx < musicSources.length) {
+        applyNextAudioSource(audio);
+        if (!userPausedMusic) tryForceAutoPlay();
+      } else {
+        musicPlaying = false;
+        updateMusicUI();
+      }
     };
     audio.addEventListener('loadedmetadata', () => jumpToStartSecond(audio));
-    audio.addEventListener('canplay', () => jumpToStartSecond(audio));
+    audio.addEventListener('canplay', () => {
+      jumpToStartSecond(audio);
+      if (!userPausedMusic && !musicPlaying) tryForceAutoPlay();
+    });
     applyNextAudioSource(audio);
+    tryForceAutoPlay();
   }
+
   function updateMusicUI() {
     document.getElementById('musicToggleBtn')?.classList.toggle('playing', musicPlaying);
     const ic = document.getElementById('musicIcon');
-    if (ic) ic.className = musicPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-music';
+    if (ic) ic.className = musicPlaying ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
   }
-  function toggleBgMusic() {
+
+  function toggleBgMusic(e) {
+    if (e) e.stopPropagation();
     const a = document.getElementById('bgMusic');
     if (!a) return;
     if (!a.src && musicSources.length) applyNextAudioSource(a);
     if (!a.src) return;
-    if (musicPlaying) { a.pause(); musicPlaying = false; updateMusicUI(); }
-    else {
+
+    if (musicPlaying) {
+      userPausedMusic = true;
+      a.pause();
+      musicPlaying = false;
+      updateMusicUI();
+    } else {
+      userPausedMusic = false;
       a.volume = MUSIC_SOFT_VOL;
-      a.play().then(() => { jumpToStartSecond(a); musicPlaying = true; updateMusicUI(); }).catch(() => {
+      a.play().then(() => {
+        jumpToStartSecond(a);
+        musicPlaying = true;
+        updateMusicUI();
+      }).catch(() => {
         musicSourceIdx++;
         if (musicSourceIdx < musicSources.length) { applyNextAudioSource(a); toggleBgMusic(); }
       });
@@ -2233,7 +2394,7 @@
                data-img="${esc(p.foto)}" data-img-hd="${esc(p.fotoHD)}"
                data-title="${esc(p.nombre)}" data-estado="${esc(p.estado)}"
                data-wa="${esc(wspMsg)}" onclick="${isAgotado ? '' : 'openZoomModal(this)'}">
-            ${isAgotado ? `<div class="agotado-layer"><span>Llegan pronto</span></div>` : `<span class="hd-tag"><i class="fa-solid fa-magnifying-glass-plus"></i> Ver HD</span>`}
+            ${isAgotado ? `<div class="agotado-layer"><span>Llegan pronto</span></div>` : `<span class="hd-tag"><i class="fa-solid fa-magnifying-glass-plus"></i> HD</span>`}
             <img src="${esc(p.foto)}" onerror="this.src='${DEF_IMG}'" loading="lazy" alt="${esc(p.nombre)}">
           </div>
           <h3 class="prod-title">${esc(info.title)}</h3>
@@ -2281,94 +2442,13 @@
   function refreshAllGrids() {
     filtrarCatalogo('joyas-catalogo');
     filtrarCatalogo('perfumes-inmediata');
-    renderHomeCombosFromGlobal();
+    renderHomeLiveReel();
     if (document.getElementById('homeGlobalSearch')?.value) runHomeQuickSearch();
   }
 
   function isComboPublished(nombre) {
     const n = normalizeText(nombre).trim();
     return n.startsWith('combo') || n === 'duo perfecto' || n.startsWith('duo ');
-  }
-
-  function renderHomeCombosFromGlobal() {
-    const sec = document.getElementById('homeCombosSection');
-    if (!sec) return;
-    if (!cachedHomeCombos.length) { sec.style.display = 'none'; return; }
-    sec.style.display = 'block';
-    renderGrid(cachedHomeCombos.slice(0, 4), 'grid-home-combos', 'joyas');
-  }
-
-  // ================= ARMADOR DE COMBOS =================
-  const COMBO_PRESETS = {
-    'cadena-dije': { title: 'Combo: Cadena + Dije', steps: [{ key: 'cadenas', source: 'joyas', label: '1. Cadena' }, { key: 'dijes', source: 'joyas', label: '2. Dije' }] },
-    'cadena-aretes': { title: 'Combo: Cadena + Topos', steps: [{ key: 'cadenas', source: 'joyas', label: '1. Cadena' }, { key: 'topos', source: 'joyas', label: '2. Topos' }] },
-    'completo': { title: 'Combo Completo (3 piezas)', steps: [{ key: 'cadenas', source: 'joyas', label: '1. Cadena' }, { key: 'dijes', source: 'joyas', label: '2. Dije' }, { key: 'topos', source: 'joyas', label: '3. Topos' }] },
-    'combo-mixto': { title: 'Dúo: Perfume + Cadena 18k', steps: [{ key: 'perfumes', source: 'perfumes', label: '1. Perfume' }, { key: 'cadenas', source: 'joyas', label: '2. Cadena 18k' }] }
-  };
-  let comboState = { presetKey: null, activeStep: 0, selections: {} };
-
-  function openComboModal(key) {
-    const p = COMBO_PRESETS[key];
-    if (!p) return;
-    comboState = { presetKey: key, activeStep: 0, selections: {} };
-    document.getElementById('comboModalTitle').textContent = p.title;
-    document.getElementById('comboSearchInput').value = '';
-    renderComboModal();
-    document.getElementById('comboModalOverlay').classList.add('active');
-    document.body.classList.add('modal-open');
-  }
-  function closeComboModal(e) {
-    if (!e || e.target === document.getElementById('comboModalOverlay')) {
-      document.getElementById('comboModalOverlay').classList.remove('active');
-      document.body.classList.remove('modal-open');
-    }
-  }
-  function setComboStep(i) { comboState.activeStep = i; document.getElementById('comboSearchInput').value = ''; renderComboModal(); }
-  function selectComboItem(stepKey, nombre, foto) {
-    const p = COMBO_PRESETS[comboState.presetKey];
-    comboState.selections[stepKey] = { nombre, foto };
-    const next = p.steps.findIndex(s => !comboState.selections[s.key]);
-    if (next !== -1) { comboState.activeStep = next; document.getElementById('comboSearchInput').value = ''; }
-    renderComboModal();
-  }
-  function renderComboModal() {
-    const p = COMBO_PRESETS[comboState.presetKey];
-    if (!p) return;
-    document.getElementById('comboStepsBar').innerHTML = p.steps.map((s, idx) => {
-      const sel = comboState.selections[s.key];
-      const cls = (idx === comboState.activeStep ? ' active' : '') + (sel ? ' done' : '');
-      return `<button type="button" class="step-pill${cls}" onclick="setComboStep(${idx})"><div style="font-size:10px; font-weight:800; color:var(--text-muted);">${esc(s.label)}</div><div style="font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(sel ? splitJoyaTitle(sel.nombre).title : 'Sin elegir')}</div></button>`;
-    }).join('');
-    const cnt = p.steps.filter(s => comboState.selections[s.key]).length;
-    document.getElementById('comboProgressTxt').textContent = `${cnt} de ${p.steps.length} elegidos`;
-    document.getElementById('comboSendBtn').disabled = cnt < p.steps.length;
-    renderComboStepItems();
-  }
-  function renderComboStepItems() {
-    const p = COMBO_PRESETS[comboState.presetKey];
-    if (!p) return;
-    const step = p.steps[comboState.activeStep];
-    const term = normalizeText(document.getElementById('comboSearchInput').value.trim());
-    const pool = step.source === 'perfumes' ? globalData['perfumes-inmediata'] : globalData['joyas-catalogo'];
-    const list = (pool || []).filter(x => !x.estado.toLowerCase().includes('agotad') && (step.source === 'perfumes' ? true : matchesJoyaCategory(x.nombre, step.key)) && (!term || normalizeText(x.nombre).includes(term)));
-    const grid = document.getElementById('comboItemsGrid');
-    if (!list.length) { grid.innerHTML = '<div class="empty-state">No hay referencias con ese filtro.</div>'; return; }
-    const sel = comboState.selections[step.key];
-    grid.innerHTML = list.map(x => `
-      <div class="combo-item-card${sel && sel.nombre === x.nombre ? ' selected' : ''}"
-           data-step="${esc(step.key)}" data-name="${esc(x.nombre)}" data-foto="${esc(x.foto)}"
-           onclick="selectComboItem(this.getAttribute('data-step'), this.getAttribute('data-name'), this.getAttribute('data-foto'))">
-        <img src="${esc(x.foto)}" onerror="this.src='${DEF_IMG}'" loading="lazy" alt="${esc(x.nombre)}">
-        <div style="font-size:12px; font-weight:700; line-height:1.25;">${esc(splitJoyaTitle(x.nombre).title)}</div>
-      </div>`).join('');
-  }
-  function addComboToCartOrWa() {
-    const p = COMBO_PRESETS[comboState.presetKey];
-    if (!p) return;
-    const chosen = p.steps.map(s => comboState.selections[s.key]).filter(Boolean);
-    if (!chosen.length) return;
-    closeComboModal();
-    addItemToCart(`COMBO: ${chosen.map(c => splitJoyaTitle(c.nombre).title).join(' + ')}`, chosen[0].foto, 'Combo armado', true);
   }
 
   // ================= LUPA HD =================
@@ -2465,6 +2545,9 @@
     document.getElementById('luckyResultText').innerHTML = `¡Te salió el puesto <b>#${esc(id)}</b>! ${nums ? `(Números: <b style="color:var(--accent);">${esc(nums)}</b>)` : ''}`;
     document.getElementById('luckyReserveBtn').onclick = () => openWhatsApp(wa);
     document.getElementById('luckyResultBar').classList.add('visible');
+    if (typeof confetti === 'function') {
+      confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 }, colors: ['#FF6600', '#FFA94D'] });
+    }
   }
 
   function procesarSorteoCSV(csv, tipo) {
@@ -2535,7 +2618,7 @@
               <span style="color:var(--accent);">Quedan ${total - ocu} de ${total} disponibles</span>
               <span>${pct}% vendido</span>
             </div>
-            <div class="lsc-bar" style="margin-top:0;"><div class="lsc-fill" style="width:${pct}%;"></div></div>
+            <div class="lrc-progress-track" style="margin-top:0;"><div class="lrc-progress-fill" style="width:${pct}%;"></div></div>
           </div>
           <div class="chips-row" style="margin-bottom:12px;">
             <button type="button" class="chip-btn ${curFilter === 'all' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}','all')">Todos (${total})</button>
@@ -2559,8 +2642,9 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     setDynamicGreeting();
+    startLivePeopleTicker();
     saveCart();
-    renderMatcherPair();
+    renderHomeLiveReel();
 
     ['grid-perfumes-inmediata', 'grid-joyas-catalogo'].forEach(id => {
       const el = document.getElementById(id);
@@ -2600,6 +2684,9 @@
       }
     }, { passive: false });
     stage.addEventListener('touchend', () => { zoomState.isDragging = false; zoomState.pinchStartDist = 0; });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeZoomModal(); toggleCartDrawer(false); }
+    });
 
     cargarConCache('cache_perfumes_inm', URL_PERFUMES_INM, csv => {
       const rows = parseCSV(csv);
@@ -2613,7 +2700,7 @@
       const avail = globalData['perfumes-inmediata'].find(p => !p.estado.toLowerCase().includes('agotad'));
       if (avail) document.getElementById('portalPerfumeCover').src = avail.foto;
       filtrarCatalogo('perfumes-inmediata');
-      renderMatcherPair();
+      renderHomeLiveReel();
     });
 
     cargarConCache('cache_joyas_cat', URL_JOYAS_CAT, csv => {
@@ -2622,14 +2709,12 @@
         if (!nombre) return null;
         return { nombre, estado: String(c?.[1] || '').replace(/"/g, '').trim(), foto: formatImageLink(c?.[2], 500), fotoHD: formatImageLink(c?.[2], 2000) };
       }).filter(Boolean);
-      cachedHomeCombos = list.filter(p => isComboPublished(p.nombre));
       globalData['joyas-catalogo'] = shuffleItems(list.filter(p => !isComboPublished(p.nombre)));
-      renderHomeCombosFromGlobal();
       const avail = globalData['joyas-catalogo'].find(p => !p.estado.toLowerCase().includes('agotad'));
       if (avail) document.getElementById('portalOroCover').src = avail.foto;
       updateJoyaFilterCounts(globalData['joyas-catalogo']);
       filtrarCatalogo('joyas-catalogo');
-      renderMatcherPair();
+      renderHomeLiveReel();
     });
 
     cargarConCache('cache_perfumes_sorteos', URL_PERFUMES_SORTEOS, csv => {
