@@ -409,13 +409,18 @@
     background: var(--surface);
     border: 1px solid var(--line);
     flex-shrink: 0;
+    position: relative;
+    cursor: pointer;
   }
   .prize-img-wrap img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.35s var(--spring);
   }
+  .prize-img-wrap:hover img { transform: scale(1.03); }
+
   .prize-tag {
     display: inline-flex;
     align-items: center;
@@ -476,8 +481,8 @@
       align-items: center;
     }
     .prize-img-wrap {
-      width: 96px;
-      height: 96px;
+      width: 98px;
+      height: 98px;
       border-radius: 14px;
     }
     .prize-name { font-size: 17.5px; }
@@ -617,15 +622,16 @@
     background: #FFFFFF;
     border: 1px solid var(--line-strong);
     border-radius: 13px;
-    padding: 7px 2px;
+    padding: 7px 3px;
     text-align: center;
     cursor: pointer;
-    min-height: 60px;
+    min-height: 64px;
     min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 2px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
     transition: transform 0.15s var(--spring), border-color 0.15s, box-shadow 0.15s;
   }
@@ -655,40 +661,71 @@
     font-size: 15px;
     font-weight: 800;
     color: var(--ink);
-    margin: 2px 0;
     line-height: 1.1;
   }
   .pt-nums {
     font-size: 8.5px;
     font-weight: 700;
     color: var(--green-ok);
-    background: rgba(22, 163, 74, 0.08);
-    padding: 1.5px 5px;
+    background: rgba(22, 163, 74, 0.09);
+    padding: 2px 5px;
     border-radius: 5px;
-    white-space: nowrap;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.15;
     letter-spacing: -0.02em;
     max-width: 96%;
-    overflow: hidden;
-  }
-  @media (max-width: 768px) {
-    .puesto-tile { min-height: 55px; border-radius: 11px; padding: 6px 1px; }
-    .pt-id { font-size: 13.5px; }
-    .pt-nums { font-size: 7.4px; padding: 1px 3px; letter-spacing: -0.03em; }
   }
 
-  .puesto-tile.pendiente { border: 1.5px dashed var(--accent); }
-  .puesto-tile.pendiente .pt-nums { color: var(--accent); background: var(--accent-soft); }
+  /* Estado Pendiente: conserva los números visibles */
+  .puesto-tile.pendiente {
+    border: 1.5px dashed var(--accent);
+    background: #FFFBF8;
+  }
+  .puesto-tile.pendiente .pt-lbl {
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .puesto-tile.pendiente .pt-nums {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
 
+  /* Estado Ocupado: se nota claramente ocupado y MANTIENE los números legibles */
   .puesto-tile.ocupado {
-    background: var(--surface);
-    border-color: transparent;
+    background: #EFF1F5;
+    border-color: rgba(15, 23, 42, 0.10);
     box-shadow: none;
-    opacity: 0.48;
-    cursor: not-allowed;
+    cursor: default;
   }
-  .puesto-tile.ocupado:hover { transform: none; }
-  .puesto-tile.ocupado .pt-id { text-decoration: line-through; color: var(--muted); }
-  .puesto-tile.ocupado .pt-nums { color: var(--muted); background: transparent; }
+  .puesto-tile.ocupado:hover {
+    transform: none;
+    border-color: rgba(15, 23, 42, 0.10);
+  }
+  .puesto-tile.ocupado .pt-lbl {
+    background: #334155;
+    color: #FFFFFF;
+    padding: 1.5px 5px;
+    border-radius: 4px;
+    font-size: 6.8px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .puesto-tile.ocupado .pt-id {
+    color: #475569;
+  }
+  .puesto-tile.ocupado .pt-nums {
+    color: #1E293B;
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+  }
+
+  @media (max-width: 768px) {
+    .puesto-tile { min-height: 58px; border-radius: 11px; padding: 6px 2px; }
+    .pt-id { font-size: 13.5px; }
+    .pt-nums { font-size: 7.4px; padding: 1.5px 3.5px; letter-spacing: -0.03em; }
+    .puesto-tile.ocupado .pt-lbl { font-size: 6.2px; padding: 1.5px 4px; }
+  }
 
   /* ================= DEBAJO EN INICIO: TIENDA & CATÁLOGOS ================= */
   .store-divider-head {
@@ -1695,9 +1732,9 @@
 
     <div style="display:flex; gap:8px;">
       <button type="button" class="btn-dark" style="flex:1;" onclick="askFromZoomModal()">
-        <i class="fa-brands fa-whatsapp" style="color:#4ADE80;"></i> Pedir
+        <i class="fa-brands fa-whatsapp" style="color:#4ADE80;"></i> <span id="zoomOrderBtnTxt">Pedir</span>
       </button>
-      <button type="button" class="btn-white" onclick="addZoomItemToCart()">
+      <button type="button" class="btn-white" id="zoomAddCartBtn" onclick="addZoomItemToCart()">
         <i class="fa-solid fa-plus"></i> Carrito
       </button>
     </div>
@@ -1761,7 +1798,7 @@
     t.textContent = txt;
     t.classList.add('show');
     clearTimeout(t._tid);
-    t._tid = setTimeout(() => t.classList.remove('show'), 1800);
+    t._tid = setTimeout(() => t.classList.remove('show'), 2100);
   }
 
   function startLivePeopleTicker() {
@@ -1965,8 +2002,16 @@
     const u = String(raw || '').replace(/"/g, '').trim();
     if (!u) return [];
     if (u.includes('drive.google.com')) {
-      const m = u.match(/\/d\/([a-zA-Z0-9_-]+)/) || u.match(/id=([a-zA-Z0-9_-]+)/);
-      if (m && m[1]) return [addTimeFragment(`https://drive.google.com/uc?export=open&id=${m[1]}`), addTimeFragment(`https://docs.google.com/uc?export=download&id=${m[1]}`)];
+      const m = u.match(/\/d\/([a-zA-Z0-9_-]+)/) || u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m && m[1]) {
+        return [
+          addTimeFragment(`https://drive.google.com/uc?export=open&id=${m[1]}`),
+          addTimeFragment(`https://docs.google.com/uc?export=download&id=${m[1]}`)
+        ];
+      }
+    }
+    if (u.includes('dropbox.com')) {
+      return [addTimeFragment(u.replace('dl=0', 'dl=1'))];
     }
     return [addTimeFragment(u)];
   }
@@ -2095,10 +2140,10 @@
     return { title: title || rawName, subtitle: details.join(' · ') };
   }
   function formatImageLink(fotoStr, size = 500) {
-    const url = String(fotoStr || '').trim();
+    const url = String(fotoStr || '').replace(/"/g, '').trim();
     if (!url) return DEF_IMG;
-    if (url.includes('drive.google.com')) {
-      const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
+    if (url.includes('drive.google.com') || url.includes('docs.google.com')) {
+      const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
       if (m && m[1]) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w${size}`;
     }
     return url;
@@ -2256,13 +2301,21 @@
   function openZoomModal(el) {
     const hd = el.getAttribute('data-img-hd') || el.getAttribute('data-img'), fb = el.getAttribute('data-img');
     const title = el.getAttribute('data-title') || '', estado = el.getAttribute('data-estado') || '';
+    const noCart = el.getAttribute('data-no-cart') === '1';
+
     const imgEl = document.getElementById('zoomModalImg');
     imgEl.onerror = function() { this.src = this.src !== fb ? fb : DEF_IMG; };
     imgEl.src = hd;
     document.getElementById('zoomModalTitle').textContent = splitJoyaTitle(title).title;
     document.getElementById('zoomModalStatus').textContent = estado;
+
+    const zoomCartBtn = document.getElementById('zoomAddCartBtn');
+    if (zoomCartBtn) zoomCartBtn.style.display = noCart ? 'none' : 'inline-flex';
+    const zoomOrderTxt = document.getElementById('zoomOrderBtnTxt');
+    if (zoomOrderTxt) zoomOrderTxt.textContent = noCart ? 'Participar por WhatsApp' : 'Pedir';
+
     zoomState.currentWaMsg = el.getAttribute('data-wa') || '';
-    zoomState.currentItem = { nombre: title, foto: fb, estado };
+    zoomState.currentItem = noCart ? null : { nombre: title, foto: fb, estado };
     resetZoom();
     document.getElementById('zoomModalOverlay').classList.add('active');
     document.body.classList.add('modal-open');
@@ -2370,13 +2423,24 @@
     const title = rawTitle || (tipo === 'joyas' ? 'Dinámica Oro Laminado 18k' : 'Dinámica Perfumería Original');
     const desc = rows[0]?.[4] ? rows[0][4].trim() : '';
     const price = rows[0]?.[6] ? rows[0][6].trim() : '';
-    const rawFoto = (rows[1] && rows[1][3]) ? rows[1][3].trim() : '';
+
+    // Detecta automáticamente el enlace de Google Drive tanto en D3 como debajo de D3 (D4, D5...)
+    let rawFoto = '';
+    for (let r = 1; r < Math.min(rows.length, 10); r++) {
+      const cellD = (rows[r] && rows[r][3]) ? rows[r][3].trim() : '';
+      if (cellD && (cellD.startsWith('http') || cellD.includes('drive.google.com') || cellD.includes('docs.google.com'))) {
+        rawFoto = cellD;
+        break;
+      }
+    }
+
     const fallbackCover = tipo === 'joyas'
       ? (document.getElementById('portalOroCover')?.src || DEF_GOLD_IMG)
       : (document.getElementById('portalPerfumeCover')?.src || DEF_IMG);
-    const finalPhoto = (rawFoto && (rawFoto.startsWith('http') || rawFoto.includes('drive.google.com')))
-      ? formatImageLink(rawFoto, 800)
-      : fallbackCover;
+
+    const finalPhoto = rawFoto ? formatImageLink(rawFoto, 800) : fallbackCover;
+    const finalPhotoHD = rawFoto ? formatImageLink(rawFoto, 1600) : fallbackCover;
+    const prizeWaMsg = `Hola John, quiero participar en la dinámica: ${title}`;
 
     const pData = rows.map(cols => {
       const numId = parseInt(String(cols?.[0] || '').replace(/[^0-9]/g, ''), 10);
@@ -2407,12 +2471,19 @@
 
       const pad = String(i).padStart(2, '0');
       const nums = (p && p.numeros.length) ? p.numeros.join('-') : '';
+
       if (estado === 'ocupado') {
-        html += `<div class="puesto-tile ocupado"><span class="pt-lbl">Puesto</span><span class="pt-id">#${pad}</span><span class="pt-nums">Vendido</span></div>`;
+        const displayNums = nums || 'Sin números';
+        const toastInfo = nums
+          ? `Puesto #${pad} ocupado · Números: ${nums}`
+          : `Puesto #${pad} ocupado`;
+        html += `<div class="puesto-tile ocupado" data-toast="${esc(toastInfo)}" onclick="showToast(this.getAttribute('data-toast'))"><span class="pt-lbl">Ocupado</span><span class="pt-id">#${pad}</span><span class="pt-nums">${esc(displayNums)}</span></div>`;
       } else {
+        const topLabel = estado === 'pendiente' ? 'Pendiente' : 'Puesto';
+        const displayNums = nums || (estado === 'pendiente' ? 'Apartado' : 'Libre');
         const waNums = (p && p.numeros.length) ? p.numeros.join(' - ') : 'Por asignar';
         const waMsg = `Hola John, quiero apartar este puesto (juega cuando se venda la totalidad de los números):\n- Puesto: #${pad}\n- Números: ${waNums}`;
-        html += `<div class="puesto-tile ${estado}" data-spot-id="${esc(pad)}" data-spot-nums="${esc(nums)}" data-wa="${esc(waMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))"><span class="pt-lbl">Puesto</span><span class="pt-id">#${pad}</span><span class="pt-nums">${esc(estado === 'pendiente' ? 'Pendiente' : (nums || 'Libre'))}</span></div>`;
+        html += `<div class="puesto-tile ${estado}" data-spot-id="${esc(pad)}" data-spot-nums="${esc(nums)}" data-wa="${esc(waMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))"><span class="pt-lbl">${esc(topLabel)}</span><span class="pt-id">#${pad}</span><span class="pt-nums">${esc(displayNums)}</span></div>`;
       }
     }
 
@@ -2422,7 +2493,15 @@
       <div class="raffle-split">
         <div class="prize-crystal-box">
           <div class="prize-header-layout">
-            <div class="prize-img-wrap">
+            <div class="prize-img-wrap"
+                 data-img="${esc(finalPhoto)}"
+                 data-img-hd="${esc(finalPhotoHD)}"
+                 data-title="${esc(title)}"
+                 data-estado="${esc(price ? price + ' / puesto' : 'Dinámica activa')}"
+                 data-wa="${esc(prizeWaMsg)}"
+                 data-no-cart="1"
+                 onclick="openZoomModal(this)">
+              <span class="zoom-icon-pill"><i class="fa-solid fa-expand"></i></span>
               <img src="${esc(finalPhoto)}" onerror="this.src='${DEF_IMG}'" decoding="async" alt="${esc(title)}">
             </div>
             <div style="min-width:0; flex:1;">
@@ -2444,7 +2523,7 @@
         <div class="board-crystal-box">
           <div class="board-head-row">
             <span>Quedan <b style="color:var(--accent);">${total - ocu}</b> de 30 puestos libres</span>
-            <span style="color:var(--muted); font-weight:600;">${pct}% vendido</span>
+            <span style="color:var(--muted); font-weight:600;">${pct}% ocupado</span>
           </div>
           <div class="thin-progress"><div class="thin-progress-fill" style="width:${pct}%;"></div></div>
 
@@ -2453,7 +2532,7 @@
               <button type="button" class="f-pill ${curFilter === 'all' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}','all')">Todos (30)</button>
               <button type="button" class="f-pill ${curFilter === 'libre' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}','libre')">Libres (${lib})</button>
               <button type="button" class="f-pill ${curFilter === 'pendiente' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}','pendiente')">Pendientes (${pen})</button>
-              <button type="button" class="f-pill ${curFilter === 'ocupado' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}','ocupado')">Vendidos (${ocu})</button>
+              <button type="button" class="f-pill ${curFilter === 'ocupado' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}','ocupado')">Ocupados (${ocu})</button>
             </div>
 
             <button type="button" class="btn-lucky-dice" onclick="pickRandomFreeSlot('${scope}')">
@@ -2482,7 +2561,7 @@
       if (cached) cb(cached);
     } catch (e) {}
 
-    fetch(url + '&t=' + Date.now())
+    fetch(url + '&t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.text())
       .then(csv => {
         if (!csv || csv.length < 10) return;
