@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FFFFFF">
 <title>John Stiven · Perfumería Original & Oro Laminado 18k</title>
 
-<!-- Preconexiones rápidas para máxima velocidad -->
+<!-- Preconexiones rápidas -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -20,7 +20,6 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w800">
 
-<!-- Fuentes sin bloqueo de renderizado -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
@@ -28,22 +27,24 @@
 <style>
   :root {
     --bg-white: #FFFFFF;
-    --accent: #FF6600;
-    --accent-dark: #D95300;
-    --accent-grad: linear-gradient(180deg, #FF7E26 0%, #FF5900 100%);
+    --bg-pearl: #F8FAFC;
+    --bg-control: #F1F5F9;
 
-    /* Cristal Naranja Tipo Apple sobre Blanco Puro */
-    --crystal-card: linear-gradient(145deg, rgba(255, 102, 0, 0.08) 0%, rgba(255, 145, 77, 0.03) 55%, rgba(255, 252, 249, 0.96) 100%);
-    --crystal-strong: linear-gradient(145deg, rgba(255, 102, 0, 0.14) 0%, rgba(255, 160, 96, 0.06) 100%);
-    --crystal-pill: rgba(255, 102, 0, 0.09);
-    --crystal-border: rgba(255, 102, 0, 0.24);
-    --crystal-border-strong: rgba(255, 102, 0, 0.40);
-    --crystal-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 26px -10px rgba(255, 102, 0, 0.16);
-    --crystal-shadow-hover: inset 0 1px 0 #FFFFFF, 0 16px 32px -10px rgba(255, 102, 0, 0.26);
+    /* Naranja moderado y elegante (solo para micro-acentos) */
+    --accent: #EA580C;
+    --accent-soft: rgba(234, 88, 12, 0.08);
+    --accent-border: rgba(234, 88, 12, 0.22);
+
+    /* Cristal Neutro Tipo Apple */
+    --crystal-card: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.90) 100%);
+    --crystal-border: rgba(15, 23, 42, 0.08);
+    --crystal-border-strong: rgba(15, 23, 42, 0.13);
+    --crystal-shadow: inset 0 1px 0 #FFFFFF, 0 8px 24px -8px rgba(15, 23, 42, 0.06);
+    --crystal-shadow-hover: inset 0 1px 0 #FFFFFF, 0 14px 30px -8px rgba(15, 23, 42, 0.10);
 
     --text-dark: #111827;
     --text-muted: #64748B;
-    --green-wa: #16A34A;
+    --green-ok: #15803D;
 
     --radius-xl: 24px;
     --radius-lg: 18px;
@@ -76,24 +77,24 @@
     letter-spacing: -0.03em;
   }
 
-  /* Superficie Apple Orange Crystal (Ligera y ultra rápida) */
-  .orange-crystal {
+  /* Superficie Apple Crystal Blanca/Neutra */
+  .apple-crystal {
     background: var(--crystal-card);
     border: 1px solid var(--crystal-border);
     box-shadow: var(--crystal-shadow);
   }
 
-  /* ================= CINTA SUPERIOR CRISTAL NARANJA ================= */
+  /* ================= CINTA SUPERIOR LIMPIA ================= */
   .top-marquee {
     width: 100%;
-    background: linear-gradient(90deg, rgba(255, 102, 0, 0.10), rgba(255, 102, 0, 0.05), rgba(255, 102, 0, 0.10));
+    background: var(--bg-pearl);
     border-bottom: 1px solid var(--crystal-border);
     overflow: hidden;
     white-space: nowrap;
     padding: 7px 0;
     font-size: 11.5px;
-    font-weight: 700;
-    color: var(--text-dark);
+    font-weight: 600;
+    color: var(--text-muted);
   }
   .marquee-track {
     display: inline-flex;
@@ -101,21 +102,22 @@
     will-change: transform;
     animation: slideMarquee 26s linear infinite;
   }
-  .marquee-track span b { color: var(--accent); font-weight: 800; }
+  .marquee-track span b { color: var(--text-dark); font-weight: 800; }
+  .marquee-track i { color: var(--accent); font-size: 8px; vertical-align: middle; margin-right: 6px; }
   @keyframes slideMarquee {
     from { transform: translate3d(0, 0, 0); }
     to { transform: translate3d(-50%, 0, 0); }
   }
 
-  /* ================= HEADER APPLE LIQUID GLASS NARANJA ================= */
+  /* ================= HEADER APPLE FROSTED WHITE ================= */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 900;
     width: 100%;
-    background: rgba(255, 250, 246, 0.86);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
     border-bottom: 1px solid var(--crystal-border);
   }
   .header-row {
@@ -143,14 +145,14 @@
   .logo-box {
     width: 36px;
     height: 36px;
-    border-radius: 11px;
+    border-radius: 10px;
     background: #FFFFFF;
     border: 1px solid var(--crystal-border);
     padding: 3px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 10px rgba(255, 102, 0, 0.10);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     flex-shrink: 0;
   }
   .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -164,34 +166,34 @@
   .brand-name span { color: var(--accent); }
 
   .music-btn {
-    width: 35px;
-    height: 35px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    border: 1px solid var(--crystal-border);
-    background: rgba(255, 102, 0, 0.08);
-    color: var(--accent);
+    border: 1px solid var(--crystal-border-strong);
+    background: #FFFFFF;
+    color: var(--text-muted);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
+    font-size: 12.5px;
     flex-shrink: 0;
-    transition: transform 0.2s var(--spring), background 0.2s;
+    transition: transform 0.2s var(--spring), border-color 0.2s, color 0.2s;
   }
   .music-btn.playing {
-    background: var(--accent-grad);
-    border-color: rgba(255, 255, 255, 0.4);
-    color: #FFFFFF;
-    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.30);
+    background: #FFFFFF;
+    border-color: var(--accent-border);
+    color: var(--accent);
+    box-shadow: 0 2px 10px rgba(234, 88, 12, 0.12);
   }
 
-  /* Control segmentado tipo Apple en Cristal Naranja */
+  /* Control segmentado neutro tipo Apple */
   .web-nav {
     display: flex;
     align-items: center;
     gap: 3px;
-    background: rgba(255, 102, 0, 0.08);
-    border: 1px solid var(--crystal-border);
+    background: var(--bg-control);
+    border: 1px solid rgba(15, 23, 42, 0.04);
     padding: 4px;
     border-radius: 999px;
   }
@@ -201,18 +203,19 @@
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 700;
-    color: var(--accent-dark);
+    color: var(--text-muted);
     padding: 7px 15px;
     border-radius: 999px;
     cursor: pointer;
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
     white-space: nowrap;
     flex-shrink: 0;
   }
+  .nav-tab:hover { color: var(--text-dark); }
   .nav-tab.active {
-    background: var(--accent-grad);
-    color: #FFFFFF;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(255, 102, 0, 0.28);
+    background: #FFFFFF;
+    color: var(--text-dark);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
   }
 
   .header-right {
@@ -222,37 +225,39 @@
     flex-shrink: 0;
   }
   .btn-raffle-top {
-    background: rgba(255, 102, 0, 0.10);
-    color: var(--accent-dark);
-    border: 1px solid var(--crystal-border);
+    background: #FFFFFF;
+    color: var(--text-dark);
+    border: 1px solid var(--crystal-border-strong);
     padding: 8px 13px;
     border-radius: 999px;
     font-family: inherit;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 6px;
   }
+  .btn-raffle-top i { color: var(--accent); }
+
   .btn-cart-top {
-    background: var(--accent-grad);
+    background: var(--text-dark);
     color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid var(--text-dark);
     padding: 8px 14px;
     border-radius: 999px;
     font-family: inherit;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 6px 16px rgba(255, 102, 0, 0.28);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
   }
   .cart-pill-num {
-    background: #FFFFFF;
-    color: var(--accent);
+    background: var(--accent);
+    color: #FFFFFF;
     font-size: 11px;
     font-weight: 800;
     min-width: 20px;
@@ -267,14 +272,18 @@
   .mobile-menu-bar {
     display: none;
     width: 100%;
-    background: rgba(255, 250, 246, 0.92);
-    border-top: 1px solid rgba(255, 102, 0, 0.14);
+    background: rgba(255, 255, 255, 0.94);
+    border-top: 1px solid var(--crystal-border);
     padding: 7px 12px;
     gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
   }
   .mobile-menu-bar::-webkit-scrollbar { display: none; }
+  .mobile-menu-bar .nav-tab.active {
+    background: var(--text-dark);
+    color: #FFFFFF;
+  }
 
   @media (max-width: 920px) {
     .web-nav { display: none; }
@@ -302,29 +311,28 @@
     to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
 
-  /* ================= NOTIFICACIÓN APPLE CRISTAL NARANJA (BONO PRIMEROS 10) ================= */
+  /* ================= NOTIFICACIÓN ESTILO APPLE iOS (LIMPIA CON DETALLE SUTIL) ================= */
   .apple-bonus-banner {
-    background: linear-gradient(135deg, rgba(255, 102, 0, 0.15) 0%, rgba(255, 150, 82, 0.08) 100%);
+    background: #FFFFFF;
     border: 1px solid var(--crystal-border-strong);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 20px -6px rgba(255, 102, 0, 0.18);
-    border-radius: 18px;
-    padding: 11px 14px;
+    box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.06);
+    border-radius: 16px;
+    padding: 11px 13px;
     display: flex;
     align-items: center;
     gap: 11px;
   }
   .abb-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    background: var(--accent-grad);
-    color: #FFFFFF;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 15px;
+    font-size: 14px;
     flex-shrink: 0;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 4px 10px rgba(255, 102, 0, 0.28);
   }
   .abb-body { min-width: 0; flex: 1; }
   .abb-tag {
@@ -332,17 +340,17 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--accent-dark);
+    color: var(--accent);
     display: block;
     margin-bottom: 1px;
   }
   .abb-text {
-    font-size: 12.5px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 600;
     color: var(--text-dark);
     line-height: 1.35;
   }
-  .abb-text b { color: var(--accent-dark); font-weight: 800; }
+  .abb-text b { color: var(--text-dark); font-weight: 800; }
 
   /* ================= 1. INICIO ================= */
   .hero-bento {
@@ -367,22 +375,22 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(255, 102, 0, 0.11);
-    border: 1px solid var(--crystal-border);
-    color: var(--accent-dark);
+    background: #FFFFFF;
+    border: 1px solid var(--crystal-border-strong);
+    color: var(--text-dark);
     font-size: 11.5px;
-    font-weight: 800;
+    font-weight: 700;
     padding: 5px 12px;
     border-radius: 999px;
     width: fit-content;
     margin-bottom: 12px;
   }
   .pulse-ring {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.22);
+    background: #16A34A;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
     flex-shrink: 0;
   }
 
@@ -393,31 +401,31 @@
     color: var(--text-dark);
     margin-bottom: 8px;
   }
-  .hero-headline span { color: var(--accent); }
   .hero-lead {
     font-size: 13.5px;
-    font-weight: 600;
-    line-height: 1.45;
+    font-weight: 500;
+    line-height: 1.48;
     color: var(--text-muted);
   }
-  .hero-lead b { color: var(--text-dark); font-weight: 800; }
+  .hero-lead b { color: var(--text-dark); font-weight: 700; }
 
   .hero-search-bar {
     background: #FFFFFF;
-    border: 1.5px solid var(--crystal-border);
-    border-radius: 15px;
+    border: 1px solid var(--crystal-border-strong);
+    border-radius: 14px;
     padding: 5px 8px 5px 14px;
     display: flex;
     align-items: center;
     gap: 9px;
     width: 100%;
-    box-shadow: 0 4px 14px rgba(255, 102, 0, 0.08);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
   .hero-search-bar:focus-within {
-    border-color: var(--accent);
-    box-shadow: 0 6px 20px rgba(255, 102, 0, 0.16);
+    border-color: var(--text-dark);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
   }
-  .hero-search-bar i.fa-magnifying-glass { color: var(--accent); font-size: 15px; flex-shrink: 0; }
+  .hero-search-bar i.fa-magnifying-glass { color: var(--text-muted); font-size: 14px; flex-shrink: 0; }
   .hero-search-bar input {
     border: none;
     background: transparent;
@@ -439,11 +447,8 @@
   }
   .quick-results-box.visible { display: block; }
 
-  /* Tarjeta Derecha: DINÁMICA ACTIVA CRISTAL NARANJA */
+  /* Tarjeta Derecha: DINÁMICA ACTIVA NEUTRA CRYSTAL */
   .live-raffle-card {
-    background: linear-gradient(145deg, rgba(255, 102, 0, 0.13) 0%, rgba(255, 155, 85, 0.05) 60%, #FFFFFF 100%);
-    border: 1px solid var(--crystal-border-strong);
-    box-shadow: var(--crystal-shadow);
     border-radius: var(--radius-xl);
     padding: 22px;
     display: flex;
@@ -460,13 +465,14 @@
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--accent-dark);
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
   }
+  .lrc-kicker i { color: var(--accent); }
   .lrc-badge {
     background: #FFFFFF;
-    border: 1px solid var(--crystal-border);
-    color: var(--accent-dark);
+    border: 1px solid var(--crystal-border-strong);
+    color: var(--text-dark);
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 11px;
@@ -481,22 +487,22 @@
   }
   .lrc-rule {
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-muted);
     margin-top: 3px;
   }
-  .lrc-rule b { color: var(--text-dark); }
+  .lrc-rule b { color: var(--text-dark); font-weight: 700; }
   .lrc-progress-track {
     width: 100%;
-    height: 8px;
-    background: rgba(255, 102, 0, 0.15);
+    height: 6px;
+    background: #E2E8F0;
     border-radius: 999px;
     overflow: hidden;
     margin-top: 8px;
   }
   .lrc-progress-fill {
     height: 100%;
-    background: var(--accent-grad);
+    background: var(--accent);
     border-radius: 999px;
     width: 0%;
     transition: width 0.5s var(--spring);
@@ -507,52 +513,53 @@
     gap: 8px;
   }
 
-  /* Botones Apple Orange Crystal */
-  .btn-orange {
-    background: var(--accent-grad);
+  /* Botones Sobrios Tipo Apple (Grafito + Cristal Blanco) */
+  .btn-primary {
+    background: var(--text-dark);
     color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.38);
+    border: 1px solid var(--text-dark);
     padding: 11px 16px;
-    border-radius: 14px;
+    border-radius: 13px;
     font-family: inherit;
     font-size: 12.5px;
-    font-weight: 800;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    transition: transform 0.18s var(--spring);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.48), 0 8px 18px -4px rgba(255, 102, 0, 0.34);
-    white-space: nowrap;
-  }
-  .btn-orange:hover { transform: translateY(-1px); }
-  .btn-orange:active { transform: scale(0.97); }
-
-  .btn-crystal-light {
-    background: rgba(255, 102, 0, 0.10);
-    color: var(--accent-dark);
-    border: 1px solid var(--crystal-border);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    padding: 11px 16px;
-    border-radius: 14px;
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 7px;
     transition: transform 0.18s var(--spring), background 0.18s;
+    box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.22);
     white-space: nowrap;
   }
+  .btn-primary:hover { background: #1F2937; transform: translateY(-1px); }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .btn-crystal-light {
+    background: #FFFFFF;
+    color: var(--text-dark);
+    border: 1px solid var(--crystal-border-strong);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    padding: 11px 16px;
+    border-radius: 13px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: transform 0.18s var(--spring), border-color 0.18s;
+    white-space: nowrap;
+  }
+  .btn-crystal-light i { color: var(--accent); }
   .btn-crystal-light:hover {
-    background: rgba(255, 102, 0, 0.16);
+    border-color: var(--text-dark);
     transform: translateY(-1px);
   }
 
-  /* ================= 2 PORTALES CRISTAL NARANJA ================= */
+  /* ================= 2 PORTALES LIMPIOS ================= */
   .showcase-portals {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -570,11 +577,12 @@
     gap: 14px;
     cursor: pointer;
     min-width: 0;
-    transition: transform 0.24s var(--spring), box-shadow 0.24s;
+    transition: transform 0.24s var(--spring), box-shadow 0.24s, border-color 0.24s;
   }
   .portal-showcase-card:hover {
     transform: translateY(-3px);
     box-shadow: var(--crystal-shadow-hover);
+    border-color: var(--crystal-border-strong);
   }
 
   .psc-info {
@@ -588,16 +596,18 @@
     font-size: 10px;
     font-weight: 800;
     text-transform: uppercase;
+    letter-spacing: 0.04em;
     padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(255, 102, 0, 0.13);
-    border: 1px solid rgba(255, 102, 0, 0.22);
-    color: var(--accent-dark);
+    background: #FFFFFF;
+    border: 1px solid var(--crystal-border-strong);
+    color: var(--text-muted);
     margin-bottom: 7px;
     display: inline-flex;
     align-items: center;
     gap: 5px;
   }
+  .psc-badge i { color: var(--accent); }
   .psc-title {
     font-size: clamp(19px, 2.2vw, 23px);
     font-weight: 900;
@@ -607,7 +617,7 @@
   }
   .psc-desc {
     font-size: 12.5px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-muted);
     margin-bottom: 11px;
   }
@@ -617,8 +627,10 @@
     gap: 6px;
     font-size: 12px;
     font-weight: 800;
-    color: var(--accent);
+    color: var(--text-dark);
   }
+  .psc-cta i { color: var(--accent); transition: transform 0.2s; }
+  .portal-showcase-card:hover .psc-cta i { transform: translateX(3px); }
 
   .psc-media {
     width: 104px;
@@ -658,9 +670,10 @@
     color: var(--text-dark);
     margin-bottom: 2px;
   }
+  .bcb-copy strong i { color: var(--accent); margin-right: 4px; }
   .bcb-copy span {
     font-size: 12.5px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-muted);
   }
 
@@ -676,16 +689,17 @@
     gap: 12px;
   }
   .cat-top-box h1 { font-size: clamp(20px, 2.8vw, 26px); font-weight: 900; }
-  .cat-top-box p { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-top: 2px; max-width: 640px; }
+  .cat-top-box p { font-size: 13px; font-weight: 500; color: var(--text-muted); margin-top: 2px; max-width: 640px; }
+  .cat-top-box p b { color: var(--text-dark); font-weight: 700; }
 
   .filter-bar {
     position: sticky;
     top: 59px;
     z-index: 800;
     background: rgba(255, 255, 255, 0.90);
-    backdrop-filter: blur(14px) saturate(160%);
-    -webkit-backdrop-filter: blur(14px) saturate(160%);
-    border-bottom: 1px solid rgba(255, 102, 0, 0.14);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border-bottom: 1px solid var(--crystal-border);
     padding: 9px 0 11px;
     margin-bottom: 14px;
     display: flex;
@@ -705,51 +719,53 @@
   }
   .chips-row::-webkit-scrollbar { display: none; }
   .chip-btn {
-    background: rgba(255, 102, 0, 0.08);
-    border: 1px solid var(--crystal-border);
-    color: var(--accent-dark);
+    background: #FFFFFF;
+    border: 1px solid var(--crystal-border-strong);
+    color: var(--text-muted);
     padding: 7px 13px;
     border-radius: 999px;
     font-family: inherit;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    transition: 0.18s;
   }
   .chip-btn span {
-    background: rgba(255, 255, 255, 0.85);
+    background: var(--bg-control);
+    color: var(--text-muted);
     padding: 1px 7px;
     border-radius: 999px;
     font-size: 10.5px;
     font-weight: 800;
   }
   .chip-btn.active {
-    background: var(--accent-grad);
-    border-color: rgba(255, 255, 255, 0.4);
+    background: var(--text-dark);
+    border-color: var(--text-dark);
     color: #FFFFFF;
-    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.25);
   }
   .chip-btn.active span {
-    background: rgba(255, 255, 255, 0.24);
+    background: var(--accent);
     color: #FFFFFF;
   }
 
   .search-pill {
     display: flex;
     align-items: center;
-    background: #FFFFFF;
-    border: 1.5px solid var(--crystal-border);
+    background: var(--bg-pearl);
+    border: 1px solid var(--crystal-border-strong);
     border-radius: 999px;
     padding: 8px 14px;
     width: 100%;
     max-width: 320px;
+    transition: background 0.2s, border-color 0.2s;
   }
-  .search-pill:focus-within { border-color: var(--accent); box-shadow: 0 4px 14px rgba(255, 102, 0, 0.12); }
-  .search-pill i { color: var(--accent); font-size: 13px; margin-right: 8px; flex-shrink: 0; }
+  .search-pill:focus-within { background: #FFFFFF; border-color: var(--text-dark); }
+  .search-pill i { color: var(--text-muted); font-size: 13px; margin-right: 8px; flex-shrink: 0; }
   .search-pill input {
     border: none;
     background: transparent;
@@ -767,8 +783,8 @@
     height: 21px;
     border-radius: 50%;
     border: none;
-    background: rgba(255, 102, 0, 0.12);
-    color: var(--accent-dark);
+    background: #E2E8F0;
+    color: var(--text-dark);
     cursor: pointer;
     align-items: center;
     justify-content: center;
@@ -784,32 +800,35 @@
     width: 100%;
   }
 
-  /* Tarjeta optimizada con content-visibility para scroll de 120 FPS */
   .prod-card {
-    background: var(--crystal-card);
+    background: #FFFFFF;
     border: 1px solid var(--crystal-border);
-    box-shadow: var(--crystal-shadow);
-    border-radius: 20px;
+    box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.05);
+    border-radius: 18px;
     padding: 10px;
     display: flex;
     flex-direction: column;
     min-width: 0;
     content-visibility: auto;
     contain-intrinsic-size: 290px;
-    transition: transform 0.2s var(--spring);
+    transition: transform 0.2s var(--spring), border-color 0.2s, box-shadow 0.2s;
   }
-  .prod-card:hover { transform: translateY(-2px); }
+  .prod-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--crystal-border-strong);
+    box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.09);
+  }
 
   .prod-photo {
     width: 100%;
     aspect-ratio: 1 / 1;
-    background: #FFFFFF;
-    border-radius: 14px;
+    background: var(--bg-pearl);
+    border-radius: 13px;
     overflow: hidden;
     position: relative;
     margin-bottom: 9px;
     cursor: pointer;
-    border: 1px solid rgba(255, 102, 0, 0.14);
+    border: 1px solid rgba(15, 23, 42, 0.04);
   }
   .prod-photo img {
     width: 100%;
@@ -821,8 +840,8 @@
     position: absolute;
     bottom: 7px;
     right: 7px;
-    background: rgba(255, 248, 242, 0.92);
-    color: var(--accent-dark);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--text-dark);
     border: 1px solid var(--crystal-border);
     font-size: 9.5px;
     font-weight: 800;
@@ -838,7 +857,7 @@
     justify-content: center;
   }
   .agotado-layer span {
-    background: var(--accent-dark);
+    background: var(--text-dark);
     color: #FFFFFF;
     font-size: 10px;
     font-weight: 800;
@@ -867,7 +886,12 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .prod-state { font-size: 11.5px; color: var(--accent); font-weight: 800; margin-bottom: 9px; }
+  .prod-state {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 9px;
+  }
 
   .prod-btns {
     margin-top: auto;
@@ -878,47 +902,49 @@
     flex: 1;
     min-width: 0;
     min-height: 37px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    background: var(--accent-grad);
+    border-radius: 11px;
+    border: 1px solid var(--text-dark);
+    background: var(--text-dark);
     color: #FFFFFF;
     font-family: inherit;
     font-size: 11.5px;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 10px rgba(255, 102, 0, 0.20);
+    transition: background 0.18s;
   }
+  .btn-ask-wa:hover:not(:disabled) { background: #1F2937; }
   .btn-ask-wa:disabled {
-    background: rgba(255, 102, 0, 0.08);
-    border-color: var(--crystal-border);
-    box-shadow: none;
+    background: var(--bg-control);
+    border-color: transparent;
     color: var(--text-muted);
     cursor: not-allowed;
   }
   .btn-plus-cart {
     width: 37px;
     min-height: 37px;
-    border-radius: 12px;
-    border: 1px solid var(--crystal-border);
-    background: rgba(255, 102, 0, 0.09);
-    color: var(--accent-dark);
+    border-radius: 11px;
+    border: 1px solid var(--crystal-border-strong);
+    background: #FFFFFF;
+    color: var(--text-dark);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    transition: 0.18s;
   }
+  .btn-plus-cart:hover { border-color: var(--text-dark); }
   .btn-plus-cart.added {
-    background: var(--text-dark);
-    border-color: var(--text-dark);
+    background: var(--accent);
+    border-color: var(--accent);
     color: #FFFFFF;
   }
 
-  /* ================= 4. DINÁMICAS (30 PUESTOS CRISTAL NARANJA) ================= */
+  /* ================= 4. DINÁMICAS (30 PUESTOS LIMPIOS) ================= */
   .sorteo-bar {
     display: flex;
     flex-wrap: wrap;
@@ -929,8 +955,8 @@
   }
   .sorteo-switch {
     display: inline-flex;
-    background: rgba(255, 102, 0, 0.08);
-    border: 1px solid var(--crystal-border);
+    background: var(--bg-control);
+    border: 1px solid rgba(15, 23, 42, 0.05);
     padding: 4px;
     border-radius: 999px;
     gap: 4px;
@@ -942,21 +968,22 @@
     border-radius: 999px;
     font-family: inherit;
     font-size: 12.5px;
-    font-weight: 800;
-    color: var(--accent-dark);
+    font-weight: 700;
+    color: var(--text-muted);
     cursor: pointer;
   }
   .sw-btn.active {
-    background: var(--accent-grad);
-    color: #FFFFFF;
-    box-shadow: 0 3px 10px rgba(255, 102, 0, 0.25);
+    background: #FFFFFF;
+    color: var(--text-dark);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
   }
 
   .lucky-box {
     display: none;
-    background: var(--crystal-strong);
-    border: 1.5px solid var(--accent);
-    border-radius: 18px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--accent-border);
+    box-shadow: var(--crystal-shadow);
+    border-radius: 16px;
     padding: 12px 15px;
     margin-bottom: 14px;
     align-items: center;
@@ -985,7 +1012,7 @@
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    border-radius: 16px;
+    border-radius: 15px;
     margin-bottom: 12px;
     border: 1px solid var(--crystal-border);
     flex-shrink: 0;
@@ -994,7 +1021,7 @@
     font-family: 'Montserrat', sans-serif;
     font-size: 25px;
     font-weight: 900;
-    color: var(--accent);
+    color: var(--text-dark);
     margin: 4px 0;
   }
 
@@ -1006,10 +1033,9 @@
   }
 
   .puesto-tile {
-    background: linear-gradient(145deg, #FFFFFF 0%, rgba(255, 102, 0, 0.08) 100%);
-    border: 1px solid var(--crystal-border);
-    box-shadow: inset 0 1px 0 #FFFFFF;
-    border-radius: 13px;
+    background: #FFFFFF;
+    border: 1px solid var(--crystal-border-strong);
+    border-radius: 12px;
     padding: 8px 3px;
     text-align: center;
     cursor: pointer;
@@ -1019,25 +1045,24 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    transition: transform 0.16s var(--spring);
+    transition: transform 0.16s var(--spring), border-color 0.16s;
   }
   .puesto-tile:hover {
-    border-color: var(--accent);
-    background: rgba(255, 102, 0, 0.14);
+    border-color: var(--text-dark);
     transform: translateY(-2px);
   }
   .puesto-tile.lucky-pick {
-    background: rgba(255, 102, 0, 0.18);
+    background: #FFFFFF;
     border: 2px solid var(--accent);
-    box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.20);
-    transform: scale(1.05);
+    box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.12);
+    transform: scale(1.04);
   }
   .pt-lbl { font-size: 7.5px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); line-height: 1.1; }
-  .pt-id { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 800; margin: 2px 0; line-height: 1.1; }
+  .pt-id { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 800; margin: 2px 0; line-height: 1.1; color: var(--text-dark); }
   .pt-nums {
     font-size: 8.5px;
-    font-weight: 800;
-    color: var(--accent-dark);
+    font-weight: 700;
+    color: var(--green-ok);
     line-height: 1.15;
     max-width: 100%;
     white-space: nowrap;
@@ -1045,16 +1070,18 @@
   }
 
   .puesto-tile.pendiente {
-    border: 1.5px dashed var(--accent);
-    background: rgba(255, 102, 0, 0.13);
+    border: 1.5px dashed var(--accent-border);
+    background: rgba(234, 88, 12, 0.03);
   }
+  .puesto-tile.pendiente .pt-nums { color: var(--accent); }
+
   .puesto-tile.ocupado {
-    background: #FFF9F5;
-    border-color: rgba(255, 102, 0, 0.10);
-    opacity: 0.48;
+    background: var(--bg-pearl);
+    border-color: rgba(15, 23, 42, 0.05);
+    opacity: 0.55;
     cursor: not-allowed;
   }
-  .puesto-tile.ocupado:hover { transform: none; }
+  .puesto-tile.ocupado:hover { transform: none; border-color: rgba(15, 23, 42, 0.05); }
   .puesto-tile.ocupado .pt-id { text-decoration: line-through; color: var(--text-muted); }
   .puesto-tile.ocupado .pt-nums { color: var(--text-muted); }
 
@@ -1068,16 +1095,16 @@
     border-radius: var(--radius-xl);
     padding: 22px;
   }
-  .info-box h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 10px; color: var(--accent-dark); }
+  .info-box h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 10px; color: var(--text-dark); }
   .info-box ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-muted); line-height: 1.48; }
   .info-box b { color: var(--text-dark); }
 
-  /* ================= CARRITO Y MODALES CRISTAL NARANJA ================= */
+  /* ================= CARRITO Y MODALES APPLE CRYSTAL ================= */
   .overlay-bg {
     position: fixed;
     inset: 0;
     z-index: 10500;
-    background: rgba(17, 24, 39, 0.25);
+    background: rgba(15, 23, 42, 0.28);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     opacity: 0;
@@ -1092,15 +1119,15 @@
     width: 100%;
     max-width: 410px;
     height: 100%;
-    background: rgba(255, 250, 246, 0.94);
-    backdrop-filter: blur(22px) saturate(180%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
     border-left: 1px solid var(--crystal-border);
     display: flex;
     flex-direction: column;
     transform: translate3d(100%, 0, 0);
     transition: transform 0.28s var(--spring);
-    box-shadow: -14px 0 40px rgba(255, 102, 0, 0.14);
+    box-shadow: -14px 0 40px rgba(15, 23, 42, 0.12);
   }
   .overlay-bg.active .cart-panel { transform: translate3d(0, 0, 0); }
 
@@ -1116,34 +1143,34 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #FFFFFF;
+    background: var(--bg-pearl);
     border: 1px solid var(--crystal-border);
-    border-radius: 15px;
+    border-radius: 14px;
     padding: 9px;
   }
-  .cp-item img { width: 52px; height: 52px; border-radius: 11px; object-fit: cover; background: #FFF; flex-shrink: 0; }
+  .cp-item img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: #FFF; flex-shrink: 0; }
   .cp-qty {
     display: flex;
     align-items: center;
     gap: 6px;
-    background: rgba(255, 102, 0, 0.08);
-    border: 1px solid var(--crystal-border);
+    background: #FFFFFF;
+    border: 1px solid var(--crystal-border-strong);
     border-radius: 999px;
     padding: 3px 8px;
   }
-  .cp-qty button { border: none; background: none; font-weight: 800; color: var(--accent-dark); cursor: pointer; width: 18px; }
+  .cp-qty button { border: none; background: none; font-weight: 800; color: var(--text-dark); cursor: pointer; width: 18px; }
 
   .del-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
   .del-opt {
     background: #FFFFFF;
-    border: 1.5px solid var(--crystal-border);
-    border-radius: 13px;
+    border: 1.5px solid var(--crystal-border-strong);
+    border-radius: 12px;
     padding: 10px 8px;
     font-family: inherit;
     cursor: pointer;
     text-align: center;
   }
-  .del-opt.selected { border-color: var(--accent); background: rgba(255, 102, 0, 0.12); }
+  .del-opt.selected { border-color: var(--text-dark); background: var(--bg-pearl); }
   .del-opt strong { display: block; font-size: 12px; }
   .del-opt small { font-size: 10.5px; color: var(--text-muted); }
 
@@ -1151,10 +1178,9 @@
   .btn-wa-send {
     width: 100%;
     padding: 14px;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    background: var(--accent-grad);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 20px rgba(255, 102, 0, 0.28);
+    border-radius: 13px;
+    border: none;
+    background: var(--text-dark);
     color: #FFFFFF;
     font-family: inherit;
     font-size: 13px;
@@ -1165,36 +1191,37 @@
     justify-content: center;
     gap: 8px;
   }
+  .btn-wa-send i { color: #22C55E; }
 
   .float-cart-btn {
     position: fixed;
     right: 16px;
     bottom: calc(18px + env(safe-area-inset-bottom));
     z-index: 920;
-    background: var(--accent-grad);
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: var(--text-dark);
     color: #FFFFFF;
     padding: 12px 18px;
     border-radius: 999px;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 12px 28px rgba(255, 102, 0, 0.36);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
     display: flex;
     align-items: center;
     gap: 9px;
     font-size: 12.5px;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
     transform: translate3d(0, 120px, 0);
     opacity: 0;
     pointer-events: none;
     transition: transform 0.26s var(--spring), opacity 0.26s;
   }
+  .float-cart-btn i { color: var(--accent); }
   .float-cart-btn.visible { transform: translate3d(0, 0, 0); opacity: 1; pointer-events: auto; }
 
   .modal-center {
     position: fixed;
     inset: 0;
     z-index: 10800;
-    background: rgba(17, 24, 39, 0.30);
+    background: rgba(15, 23, 42, 0.36);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     display: flex;
@@ -1207,7 +1234,7 @@
   }
   .modal-center.active { opacity: 1; pointer-events: auto; }
   .sheet-box {
-    background: rgba(255, 250, 246, 0.95);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(24px) saturate(180%);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
     border: 1px solid var(--crystal-border-strong);
@@ -1216,7 +1243,7 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 24px 60px rgba(255, 102, 0, 0.18);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
   }
   .zoom-w { max-width: 440px; max-height: 90dvh; padding: 15px; gap: 10px; }
 
@@ -1225,8 +1252,8 @@
     height: 34px;
     border-radius: 50%;
     border: 1px solid var(--crystal-border);
-    background: rgba(255, 102, 0, 0.10);
-    color: var(--accent-dark);
+    background: var(--bg-control);
+    color: var(--text-dark);
     cursor: pointer;
     flex-shrink: 0;
   }
@@ -1235,7 +1262,7 @@
     width: 100%;
     aspect-ratio: 1 / 1;
     max-height: 50dvh;
-    background: #FFFFFF;
+    background: var(--bg-pearl);
     border: 1px solid var(--crystal-border);
     border-radius: 16px;
     overflow: hidden;
@@ -1250,14 +1277,14 @@
 
   .skel-box {
     aspect-ratio: 1 / 1;
-    background: rgba(255, 102, 0, 0.06);
-    border: 1px solid rgba(255, 102, 0, 0.14);
+    background: var(--bg-pearl);
+    border: 1px solid var(--crystal-border);
     border-radius: 18px;
   }
 
   .empty-state {
     grid-column: 1 / -1;
-    background: var(--crystal-card);
+    background: var(--bg-pearl);
     border: 1px solid var(--crystal-border);
     border-radius: 18px;
     padding: 24px 16px;
@@ -1278,14 +1305,13 @@
     bottom: 24px;
     transform: translate3d(-50%, 80px, 0);
     z-index: 13000;
-    background: var(--accent-grad);
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    box-shadow: 0 10px 24px rgba(255, 102, 0, 0.32);
+    background: var(--text-dark);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
     color: #FFFFFF;
     padding: 10px 18px;
     border-radius: 999px;
     font-size: 12.5px;
-    font-weight: 800;
+    font-weight: 700;
     opacity: 0;
     transition: transform 0.24s var(--spring), opacity 0.24s;
     pointer-events: none;
@@ -1294,7 +1320,7 @@
   .toast-pill.show { transform: translate3d(-50%, 0, 0); opacity: 1; }
 
   .site-footer {
-    background: #FFFFFF;
+    background: var(--bg-pearl);
     border-top: 1px solid var(--crystal-border);
     padding: 24px 18px;
   }
@@ -1311,15 +1337,16 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(255, 102, 0, 0.08);
-    border: 1px solid var(--crystal-border);
+    background: #FFFFFF;
+    border: 1px solid var(--crystal-border-strong);
     padding: 9px 14px;
     border-radius: 999px;
     text-decoration: none;
-    color: var(--accent-dark);
+    color: var(--text-dark);
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
   }
+  .social-pill i.fa-whatsapp { color: #16A34A; }
 
   .scroll-sentinel {
     grid-column: 1 / -1;
@@ -1374,7 +1401,7 @@
     .psc-title { font-size: 18px; }
     .psc-media { width: 88px; height: 88px; border-radius: 16px; }
 
-    .bodega-compact-bar .btn-orange { width: 100%; padding: 12px; }
+    .bodega-compact-bar .btn-primary { width: 100%; padding: 12px; }
 
     .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .prod-card { padding: 8px; border-radius: 16px; contain-intrinsic-size: 250px; }
@@ -1414,26 +1441,25 @@
 </head>
 <body>
 
-<!-- preload="none" evita frenar la carga inicial de imágenes -->
 <audio id="bgMusic" loop preload="none"></audio>
 
 <div class="toast-pill" id="toastMsg">Agregado al carrito</div>
 
-<!-- CINTA SUPERIOR -->
+<!-- CINTA SUPERIOR NEUTRA -->
 <div class="top-marquee">
   <div class="marquee-track">
-    <span>Medellín hoy hasta las <b>10:00 p. m.</b></span>
-    <span>Oro Laminado 18k · <b>5 años de garantía</b></span>
-    <span>Perfumería <b>100 % Original</b></span>
-    <span>Envíos nacionales por <b>Interrapidísimo</b></span>
-    <span>Medellín hoy hasta las <b>10:00 p. m.</b></span>
-    <span>Oro Laminado 18k · <b>5 años de garantía</b></span>
-    <span>Perfumería <b>100 % Original</b></span>
-    <span>Envíos nacionales por <b>Interrapidísimo</b></span>
+    <span><i class="fa-solid fa-circle"></i>Medellín hoy hasta las <b>10:00 p. m.</b></span>
+    <span><i class="fa-solid fa-circle"></i>Oro Laminado 18k · <b>5 años de garantía</b></span>
+    <span><i class="fa-solid fa-circle"></i>Perfumería <b>100 % Original</b></span>
+    <span><i class="fa-solid fa-circle"></i>Envíos nacionales por <b>Interrapidísimo</b></span>
+    <span><i class="fa-solid fa-circle"></i>Medellín hoy hasta las <b>10:00 p. m.</b></span>
+    <span><i class="fa-solid fa-circle"></i>Oro Laminado 18k · <b>5 años de garantía</b></span>
+    <span><i class="fa-solid fa-circle"></i>Perfumería <b>100 % Original</b></span>
+    <span><i class="fa-solid fa-circle"></i>Envíos nacionales por <b>Interrapidísimo</b></span>
   </div>
 </div>
 
-<!-- HEADER CRISTAL NARANJA -->
+<!-- HEADER CRISTAL BLANCO -->
 <header class="site-header">
   <div class="header-row">
     <div class="brand-wrap">
@@ -1485,13 +1511,13 @@
   <section id="view-home" class="view-section active">
 
     <div class="hero-bento">
-      <div class="hero-main-card orange-crystal">
+      <div class="hero-main-card apple-crystal">
         <div>
           <div class="live-visitors-pill">
             <span class="pulse-ring"></span>
             <span><b id="activePeopleCount">192</b> personas activas</span>
           </div>
-          <h1 class="hero-headline">Oro Laminado 18k & <span>Perfumería Original.</span></h1>
+          <h1 class="hero-headline">Oro Laminado 18k & Perfumería Original.</h1>
           <p class="hero-lead">
             <b>5 años de garantía</b> en joyería · Domicilios hoy en Medellín hasta las <b>10:00 p. m.</b> y envíos nacionales.
           </p>
@@ -1505,7 +1531,7 @@
       </div>
 
       <!-- Tarjeta Dinámica Activa + Notificación Bono Primeros 10 -->
-      <div class="live-raffle-card">
+      <div class="live-raffle-card apple-crystal">
         <div>
           <div class="lrc-kicker">
             <span><i class="fa-solid fa-bolt"></i> DINÁMICA ACTIVA</span>
@@ -1513,7 +1539,7 @@
           </div>
           <h2 class="lrc-title" id="hlrTitle">Sorteo Oficial · 30 Puestos</h2>
           <p class="lrc-rule">
-            Juega cuando se venda la <b>totalidad de los números</b> · 3 números por puesto (30 personas).
+            Juega cuando se venda la <b>totalidad de los números</b> · 3 números por puesto (<b>3 posibilidades de ganar</b>, solo 30 personas).
           </p>
           <div class="lrc-progress-track"><div class="lrc-progress-fill" id="hlrFill"></div></div>
         </div>
@@ -1521,7 +1547,7 @@
         <div class="apple-bonus-banner">
           <div class="abb-icon"><i class="fa-solid fa-gift"></i></div>
           <div class="abb-body">
-            <span class="abb-tag">Notificación · Bono Primeros 10</span>
+            <span class="abb-tag">Bono Primeros 10</span>
             <p class="abb-text">Si eres uno de los <b>10 primeros en comprar</b> te regalamos un número, ¡así que tienes <b>4 posibilidades de ganar</b>!</p>
           </div>
         </div>
@@ -1530,7 +1556,7 @@
           <button type="button" class="btn-crystal-light" onclick="goLuckyFromHome()">
             <i class="fa-solid fa-dice"></i> Al azar
           </button>
-          <button type="button" class="btn-orange" onclick="switchView('sorteos')">
+          <button type="button" class="btn-primary" onclick="switchView('sorteos')">
             Ver puestos <i class="fa-solid fa-arrow-right"></i>
           </button>
         </div>
@@ -1538,17 +1564,17 @@
     </div>
 
     <!-- Resultados rápidos si usan el buscador -->
-    <div class="quick-results-box orange-crystal" id="homeSearchResultsBox">
+    <div class="quick-results-box apple-crystal" id="homeSearchResultsBox">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <strong style="font-size:13.5px;">Resultados en stock:</strong>
-        <span id="homeSearchCount" style="font-size:12px; color:var(--accent); font-weight:800;"></span>
+        <span id="homeSearchCount" style="font-size:12px; color:var(--text-muted); font-weight:800;"></span>
       </div>
       <div class="product-grid" id="grid-home-search"></div>
     </div>
 
     <!-- 2 Portales Principales -->
     <div class="showcase-portals">
-      <div class="portal-showcase-card orange-crystal" onclick="switchView('joyeria')">
+      <div class="portal-showcase-card apple-crystal" onclick="switchView('joyeria')">
         <div class="psc-info">
           <span class="psc-badge"><i class="fa-solid fa-gem"></i> Garantía 5 años</span>
           <h2 class="psc-title">Oro Laminado 18k</h2>
@@ -1560,7 +1586,7 @@
         </div>
       </div>
 
-      <div class="portal-showcase-card orange-crystal" onclick="switchView('perfumes')">
+      <div class="portal-showcase-card apple-crystal" onclick="switchView('perfumes')">
         <div class="psc-info">
           <span class="psc-badge"><i class="fa-solid fa-spray-can-sparkles"></i> 100 % Original</span>
           <h2 class="psc-title">Perfumería</h2>
@@ -1574,13 +1600,13 @@
     </div>
 
     <!-- Bodega (+1.500 perfumes): SIN barra de búsqueda, SOLO botón de WhatsApp -->
-    <div class="bodega-compact-bar orange-crystal">
+    <div class="bodega-compact-bar apple-crystal">
       <div class="bcb-copy">
-        <strong><i class="fa-solid fa-truck-fast" style="color:var(--accent);"></i> Bodega (+1.500 perfumes)</strong>
+        <strong><i class="fa-solid fa-truck-fast"></i> Bodega (+1.500 perfumes)</strong>
         <span>Precios más económicos cotizando por envío en Interrapidísimo.</span>
       </div>
-      <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, quiero cotizar perfumes de bodega a precio económico con envío por Interrapidísimo:\n- ')">
-        <i class="fa-brands fa-whatsapp" style="font-size:15px;"></i> Cotizar por WhatsApp
+      <button type="button" class="btn-primary" onclick="openWhatsApp('Hola John, quiero cotizar perfumes de bodega a precio económico con envío por Interrapidísimo:\n- ')">
+        <i class="fa-brands fa-whatsapp" style="color:#22C55E; font-size:15px;"></i> Cotizar por WhatsApp
       </button>
     </div>
 
@@ -1588,13 +1614,13 @@
 
   <!-- ================= 2. ORO LAMINADO 18K ================= -->
   <section id="view-joyeria" class="view-section">
-    <div class="cat-top-box orange-crystal">
+    <div class="cat-top-box apple-crystal">
       <div>
         <h1>ORO LAMINADO 18K</h1>
         <p><b>5 años de garantía</b> · Domicilios hoy en Medellín hasta las 10:00 p. m. y envíos por Interrapidísimo.</p>
       </div>
-      <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, quiero asesoría para elegir una joya en Oro Laminado 18k.')">
-        <i class="fa-brands fa-whatsapp"></i> Asesoría
+      <button type="button" class="btn-primary" onclick="openWhatsApp('Hola John, quiero asesoría para elegir una joya en Oro Laminado 18k.')">
+        <i class="fa-brands fa-whatsapp" style="color:#22C55E;"></i> Asesoría
       </button>
     </div>
 
@@ -1619,13 +1645,13 @@
 
   <!-- ================= 3. PERFUMERÍA ================= -->
   <section id="view-perfumes" class="view-section">
-    <div class="cat-top-box orange-crystal">
+    <div class="cat-top-box apple-crystal">
       <div>
         <h1>PERFUMERÍA 100% ORIGINAL</h1>
         <p>Stock para <b>entrega inmediata en Medellín</b> · Precios más bajos bajo pedido por envío Interrapidísimo.</p>
       </div>
-      <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, quiero cotizar mejores precios con envío por Interrapidísimo:\n- ')">
-        <i class="fa-brands fa-whatsapp"></i> Cotizar envío
+      <button type="button" class="btn-primary" onclick="openWhatsApp('Hola John, quiero cotizar mejores precios con envío por Interrapidísimo:\n- ')">
+        <i class="fa-brands fa-whatsapp" style="color:#22C55E;"></i> Cotizar envío
       </button>
     </div>
 
@@ -1637,7 +1663,7 @@
       </div>
 
       <button type="button" class="btn-crystal-light" id="btnAskPerfumeWa" style="display:none;" onclick="preguntarDisponibilidadPerfume()">
-        <i class="fa-brands fa-whatsapp"></i> Consultar en bodega (+1.500)
+        <i class="fa-brands fa-whatsapp" style="color:#16A34A;"></i> Consultar en bodega (+1.500)
       </button>
     </div>
 
@@ -1647,20 +1673,20 @@
 
   <!-- ================= 4. DINÁMICAS (30 PUESTOS + NOTIFICACIÓN BONO 10 PRIMEROS) ================= -->
   <section id="view-sorteos" class="view-section">
-    <div class="cat-top-box orange-crystal">
+    <div class="cat-top-box apple-crystal">
       <div>
         <h1>DINÁMICAS</h1>
         <p>Juega cuando se venda la <b>totalidad de los números</b> · Solo <b>30 personas</b> (3 números por puesto).</p>
       </div>
-      <button type="button" class="btn-orange" onclick="pickRandomFreeSlot()">
-        <i class="fa-solid fa-dice"></i> Puesto a la suerte
+      <button type="button" class="btn-primary" onclick="pickRandomFreeSlot()">
+        <i class="fa-solid fa-dice" style="color:var(--accent);"></i> Puesto a la suerte
       </button>
     </div>
 
     <div class="apple-bonus-banner" style="margin-bottom: 14px;">
       <div class="abb-icon"><i class="fa-solid fa-gift"></i></div>
       <div class="abb-body">
-        <span class="abb-tag">Notificación · Bono Primeros 10</span>
+        <span class="abb-tag">Bono Primeros 10</span>
         <p class="abb-text">Si eres uno de los <b>10 primeros en comprar</b> te regalamos un número, ¡así que tienes <b>4 posibilidades de ganar</b>!</p>
       </div>
     </div>
@@ -1676,8 +1702,8 @@
       <div id="luckyResultText" style="font-size:13px; font-weight:700;"></div>
       <div style="display:flex; gap:8px;">
         <button type="button" class="btn-crystal-light" style="padding:8px 12px;" onclick="pickRandomFreeSlot()">Otro</button>
-        <button type="button" class="btn-orange" style="padding:8px 14px;" id="luckyReserveBtn">
-          <i class="fa-brands fa-whatsapp"></i> Apartar puesto
+        <button type="button" class="btn-primary" style="padding:8px 14px;" id="luckyReserveBtn">
+          <i class="fa-brands fa-whatsapp" style="color:#22C55E;"></i> Apartar puesto
         </button>
       </div>
     </div>
@@ -1688,18 +1714,18 @@
 
   <!-- ================= 5. GARANTÍA Y ENVÍOS ================= -->
   <section id="view-info" class="view-section">
-    <div class="cat-top-box orange-crystal">
+    <div class="cat-top-box apple-crystal">
       <div>
         <h1>GARANTÍA Y ENVÍOS</h1>
         <p>Políticas claras y sin letra pequeña.</p>
       </div>
-      <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, tengo una duda antes de hacer un pedido.')">
-        <i class="fa-brands fa-whatsapp"></i> Hablar con John
+      <button type="button" class="btn-primary" onclick="openWhatsApp('Hola John, tengo una duda antes de hacer un pedido.')">
+        <i class="fa-brands fa-whatsapp" style="color:#22C55E;"></i> Hablar con John
       </button>
     </div>
 
     <div class="info-cards">
-      <div class="info-box orange-crystal">
+      <div class="info-box apple-crystal">
         <h3>Garantía 5 años (Oro 18k)</h3>
         <ul>
           <li><b>Cubre:</b> Cambio de color anormal, defectos de fábrica, broches o caída de circones sin golpes.</li>
@@ -1708,7 +1734,7 @@
         </ul>
       </div>
 
-      <div class="info-box orange-crystal">
+      <div class="info-box apple-crystal">
         <h3>Medellín (Hasta 10 p. m.)</h3>
         <ul>
           <li><b>Perfumería en stock:</b> Domicilio gratis sujeto a disponibilidad.</li>
@@ -1716,7 +1742,7 @@
         </ul>
       </div>
 
-      <div class="info-box orange-crystal">
+      <div class="info-box apple-crystal">
         <h3>Envíos Interrapidísimo</h3>
         <ul>
           <li><b>Mismo día:</b> Pedidos confirmados antes de las <b>6:00 p. m.</b> viajan ese mismo día hábil.</li>
@@ -1734,7 +1760,7 @@
   <span><span id="floatCartCount">0</span> en tu carrito · Ver</span>
 </div>
 
-<!-- CARRITO LATERAL CRISTAL NARANJA -->
+<!-- CARRITO LATERAL CRYSTAL -->
 <div class="overlay-bg" id="cartBackdrop" onclick="if(event.target===this)toggleCartDrawer(false)">
   <div class="cart-panel">
     <div class="cp-head">
@@ -1769,12 +1795,12 @@
   </div>
 </div>
 
-<!-- MODAL ZOOM HD CRISTAL NARANJA -->
+<!-- MODAL ZOOM HD -->
 <div class="modal-center" id="zoomModalOverlay" onclick="closeZoomModal(event)">
   <div class="sheet-box zoom-w" onclick="event.stopPropagation()">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <span style="font-size:11.5px; font-weight:800; color:var(--accent-dark); background:rgba(255,102,0,0.12); padding:5px 11px; border-radius:999px;">
-        <i class="fa-solid fa-magnifying-glass-plus"></i> Pellizca o arrastra la foto
+      <span style="font-size:11.5px; font-weight:700; color:var(--text-muted); background:var(--bg-control); padding:5px 11px; border-radius:999px;">
+        <i class="fa-solid fa-magnifying-glass-plus" style="color:var(--accent);"></i> Pellizca o arrastra la foto
       </span>
       <button type="button" class="close-circle" onclick="closeZoomModal()"><i class="fa-solid fa-xmark"></i></button>
     </div>
@@ -1792,12 +1818,12 @@
 
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
       <strong id="zoomModalTitle" style="font-size:13.5px;"></strong>
-      <span id="zoomModalStatus" style="font-size:11px; font-weight:800; color:var(--accent); white-space:nowrap;"></span>
+      <span id="zoomModalStatus" style="font-size:11px; font-weight:700; color:var(--text-muted); white-space:nowrap;"></span>
     </div>
 
     <div style="display:flex; gap:8px;">
-      <button type="button" class="btn-orange" style="flex:1;" onclick="askFromZoomModal()">
-        <i class="fa-brands fa-whatsapp"></i> Pedir
+      <button type="button" class="btn-primary" style="flex:1;" onclick="askFromZoomModal()">
+        <i class="fa-brands fa-whatsapp" style="color:#22C55E;"></i> Pedir
       </button>
       <button type="button" class="btn-crystal-light" onclick="addZoomItemToCart()">
         <i class="fa-solid fa-plus"></i> Carrito
@@ -1885,7 +1911,7 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
 
     if (viewName === 'sorteos' && typeof confetti === 'function') {
-      confetti({ particleCount: 45, spread: 60, origin: { y: 0.6 }, colors: ['#FF6600', '#FF944D', '#FFFFFF'] });
+      confetti({ particleCount: 45, spread: 60, origin: { y: 0.6 }, colors: ['#111827', '#EA580C', '#E2E8F0'] });
     }
   }
 
@@ -1924,8 +1950,8 @@
       grid.innerHTML = `
         <div class="empty-state">
           <span>"${esc(raw)}" no está en entrega inmediata, pero lo revisamos en las +1.500 referencias de bodega.</span>
-          <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, busco \\'${esc(raw)}\\'. ¿Me lo cotizas?')">
-            <i class="fa-brands fa-whatsapp"></i> Preguntarle a John
+          <button type="button" class="btn-primary" onclick="openWhatsApp('Hola John, busco \\'${esc(raw)}\\'. ¿Me lo cotizas?')">
+            <i class="fa-brands fa-whatsapp" style="color:#22C55E;"></i> Preguntarle a John
           </button>
         </div>`;
       return;
@@ -1939,7 +1965,7 @@
     runHomeQuickSearch();
   }
 
-  // ================= CARRITO INSTANTÁNEO (SIN RE-RENDERIZAR CATÁLOGOS) =================
+  // ================= CARRITO INSTANTÁNEO =================
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem('js_store_cart_v1') || '[]'); } catch (e) {}
   let cartDelivery = 'envio';
@@ -2033,7 +2059,7 @@
         <img src="${esc(item.foto)}" onerror="this.src='${DEF_IMG}'" decoding="async" alt="${esc(item.nombre)}">
         <div style="flex:1; min-width:0;">
           <div style="font-size:12.5px; font-weight:700;">${esc(splitJoyaTitle(item.nombre).title)}</div>
-          <div style="font-size:11px; color:var(--accent); font-weight:700;">${esc(item.estado)}</div>
+          <div style="font-size:11px; color:var(--text-muted); font-weight:700;">${esc(item.estado)}</div>
         </div>
         <div class="cp-qty">
           <button type="button" onclick="stepCartQty(${idx}, -1)">−</button>
@@ -2053,7 +2079,7 @@
     openWhatsApp(`Hola John, quiero hacer este pedido:\n${lines}\n\n${datos}`);
   }
 
-  // ================= MÚSICA AUTO-ACTIVA SIN FRENAR LA CARGA =================
+  // ================= MÚSICA AUTO-ACTIVA DIFERIDA =================
   const MUSIC_START_SEC = 20, MUSIC_SOFT_VOL = 0.16;
   let musicJumped = false, musicPlaying = false, userPausedMusic = false;
   let musicSources = [], musicSourceIdx = 0;
@@ -2136,7 +2162,6 @@
     audio.addEventListener('loadedmetadata', () => jumpToStartSecond(audio));
     audio.addEventListener('canplay', () => jumpToStartSecond(audio));
 
-    // Diferir 600ms para dar prioridad total a las imágenes del inicio
     setTimeout(() => {
       applyNextAudioSource(audio);
       tryForceAutoPlay();
@@ -2175,7 +2200,7 @@
     }
   }
 
-  // ================= CATÁLOGOS VELOCES (CARGA PROGRESIVA EN LOTES) =================
+  // ================= CATÁLOGOS VELOCES =================
   function shuffleItems(arr) {
     const c = [...arr];
     for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
@@ -2273,7 +2298,7 @@
 
     if (!state.list.length) {
       grid.innerHTML = state.tipo === 'perfumes'
-        ? `<div class="empty-state"><span>No está hoy en entrega inmediata, pero pregúntame entre las +1.500 referencias de bodega.</span><button type="button" class="btn-orange" onclick="preguntarDisponibilidadPerfume()"><i class="fa-brands fa-whatsapp"></i> Preguntarle a John</button></div>`
+        ? `<div class="empty-state"><span>No está hoy en entrega inmediata, pero pregúntame entre las +1.500 referencias de bodega.</span><button type="button" class="btn-primary" onclick="preguntarDisponibilidadPerfume()"><i class="fa-brands fa-whatsapp" style="color:#22C55E;"></i> Preguntarle a John</button></div>`
         : `<div class="empty-state">Sin resultados con ese filtro.</div>`;
       state.rendered = 0;
       return;
@@ -2420,7 +2445,7 @@
     document.getElementById('luckyReserveBtn').onclick = () => openWhatsApp(wa);
     document.getElementById('luckyResultBar').classList.add('visible');
     if (typeof confetti === 'function') {
-      confetti({ particleCount: 38, spread: 50, origin: { y: 0.7 }, colors: ['#FF6600', '#FFA94D'] });
+      confetti({ particleCount: 38, spread: 50, origin: { y: 0.7 }, colors: ['#111827', '#EA580C'] });
     }
   }
 
@@ -2477,7 +2502,7 @@
 
     return `
       <div class="sorteo-cols">
-        <div class="prize-panel orange-crystal">
+        <div class="prize-panel apple-crystal">
           <div class="prize-top-flex ${hasImg ? 'has-img' : ''}">
             ${hasImg ? `<img src="${esc(formatImageLink(rawFoto, 700))}" decoding="async" alt="${esc(title)}" onerror="this.style.display='none'">` : ''}
             <div style="min-width:0;">
@@ -2491,11 +2516,11 @@
             Juega cuando se venda la <b style="color:var(--text-dark);">totalidad de los números</b> · 30 puestos (3 números c/u).
           </p>
         </div>
-        <div class="board-panel orange-crystal">
+        <div class="board-panel apple-crystal">
           <div style="margin-bottom:13px;">
             <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:6px;">
-              <span style="color:var(--accent-dark);">Quedan ${total - ocu} de 30 disponibles</span>
-              <span>${pct}% vendido</span>
+              <span style="color:var(--text-dark);">Quedan ${total - ocu} de 30 disponibles</span>
+              <span style="color:var(--text-muted);">${pct}% vendido</span>
             </div>
             <div class="lrc-progress-track" style="margin-top:0;"><div class="lrc-progress-fill" style="width:${pct}%;"></div></div>
           </div>
@@ -2510,7 +2535,6 @@
       </div>`;
   }
 
-  // Caché Instantánea: muestra en 0ms y solo re-renderiza si el Sheet cambió de verdad
   function cargarConCache(key, url, cb) {
     let cached = null;
     try {
@@ -2539,7 +2563,6 @@
       if (el) el.innerHTML = Array.from({ length: 8 }).map(() => '<div class="skel-box"></div>').join('');
     });
 
-    // Observador para carga infinita fluida sin congelar el navegador
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
