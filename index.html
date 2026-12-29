@@ -3,9 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#F4F6FA">
+<meta name="theme-color" content="#FFFFFF">
 <title>John Stiven · Perfumería Original & Oro Laminado 18k</title>
 
+<!-- Preconexiones rápidas para máxima velocidad -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preconnect" href="https://docs.google.com" crossorigin>
 <link rel="preconnect" href="https://drive.google.com" crossorigin>
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
@@ -16,41 +20,33 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w800">
 
+<!-- Fuentes sin bloqueo de renderizado -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
-
   :root {
-    --bg-base: #F2F4F8;
+    --bg-white: #FFFFFF;
     --accent: #FF6600;
-    --accent-light: #FF8533;
-    --accent-grad: linear-gradient(180deg, #FF7B24 0%, #FF5900 100%);
-    --accent-tint: rgba(255, 102, 0, 0.10);
-    --accent-border: rgba(255, 102, 0, 0.28);
-    --text-dark: #0F172A;
-    --text-muted: #5B677D;
+    --accent-dark: #D95300;
+    --accent-grad: linear-gradient(180deg, #FF7E26 0%, #FF5900 100%);
+
+    /* Cristal Naranja Tipo Apple sobre Blanco Puro */
+    --crystal-card: linear-gradient(145deg, rgba(255, 102, 0, 0.08) 0%, rgba(255, 145, 77, 0.03) 55%, rgba(255, 252, 249, 0.96) 100%);
+    --crystal-strong: linear-gradient(145deg, rgba(255, 102, 0, 0.14) 0%, rgba(255, 160, 96, 0.06) 100%);
+    --crystal-pill: rgba(255, 102, 0, 0.09);
+    --crystal-border: rgba(255, 102, 0, 0.24);
+    --crystal-border-strong: rgba(255, 102, 0, 0.40);
+    --crystal-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 26px -10px rgba(255, 102, 0, 0.16);
+    --crystal-shadow-hover: inset 0 1px 0 #FFFFFF, 0 16px 32px -10px rgba(255, 102, 0, 0.26);
+
+    --text-dark: #111827;
+    --text-muted: #64748B;
     --green-wa: #16A34A;
 
-    /* Apple Crystal / Liquid Glass Tokens */
-    --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.52) 100%);
-    --glass-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%);
-    --glass-warm: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 237, 222, 0.62) 100%);
-    --glass-border: rgba(255, 255, 255, 0.92);
-    --glass-edge: rgba(15, 23, 42, 0.06);
-    --glass-blur: blur(28px) saturate(190%);
-    --glass-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.98),
-      inset 0 -1px 1px rgba(255, 255, 255, 0.45),
-      0 14px 34px -8px rgba(15, 23, 42, 0.07);
-    --glass-shadow-hover:
-      inset 0 1px 1px rgba(255, 255, 255, 1),
-      0 20px 42px -10px rgba(255, 102, 0, 0.14);
-
-    --radius-xl: 26px;
-    --radius-lg: 20px;
-    --radius-md: 15px;
+    --radius-xl: 24px;
+    --radius-lg: 18px;
     --max-w: 1180px;
     --spring: cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -66,70 +62,32 @@
     width: 100%;
     max-width: 100%;
     min-height: 100%;
-    background: var(--bg-base);
+    background-color: #FFFFFF;
     color: var(--text-dark);
     font-family: -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
-    scroll-behavior: smooth;
   }
 
   body.modal-open { overflow: hidden; }
 
-  h1, h2, h3, .font-heading {
+  h1, h2, h3 {
     font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
     letter-spacing: -0.03em;
   }
 
-  /* ================= FONDO MESH CRYSTAL (DA PROFUNDIDAD AL VIDRIO) ================= */
-  .crystal-mesh {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-    background:
-      radial-gradient(circle at 12% 14%, rgba(255, 102, 0, 0.15) 0%, transparent 42%),
-      radial-gradient(circle at 88% 18%, rgba(255, 168, 96, 0.18) 0%, transparent 45%),
-      radial-gradient(circle at 50% 85%, rgba(214, 226, 248, 0.55) 0%, transparent 52%),
-      linear-gradient(180deg, #F7F9FC 0%, #EEF2F8 100%);
-  }
-  .crystal-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(70px);
-    opacity: 0.65;
-    animation: driftOrb 13s ease-in-out infinite alternate;
-  }
-  .crystal-orb.o1 {
-    width: 320px;
-    height: 320px;
-    background: rgba(255, 102, 0, 0.16);
-    top: -70px;
-    right: -50px;
-  }
-  .crystal-orb.o2 {
-    width: 290px;
-    height: 290px;
-    background: rgba(255, 184, 108, 0.18);
-    bottom: 6%;
-    left: -70px;
-    animation-delay: -5s;
-  }
-  @keyframes driftOrb {
-    0% { transform: translate3d(0, 0, 0) scale(1); }
-    100% { transform: translate3d(24px, 30px, 0) scale(1.08); }
+  /* Superficie Apple Orange Crystal (Ligera y ultra rápida) */
+  .orange-crystal {
+    background: var(--crystal-card);
+    border: 1px solid var(--crystal-border);
+    box-shadow: var(--crystal-shadow);
   }
 
-  /* ================= CINTA SUPERIOR CRYSTAL ================= */
+  /* ================= CINTA SUPERIOR CRISTAL NARANJA ================= */
   .top-marquee {
-    position: relative;
-    z-index: 10;
     width: 100%;
-    background: rgba(255, 255, 255, 0.62);
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    border-bottom: 1px solid var(--glass-border);
+    background: linear-gradient(90deg, rgba(255, 102, 0, 0.10), rgba(255, 102, 0, 0.05), rgba(255, 102, 0, 0.10));
+    border-bottom: 1px solid var(--crystal-border);
     overflow: hidden;
     white-space: nowrap;
     padding: 7px 0;
@@ -140,25 +98,25 @@
   .marquee-track {
     display: inline-flex;
     gap: 38px;
-    animation: slideMarquee 25s linear infinite;
+    will-change: transform;
+    animation: slideMarquee 26s linear infinite;
   }
   .marquee-track span b { color: var(--accent); font-weight: 800; }
   @keyframes slideMarquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
   }
 
-  /* ================= HEADER APPLE LIQUID GLASS ================= */
+  /* ================= HEADER APPLE LIQUID GLASS NARANJA ================= */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 900;
     width: 100%;
-    background: rgba(255, 255, 255, 0.66);
-    backdrop-filter: blur(30px) saturate(200%);
-    -webkit-backdrop-filter: blur(30px) saturate(200%);
-    border-bottom: 1px solid var(--glass-border);
-    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
+    background: rgba(255, 250, 246, 0.86);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border-bottom: 1px solid var(--crystal-border);
   }
   .header-row {
     max-width: var(--max-w);
@@ -181,20 +139,18 @@
     gap: 8px;
     cursor: pointer;
     user-select: none;
-    transition: transform 0.2s var(--spring);
   }
-  .brand-click:active { transform: scale(0.96); }
   .logo-box {
     width: 36px;
     height: 36px;
     border-radius: 11px;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid #FFFFFF;
+    background: #FFFFFF;
+    border: 1px solid var(--crystal-border);
     padding: 3px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 4px 10px rgba(255, 102, 0, 0.10);
     flex-shrink: 0;
   }
   .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -211,40 +167,33 @@
     width: 35px;
     height: 35px;
     border-radius: 50%;
-    border: 1px solid var(--glass-border);
-    background: rgba(255, 255, 255, 0.78);
-    box-shadow: inset 0 1px 1px #FFF, 0 4px 10px rgba(15, 23, 42, 0.05);
-    color: var(--text-muted);
+    border: 1px solid var(--crystal-border);
+    background: rgba(255, 102, 0, 0.08);
+    color: var(--accent);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: 13px;
     flex-shrink: 0;
-    transition: all 0.25s var(--spring);
+    transition: transform 0.2s var(--spring), background 0.2s;
   }
   .music-btn.playing {
-    background: rgba(255, 102, 0, 0.14);
-    border-color: rgba(255, 102, 0, 0.4);
-    color: var(--accent);
-    animation: musicPulse 2s infinite;
-  }
-  @keyframes musicPulse {
-    0% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.32); }
-    70% { box-shadow: 0 0 0 8px rgba(255, 102, 0, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0); }
+    background: var(--accent-grad);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.30);
   }
 
-  /* Control segmentado tipo Apple iOS */
+  /* Control segmentado tipo Apple en Cristal Naranja */
   .web-nav {
     display: flex;
     align-items: center;
     gap: 3px;
-    background: rgba(15, 23, 42, 0.05);
-    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+    background: rgba(255, 102, 0, 0.08);
+    border: 1px solid var(--crystal-border);
     padding: 4px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.6);
   }
   .nav-tab {
     background: transparent;
@@ -252,19 +201,18 @@
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 700;
-    color: var(--text-muted);
+    color: var(--accent-dark);
     padding: 7px 15px;
     border-radius: 999px;
     cursor: pointer;
-    transition: all 0.22s var(--spring);
+    transition: background 0.2s, color 0.2s;
     white-space: nowrap;
     flex-shrink: 0;
   }
-  .nav-tab:hover { color: var(--text-dark); }
   .nav-tab.active {
-    background: rgba(255, 255, 255, 0.94);
-    color: var(--accent);
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 #FFFFFF;
+    background: var(--accent-grad);
+    color: #FFFFFF;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(255, 102, 0, 0.28);
   }
 
   .header-right {
@@ -274,10 +222,9 @@
     flex-shrink: 0;
   }
   .btn-raffle-top {
-    background: rgba(255, 255, 255, 0.75);
-    color: var(--accent);
-    border: 1px solid var(--glass-border);
-    box-shadow: inset 0 1px 0 #FFF, 0 4px 12px rgba(15, 23, 42, 0.05);
+    background: rgba(255, 102, 0, 0.10);
+    color: var(--accent-dark);
+    border: 1px solid var(--crystal-border);
     padding: 8px 13px;
     border-radius: 999px;
     font-family: inherit;
@@ -287,10 +234,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: all 0.2s var(--spring);
   }
-  .btn-raffle-top:hover { background: #FFFFFF; transform: translateY(-1px); }
-
   .btn-cart-top {
     background: var(--accent-grad);
     color: #FFFFFF;
@@ -305,9 +249,7 @@
     align-items: center;
     gap: 7px;
     box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 6px 16px rgba(255, 102, 0, 0.28);
-    transition: all 0.2s var(--spring);
   }
-  .btn-cart-top:hover { transform: translateY(-1px); }
   .cart-pill-num {
     background: #FFFFFF;
     color: var(--accent);
@@ -325,8 +267,8 @@
   .mobile-menu-bar {
     display: none;
     width: 100%;
-    background: rgba(255, 255, 255, 0.55);
-    border-top: 1px solid rgba(255, 255, 255, 0.75);
+    background: rgba(255, 250, 246, 0.92);
+    border-top: 1px solid rgba(255, 102, 0, 0.14);
     padding: 7px 12px;
     gap: 6px;
     overflow-x: auto;
@@ -342,45 +284,29 @@
 
   /* ================= CONTENEDOR PRINCIPAL ================= */
   .page-wrap {
-    position: relative;
-    z-index: 2;
     width: 100%;
     max-width: var(--max-w);
     margin: 0 auto;
-    padding: 22px 18px 80px;
+    padding: 20px 18px 80px;
     min-height: 76vh;
+    background: #FFFFFF;
   }
 
   .view-section { display: none; width: 100%; min-width: 0; }
   .view-section.active {
     display: block;
-    animation: viewReveal 0.36s var(--spring);
+    animation: fadeFast 0.22s ease-out;
   }
-  @keyframes viewReveal {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Superficie Base Crystal */
-  .crystal-surface {
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow);
-    outline: 1px solid var(--glass-edge);
+  @keyframes fadeFast {
+    from { opacity: 0; transform: translate3d(0, 6px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
 
-  /* ================= NOTIFICACIÓN APPLE CRYSTAL (BONO PRIMEROS 10) ================= */
+  /* ================= NOTIFICACIÓN APPLE CRISTAL NARANJA (BONO PRIMEROS 10) ================= */
   .apple-bonus-banner {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 236, 220, 0.78) 100%);
-    backdrop-filter: blur(24px) saturate(190%);
-    -webkit-backdrop-filter: blur(24px) saturate(190%);
-    border: 1px solid #FFFFFF;
-    outline: 1px solid rgba(255, 102, 0, 0.22);
-    box-shadow:
-      inset 0 1px 1px #FFFFFF,
-      0 10px 26px -6px rgba(255, 102, 0, 0.16);
+    background: linear-gradient(135deg, rgba(255, 102, 0, 0.15) 0%, rgba(255, 150, 82, 0.08) 100%);
+    border: 1px solid var(--crystal-border-strong);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 20px -6px rgba(255, 102, 0, 0.18);
     border-radius: 18px;
     padding: 11px 14px;
     display: flex;
@@ -398,18 +324,15 @@
     justify-content: center;
     font-size: 15px;
     flex-shrink: 0;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(255, 102, 0, 0.3);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 4px 10px rgba(255, 102, 0, 0.28);
   }
-  .abb-body {
-    min-width: 0;
-    flex: 1;
-  }
+  .abb-body { min-width: 0; flex: 1; }
   .abb-tag {
     font-size: 10px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--accent);
+    color: var(--accent-dark);
     display: block;
     margin-bottom: 1px;
   }
@@ -419,12 +342,9 @@
     color: var(--text-dark);
     line-height: 1.35;
   }
-  .abb-text b {
-    color: var(--accent);
-    font-weight: 800;
-  }
+  .abb-text b { color: var(--accent-dark); font-weight: 800; }
 
-  /* ================= 1. INICIO CORTANTE, DIRECTO Y CRYSTAL ================= */
+  /* ================= 1. INICIO ================= */
   .hero-bento {
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
@@ -435,7 +355,7 @@
 
   .hero-main-card {
     border-radius: var(--radius-xl);
-    padding: 26px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -447,50 +367,33 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(236, 253, 245, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    outline: 1px solid rgba(22, 163, 74, 0.2);
-    color: #15803D;
+    background: rgba(255, 102, 0, 0.11);
+    border: 1px solid var(--crystal-border);
+    color: var(--accent-dark);
     font-size: 11.5px;
     font-weight: 800;
     padding: 5px 12px;
     border-radius: 999px;
     width: fit-content;
     margin-bottom: 12px;
-    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);
   }
   .pulse-ring {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #16A34A;
-    position: relative;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.22);
     flex-shrink: 0;
-  }
-  .pulse-ring::after {
-    content: '';
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 2px solid #16A34A;
-    animation: pingDot 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-  @keyframes pingDot {
-    75%, 100% { transform: scale(1.9); opacity: 0; }
   }
 
   .hero-headline {
-    font-size: clamp(24px, 3.4vw, 35px);
+    font-size: clamp(23px, 3.3vw, 34px);
     font-weight: 900;
     line-height: 1.1;
     color: var(--text-dark);
     margin-bottom: 8px;
   }
-  .hero-headline span {
-    background: linear-gradient(135deg, #FF6600 0%, #FF8C38 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
+  .hero-headline span { color: var(--accent); }
   .hero-lead {
     font-size: 13.5px;
     font-weight: 600;
@@ -500,22 +403,19 @@
   .hero-lead b { color: var(--text-dark); font-weight: 800; }
 
   .hero-search-bar {
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid #FFFFFF;
-    outline: 1px solid rgba(15, 23, 42, 0.08);
-    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--crystal-border);
+    border-radius: 15px;
     padding: 5px 8px 5px 14px;
     display: flex;
     align-items: center;
     gap: 9px;
     width: 100%;
-    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 18px rgba(15, 23, 42, 0.04);
-    transition: outline-color 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 4px 14px rgba(255, 102, 0, 0.08);
   }
   .hero-search-bar:focus-within {
-    background: #FFFFFF;
-    outline: 1.5px solid var(--accent);
-    box-shadow: 0 8px 24px rgba(255, 102, 0, 0.14);
+    border-color: var(--accent);
+    box-shadow: 0 6px 20px rgba(255, 102, 0, 0.16);
   }
   .hero-search-bar i.fa-magnifying-glass { color: var(--accent); font-size: 15px; flex-shrink: 0; }
   .hero-search-bar input {
@@ -539,14 +439,11 @@
   }
   .quick-results-box.visible { display: block; }
 
-  /* Tarjeta Derecha: DINÁMICA ACTIVA CRYSTAL */
+  /* Tarjeta Derecha: DINÁMICA ACTIVA CRISTAL NARANJA */
   .live-raffle-card {
-    background: var(--glass-warm);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    outline: 1px solid rgba(255, 102, 0, 0.2);
-    box-shadow: var(--glass-shadow);
+    background: linear-gradient(145deg, rgba(255, 102, 0, 0.13) 0%, rgba(255, 155, 85, 0.05) 60%, #FFFFFF 100%);
+    border: 1px solid var(--crystal-border-strong);
+    box-shadow: var(--crystal-shadow);
     border-radius: var(--radius-xl);
     padding: 22px;
     display: flex;
@@ -564,16 +461,16 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--accent);
+    color: var(--accent-dark);
   }
   .lrc-badge {
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid #FFFFFF;
+    background: #FFFFFF;
+    border: 1px solid var(--crystal-border);
+    color: var(--accent-dark);
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 11px;
     font-weight: 800;
-    box-shadow: 0 2px 8px rgba(255, 102, 0, 0.1);
   }
   .lrc-title {
     font-size: 18.5px;
@@ -592,18 +489,17 @@
   .lrc-progress-track {
     width: 100%;
     height: 8px;
-    background: rgba(255, 102, 0, 0.13);
+    background: rgba(255, 102, 0, 0.15);
     border-radius: 999px;
     overflow: hidden;
     margin-top: 8px;
-    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
   }
   .lrc-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #FF6600, #FF944D);
+    background: var(--accent-grad);
     border-radius: 999px;
     width: 0%;
-    transition: width 0.7s var(--spring);
+    transition: width 0.5s var(--spring);
   }
   .lrc-actions {
     display: grid;
@@ -611,12 +507,12 @@
     gap: 8px;
   }
 
-  /* Botones Crystal */
+  /* Botones Apple Orange Crystal */
   .btn-orange {
     background: var(--accent-grad);
     color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    padding: 11px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    padding: 11px 16px;
     border-radius: 14px;
     font-family: inherit;
     font-size: 12.5px;
@@ -626,42 +522,37 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    transition: all 0.22s var(--spring);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.48), 0 8px 20px -4px rgba(255, 102, 0, 0.34);
+    transition: transform 0.18s var(--spring);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.48), 0 8px 18px -4px rgba(255, 102, 0, 0.34);
     white-space: nowrap;
   }
-  .btn-orange:hover { transform: translateY(-2px); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 12px 24px -4px rgba(255, 102, 0, 0.42); }
+  .btn-orange:hover { transform: translateY(-1px); }
   .btn-orange:active { transform: scale(0.97); }
 
-  .btn-soft {
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    color: var(--text-dark);
-    border: 1px solid #FFFFFF;
-    outline: 1px solid rgba(15, 23, 42, 0.08);
-    box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 12px rgba(15, 23, 42, 0.04);
-    padding: 11px 15px;
+  .btn-crystal-light {
+    background: rgba(255, 102, 0, 0.10);
+    color: var(--accent-dark);
+    border: 1px solid var(--crystal-border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    padding: 11px 16px;
     border-radius: 14px;
     font-family: inherit;
     font-size: 12.5px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 7px;
-    transition: all 0.22s var(--spring);
+    transition: transform 0.18s var(--spring), background 0.18s;
     white-space: nowrap;
   }
-  .btn-soft:hover {
-    background: #FFFFFF;
-    outline-color: var(--accent-border);
-    color: var(--accent);
+  .btn-crystal-light:hover {
+    background: rgba(255, 102, 0, 0.16);
     transform: translateY(-1px);
   }
 
-  /* ================= 2 PORTALES LIMPIOS Y DIRECTOS ================= */
+  /* ================= 2 PORTALES CRISTAL NARANJA ================= */
   .showcase-portals {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -678,14 +569,12 @@
     justify-content: space-between;
     gap: 14px;
     cursor: pointer;
-    position: relative;
-    overflow: hidden;
     min-width: 0;
-    transition: transform 0.3s var(--spring), box-shadow 0.3s var(--spring);
+    transition: transform 0.24s var(--spring), box-shadow 0.24s;
   }
   .portal-showcase-card:hover {
     transform: translateY(-3px);
-    box-shadow: var(--glass-shadow-hover);
+    box-shadow: var(--crystal-shadow-hover);
   }
 
   .psc-info {
@@ -701,8 +590,9 @@
     text-transform: uppercase;
     padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(255, 102, 0, 0.11);
-    color: var(--accent);
+    background: rgba(255, 102, 0, 0.13);
+    border: 1px solid rgba(255, 102, 0, 0.22);
+    color: var(--accent-dark);
     margin-bottom: 7px;
     display: inline-flex;
     align-items: center;
@@ -728,32 +618,27 @@
     font-size: 12px;
     font-weight: 800;
     color: var(--accent);
-    transition: gap 0.2s var(--spring);
   }
-  .portal-showcase-card:hover .psc-cta { gap: 10px; }
 
   .psc-media {
-    width: 106px;
-    height: 106px;
-    border-radius: 20px;
+    width: 104px;
+    height: 104px;
+    border-radius: 18px;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid #FFFFFF;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    background: #FFFFFF;
+    border: 1px solid var(--crystal-border);
     flex-shrink: 0;
   }
   .psc-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.45s var(--spring);
   }
-  .portal-showcase-card:hover .psc-media img { transform: scale(1.07); }
 
-  /* ================= BARRA COMPACTA BODEGA (+1.500 REFS) ================= */
+  /* ================= BARRA BODEGA (SIN BUSCADOR · SOLO BOTÓN WHATSAPP) ================= */
   .bodega-compact-bar {
     border-radius: var(--radius-xl);
-    padding: 16px 20px;
+    padding: 16px 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -763,7 +648,7 @@
   }
   .bcb-copy {
     flex: 1;
-    min-width: 230px;
+    min-width: 220px;
   }
   .bcb-copy strong {
     display: block;
@@ -771,38 +656,15 @@
     font-size: 15.5px;
     font-weight: 900;
     color: var(--text-dark);
+    margin-bottom: 2px;
   }
   .bcb-copy span {
     font-size: 12.5px;
     font-weight: 600;
     color: var(--text-muted);
   }
-  .bcb-form {
-    display: flex;
-    gap: 8px;
-    flex: 1.1;
-    min-width: 260px;
-  }
-  .bcb-form input {
-    flex: 1;
-    min-width: 0;
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid #FFFFFF;
-    outline: 1px solid rgba(15, 23, 42, 0.09);
-    border-radius: 13px;
-    padding: 11px 14px;
-    font-family: inherit;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--text-dark);
-    outline-offset: 0;
-  }
-  .bcb-form input:focus {
-    background: #FFFFFF;
-    outline: 1.5px solid var(--accent);
-  }
 
-  /* ================= CATÁLOGOS Y TARJETAS CRYSTAL ================= */
+  /* ================= CATÁLOGOS Y TARJETAS VELOCES ================= */
   .cat-top-box {
     border-radius: var(--radius-xl);
     padding: 18px 22px;
@@ -820,9 +682,10 @@
     position: sticky;
     top: 59px;
     z-index: 800;
-    background: rgba(242, 244, 248, 0.78);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 102, 0, 0.14);
     padding: 9px 0 11px;
     margin-bottom: 14px;
     display: flex;
@@ -842,27 +705,23 @@
   }
   .chips-row::-webkit-scrollbar { display: none; }
   .chip-btn {
-    background: rgba(255, 255, 255, 0.76);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid #FFFFFF;
-    outline: 1px solid rgba(15, 23, 42, 0.07);
-    color: var(--text-muted);
+    background: rgba(255, 102, 0, 0.08);
+    border: 1px solid var(--crystal-border);
+    color: var(--accent-dark);
     padding: 7px 13px;
     border-radius: 999px;
     font-family: inherit;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: 0.2s;
   }
   .chip-btn span {
-    background: rgba(15, 23, 42, 0.06);
+    background: rgba(255, 255, 255, 0.85);
     padding: 1px 7px;
     border-radius: 999px;
     font-size: 10.5px;
@@ -871,9 +730,8 @@
   .chip-btn.active {
     background: var(--accent-grad);
     border-color: rgba(255, 255, 255, 0.4);
-    outline-color: transparent;
     color: #FFFFFF;
-    box-shadow: 0 5px 14px rgba(255, 102, 0, 0.26);
+    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.25);
   }
   .chip-btn.active span {
     background: rgba(255, 255, 255, 0.24);
@@ -883,17 +741,14 @@
   .search-pill {
     display: flex;
     align-items: center;
-    background: rgba(255, 255, 255, 0.84);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid #FFFFFF;
-    outline: 1px solid rgba(15, 23, 42, 0.08);
+    background: #FFFFFF;
+    border: 1.5px solid var(--crystal-border);
     border-radius: 999px;
     padding: 8px 14px;
     width: 100%;
     max-width: 320px;
   }
-  .search-pill:focus-within { background: #FFFFFF; outline: 1.5px solid var(--accent); }
+  .search-pill:focus-within { border-color: var(--accent); box-shadow: 0 4px 14px rgba(255, 102, 0, 0.12); }
   .search-pill i { color: var(--accent); font-size: 13px; margin-right: 8px; flex-shrink: 0; }
   .search-pill input {
     border: none;
@@ -912,7 +767,8 @@
     height: 21px;
     border-radius: 50%;
     border: none;
-    background: rgba(15, 23, 42, 0.08);
+    background: rgba(255, 102, 0, 0.12);
+    color: var(--accent-dark);
     cursor: pointer;
     align-items: center;
     justify-content: center;
@@ -928,51 +784,46 @@
     width: 100%;
   }
 
+  /* Tarjeta optimizada con content-visibility para scroll de 120 FPS */
   .prod-card {
-    background: var(--glass-strong);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    outline: 1px solid var(--glass-edge);
-    box-shadow: var(--glass-shadow);
+    background: var(--crystal-card);
+    border: 1px solid var(--crystal-border);
+    box-shadow: var(--crystal-shadow);
     border-radius: 20px;
     padding: 10px;
     display: flex;
     flex-direction: column;
-    transition: transform 0.28s var(--spring), box-shadow 0.28s var(--spring);
     min-width: 0;
+    content-visibility: auto;
+    contain-intrinsic-size: 290px;
+    transition: transform 0.2s var(--spring);
   }
-  .prod-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--glass-shadow-hover);
-  }
+  .prod-card:hover { transform: translateY(-2px); }
+
   .prod-photo {
     width: 100%;
     aspect-ratio: 1 / 1;
-    background: rgba(255, 255, 255, 0.9);
+    background: #FFFFFF;
     border-radius: 14px;
     overflow: hidden;
     position: relative;
     margin-bottom: 9px;
     cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 102, 0, 0.14);
   }
   .prod-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s var(--spring);
+    display: block;
   }
-  .prod-card:hover .prod-photo img { transform: scale(1.05); }
   .hd-tag {
     position: absolute;
     bottom: 7px;
     right: 7px;
-    background: rgba(255, 255, 255, 0.82);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: var(--text-dark);
-    border: 1px solid #FFFFFF;
+    background: rgba(255, 248, 242, 0.92);
+    color: var(--accent-dark);
+    border: 1px solid var(--crystal-border);
     font-size: 9.5px;
     font-weight: 800;
     padding: 3px 8px;
@@ -981,15 +832,13 @@
   .agotado-layer {
     position: absolute;
     inset: 0;
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: rgba(255, 255, 255, 0.84);
     display: flex;
     align-items: center;
     justify-content: center;
   }
   .agotado-layer span {
-    background: rgba(15, 23, 42, 0.75);
+    background: var(--accent-dark);
     color: #FFFFFF;
     font-size: 10px;
     font-weight: 800;
@@ -1030,9 +879,9 @@
     min-width: 0;
     min-height: 37px;
     border-radius: 12px;
-    border: 1px solid rgba(255, 102, 0, 0.22);
-    background: rgba(255, 102, 0, 0.10);
-    color: var(--accent);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: var(--accent-grad);
+    color: #FFFFFF;
     font-family: inherit;
     font-size: 11.5px;
     font-weight: 800;
@@ -1041,16 +890,12 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    transition: 0.2s;
-  }
-  .btn-ask-wa:hover:not(:disabled) {
-    background: var(--accent-grad);
-    border-color: transparent;
-    color: #FFFFFF;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 10px rgba(255, 102, 0, 0.20);
   }
   .btn-ask-wa:disabled {
-    background: rgba(15, 23, 42, 0.05);
-    border-color: transparent;
+    background: rgba(255, 102, 0, 0.08);
+    border-color: var(--crystal-border);
+    box-shadow: none;
     color: var(--text-muted);
     cursor: not-allowed;
   }
@@ -1058,24 +903,22 @@
     width: 37px;
     min-height: 37px;
     border-radius: 12px;
-    border: 1px solid #FFFFFF;
-    outline: 1px solid rgba(15, 23, 42, 0.08);
-    background: rgba(255, 255, 255, 0.85);
-    color: var(--text-dark);
+    border: 1px solid var(--crystal-border);
+    background: rgba(255, 102, 0, 0.09);
+    color: var(--accent-dark);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: 0.2s;
   }
   .btn-plus-cart.added {
-    background: var(--accent-grad);
-    outline-color: transparent;
+    background: var(--text-dark);
+    border-color: var(--text-dark);
     color: #FFFFFF;
   }
 
-  /* ================= 4. DINÁMICAS (30 PUESTOS + BONO CRYSTAL) ================= */
+  /* ================= 4. DINÁMICAS (30 PUESTOS CRISTAL NARANJA) ================= */
   .sorteo-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1086,9 +929,8 @@
   }
   .sorteo-switch {
     display: inline-flex;
-    background: rgba(15, 23, 42, 0.05);
-    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 102, 0, 0.08);
+    border: 1px solid var(--crystal-border);
     padding: 4px;
     border-radius: 999px;
     gap: 4px;
@@ -1101,23 +943,19 @@
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 800;
-    color: var(--text-muted);
+    color: var(--accent-dark);
     cursor: pointer;
-    transition: 0.2s;
   }
   .sw-btn.active {
-    background: #FFFFFF;
-    color: var(--accent);
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    background: var(--accent-grad);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(255, 102, 0, 0.25);
   }
 
   .lucky-box {
     display: none;
-    background: var(--glass-warm);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid #FFFFFF;
-    outline: 1.5px solid var(--accent);
+    background: var(--crystal-strong);
+    border: 1.5px solid var(--accent);
     border-radius: 18px;
     padding: 12px 15px;
     margin-bottom: 14px;
@@ -1149,7 +987,7 @@
     object-fit: cover;
     border-radius: 16px;
     margin-bottom: 12px;
-    border: 1px solid #FFFFFF;
+    border: 1px solid var(--crystal-border);
     flex-shrink: 0;
   }
   .prize-price {
@@ -1168,10 +1006,9 @@
   }
 
   .puesto-tile {
-    background: rgba(255, 255, 255, 0.78);
-    border: 1px solid #FFFFFF;
-    outline: 1px solid rgba(15, 23, 42, 0.08);
-    box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 8px rgba(15, 23, 42, 0.03);
+    background: linear-gradient(145deg, #FFFFFF 0%, rgba(255, 102, 0, 0.08) 100%);
+    border: 1px solid var(--crystal-border);
+    box-shadow: inset 0 1px 0 #FFFFFF;
     border-radius: 13px;
     padding: 8px 3px;
     text-align: center;
@@ -1182,17 +1019,17 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    transition: all 0.18s var(--spring);
+    transition: transform 0.16s var(--spring);
   }
   .puesto-tile:hover {
-    background: #FFFFFF;
-    outline-color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(255, 102, 0, 0.14);
     transform: translateY(-2px);
   }
   .puesto-tile.lucky-pick {
-    background: #FFF6EE;
-    outline: 2px solid var(--accent);
-    box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.18);
+    background: rgba(255, 102, 0, 0.18);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.20);
     transform: scale(1.05);
   }
   .pt-lbl { font-size: 7.5px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); line-height: 1.1; }
@@ -1200,7 +1037,7 @@
   .pt-nums {
     font-size: 8.5px;
     font-weight: 800;
-    color: var(--green-wa);
+    color: var(--accent-dark);
     line-height: 1.15;
     max-width: 100%;
     white-space: nowrap;
@@ -1208,15 +1045,13 @@
   }
 
   .puesto-tile.pendiente {
-    outline: 1.5px dashed var(--accent);
-    background: rgba(255, 245, 238, 0.85);
+    border: 1.5px dashed var(--accent);
+    background: rgba(255, 102, 0, 0.13);
   }
-  .puesto-tile.pendiente .pt-nums { color: var(--accent); }
   .puesto-tile.ocupado {
-    background: rgba(241, 245, 249, 0.55);
-    outline-color: transparent;
-    box-shadow: none;
-    opacity: 0.58;
+    background: #FFF9F5;
+    border-color: rgba(255, 102, 0, 0.10);
+    opacity: 0.48;
     cursor: not-allowed;
   }
   .puesto-tile.ocupado:hover { transform: none; }
@@ -1233,21 +1068,21 @@
     border-radius: var(--radius-xl);
     padding: 22px;
   }
-  .info-box h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 10px; color: var(--text-dark); }
+  .info-box h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 10px; color: var(--accent-dark); }
   .info-box ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-muted); line-height: 1.48; }
   .info-box b { color: var(--text-dark); }
 
-  /* ================= CARRITO Y MODALES CRYSTAL ================= */
+  /* ================= CARRITO Y MODALES CRISTAL NARANJA ================= */
   .overlay-bg {
     position: fixed;
     inset: 0;
     z-index: 10500;
-    background: rgba(15, 23, 42, 0.28);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(17, 24, 39, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.22s ease;
     display: flex;
     justify-content: flex-end;
   }
@@ -1257,21 +1092,21 @@
     width: 100%;
     max-width: 410px;
     height: 100%;
-    background: rgba(255, 255, 255, 0.86);
-    backdrop-filter: blur(32px) saturate(200%);
-    -webkit-backdrop-filter: blur(32px) saturate(200%);
-    border-left: 1px solid #FFFFFF;
+    background: rgba(255, 250, 246, 0.94);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border-left: 1px solid var(--crystal-border);
     display: flex;
     flex-direction: column;
-    transform: translateX(100%);
-    transition: transform 0.32s var(--spring);
-    box-shadow: -14px 0 40px rgba(15, 23, 42, 0.14);
+    transform: translate3d(100%, 0, 0);
+    transition: transform 0.28s var(--spring);
+    box-shadow: -14px 0 40px rgba(255, 102, 0, 0.14);
   }
-  .overlay-bg.active .cart-panel { transform: translateX(0); }
+  .overlay-bg.active .cart-panel { transform: translate3d(0, 0, 0); }
 
   .cp-head {
     padding: 16px 18px;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    border-bottom: 1px solid var(--crystal-border);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1281,9 +1116,8 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: rgba(255, 255, 255, 0.78);
-    border: 1px solid #FFFFFF;
-    outline: 1px solid rgba(15, 23, 42, 0.06);
+    background: #FFFFFF;
+    border: 1px solid var(--crystal-border);
     border-radius: 15px;
     padding: 9px;
   }
@@ -1292,35 +1126,35 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    background: #FFFFFF;
-    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: rgba(255, 102, 0, 0.08);
+    border: 1px solid var(--crystal-border);
     border-radius: 999px;
     padding: 3px 8px;
   }
-  .cp-qty button { border: none; background: none; font-weight: 800; cursor: pointer; width: 18px; }
+  .cp-qty button { border: none; background: none; font-weight: 800; color: var(--accent-dark); cursor: pointer; width: 18px; }
 
   .del-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
   .del-opt {
-    background: rgba(255, 255, 255, 0.75);
-    border: 1.5px solid rgba(15, 23, 42, 0.09);
+    background: #FFFFFF;
+    border: 1.5px solid var(--crystal-border);
     border-radius: 13px;
     padding: 10px 8px;
     font-family: inherit;
     cursor: pointer;
     text-align: center;
   }
-  .del-opt.selected { border-color: var(--accent); background: rgba(255, 102, 0, 0.09); }
+  .del-opt.selected { border-color: var(--accent); background: rgba(255, 102, 0, 0.12); }
   .del-opt strong { display: block; font-size: 12px; }
   .del-opt small { font-size: 10.5px; color: var(--text-muted); }
 
-  .cp-foot { padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(15, 23, 42, 0.07); display: flex; flex-direction: column; gap: 8px; }
-  .btn-wa-green {
+  .cp-foot { padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--crystal-border); display: flex; flex-direction: column; gap: 8px; }
+  .btn-wa-send {
     width: 100%;
     padding: 14px;
     border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.35);
-    background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 20px rgba(22, 163, 74, 0.26);
+    background: var(--accent-grad);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 20px rgba(255, 102, 0, 0.28);
     color: #FFFFFF;
     font-family: inherit;
     font-size: 13px;
@@ -1349,40 +1183,40 @@
     font-size: 12.5px;
     font-weight: 800;
     cursor: pointer;
-    transform: translateY(120px);
+    transform: translate3d(0, 120px, 0);
     opacity: 0;
     pointer-events: none;
-    transition: 0.3s var(--spring);
+    transition: transform 0.26s var(--spring), opacity 0.26s;
   }
-  .float-cart-btn.visible { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .float-cart-btn.visible { transform: translate3d(0, 0, 0); opacity: 1; pointer-events: auto; }
 
   .modal-center {
     position: fixed;
     inset: 0;
     z-index: 10800;
-    background: rgba(15, 23, 42, 0.34);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(17, 24, 39, 0.30);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 14px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.22s ease;
+    transition: opacity 0.2s ease;
   }
   .modal-center.active { opacity: 1; pointer-events: auto; }
   .sheet-box {
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(32px) saturate(200%);
-    -webkit-backdrop-filter: blur(32px) saturate(200%);
-    border: 1px solid #FFFFFF;
+    background: rgba(255, 250, 246, 0.95);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--crystal-border-strong);
     border-radius: 24px;
     width: 100%;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+    box-shadow: 0 24px 60px rgba(255, 102, 0, 0.18);
   }
   .zoom-w { max-width: 440px; max-height: 90dvh; padding: 15px; gap: 10px; }
 
@@ -1390,8 +1224,9 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    border: 1px solid #FFFFFF;
-    background: rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--crystal-border);
+    background: rgba(255, 102, 0, 0.10);
+    color: var(--accent-dark);
     cursor: pointer;
     flex-shrink: 0;
   }
@@ -1400,8 +1235,8 @@
     width: 100%;
     aspect-ratio: 1 / 1;
     max-height: 50dvh;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid #FFFFFF;
+    background: #FFFFFF;
+    border: 1px solid var(--crystal-border);
     border-radius: 16px;
     overflow: hidden;
     display: flex;
@@ -1410,24 +1245,20 @@
     touch-action: none;
     cursor: zoom-in;
   }
-  .zoom-stage img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.18s ease-out; pointer-events: none; }
+  .zoom-stage img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.16s ease-out; pointer-events: none; }
   .zoom-stage.dragging img { transition: none; }
 
   .skel-box {
     aspect-ratio: 1 / 1;
-    background: rgba(255, 255, 255, 0.6);
-    border: 1px solid #FFFFFF;
+    background: rgba(255, 102, 0, 0.06);
+    border: 1px solid rgba(255, 102, 0, 0.14);
     border-radius: 18px;
-    animation: pulse 1.2s infinite alternate;
   }
-  @keyframes pulse { from { opacity: 0.45; } to { opacity: 0.95; } }
 
   .empty-state {
     grid-column: 1 / -1;
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid #FFFFFF;
+    background: var(--crystal-card);
+    border: 1px solid var(--crystal-border);
     border-radius: 18px;
     padding: 24px 16px;
     text-align: center;
@@ -1445,30 +1276,26 @@
     position: fixed;
     left: 50%;
     bottom: 24px;
-    transform: translateX(-50%) translateY(80px);
+    transform: translate3d(-50%, 80px, 0);
     z-index: 13000;
-    background: rgba(15, 23, 42, 0.88);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: var(--accent-grad);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 10px 24px rgba(255, 102, 0, 0.32);
     color: #FFFFFF;
     padding: 10px 18px;
     border-radius: 999px;
     font-size: 12.5px;
-    font-weight: 700;
+    font-weight: 800;
     opacity: 0;
-    transition: 0.28s var(--spring);
+    transition: transform 0.24s var(--spring), opacity 0.24s;
     pointer-events: none;
     white-space: nowrap;
   }
-  .toast-pill.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  .toast-pill.show { transform: translate3d(-50%, 0, 0); opacity: 1; }
 
   .site-footer {
-    position: relative;
-    z-index: 2;
-    background: rgba(255, 255, 255, 0.62);
-    backdrop-filter: blur(22px) saturate(180%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
-    border-top: 1px solid #FFFFFF;
+    background: #FFFFFF;
+    border-top: 1px solid var(--crystal-border);
     padding: 24px 18px;
   }
   .footer-row {
@@ -1484,18 +1311,23 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(255, 255, 255, 0.82);
-    border: 1px solid #FFFFFF;
-    outline: 1px solid rgba(15, 23, 42, 0.07);
+    background: rgba(255, 102, 0, 0.08);
+    border: 1px solid var(--crystal-border);
     padding: 9px 14px;
     border-radius: 999px;
     text-decoration: none;
-    color: var(--text-dark);
+    color: var(--accent-dark);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
   }
 
-  /* ================= RESPONSIVE PERFECTO EN TABLETS Y CELULARES ================= */
+  .scroll-sentinel {
+    grid-column: 1 / -1;
+    height: 1px;
+    width: 100%;
+  }
+
+  /* ================= RESPONSIVE CELULARES Y TABLETS ================= */
   @media (max-width: 960px) {
     .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .hero-bento { grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -1517,7 +1349,6 @@
     .search-pill { max-width: 100%; }
 
     .hero-search-bar input,
-    .bcb-form input,
     .search-pill input {
       font-size: 16px;
     }
@@ -1543,11 +1374,10 @@
     .psc-title { font-size: 18px; }
     .psc-media { width: 88px; height: 88px; border-radius: 16px; }
 
-    .bcb-form { width: 100%; flex-direction: column; min-width: 0; }
-    .bcb-form .btn-orange { width: 100%; padding: 12px; }
+    .bodega-compact-bar .btn-orange { width: 100%; padding: 12px; }
 
     .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .prod-card { padding: 8px; border-radius: 16px; }
+    .prod-card { padding: 8px; border-radius: 16px; contain-intrinsic-size: 250px; }
     .prod-photo { border-radius: 12px; margin-bottom: 8px; }
     .prod-title { font-size: 12px; min-height: 2.6em; }
     .prod-state { font-size: 11px; margin-bottom: 7px; }
@@ -1584,12 +1414,8 @@
 </head>
 <body>
 
-<div class="crystal-mesh" aria-hidden="true">
-  <div class="crystal-orb o1"></div>
-  <div class="crystal-orb o2"></div>
-</div>
-
-<audio id="bgMusic" loop autoplay preload="auto"></audio>
+<!-- preload="none" evita frenar la carga inicial de imágenes -->
+<audio id="bgMusic" loop preload="none"></audio>
 
 <div class="toast-pill" id="toastMsg">Agregado al carrito</div>
 
@@ -1607,14 +1433,14 @@
   </div>
 </div>
 
-<!-- HEADER CRYSTAL -->
+<!-- HEADER CRISTAL NARANJA -->
 <header class="site-header">
   <div class="header-row">
     <div class="brand-wrap">
       <div class="brand-click" onclick="switchView('home')">
         <div class="logo-box">
           <img src="logo.png"
-               onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w400';}else{this.parentElement.style.display='none';}"
+               onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w300';}else{this.parentElement.style.display='none';}"
                alt="John Stiven">
         </div>
         <div class="brand-name">JOHN<span>STIVEN</span></div>
@@ -1655,12 +1481,11 @@
 
 <main class="page-wrap">
 
-  <!-- ================= 1. INICIO CORTANTE Y DIRECTO ================= -->
+  <!-- ================= 1. INICIO ================= -->
   <section id="view-home" class="view-section active">
 
     <div class="hero-bento">
-      <!-- Tarjeta Principal Directa -->
-      <div class="hero-main-card crystal-surface">
+      <div class="hero-main-card orange-crystal">
         <div>
           <div class="live-visitors-pill">
             <span class="pulse-ring"></span>
@@ -1674,7 +1499,7 @@
 
         <div class="hero-search-bar">
           <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="homeGlobalSearch" placeholder="Buscar perfume, cadena, dije o topo..." oninput="runHomeQuickSearch()">
+          <input type="text" id="homeGlobalSearch" placeholder="Buscar perfume, cadena, dije o topo..." oninput="debouncedHomeSearch()">
           <button type="button" class="clear-x" id="clearHomeSearch" onclick="clearHomeQuickSearch()"><i class="fa-solid fa-xmark"></i></button>
         </div>
       </div>
@@ -1693,7 +1518,6 @@
           <div class="lrc-progress-track"><div class="lrc-progress-fill" id="hlrFill"></div></div>
         </div>
 
-        <!-- Notificación Bono 10 Primeros -->
         <div class="apple-bonus-banner">
           <div class="abb-icon"><i class="fa-solid fa-gift"></i></div>
           <div class="abb-body">
@@ -1703,8 +1527,8 @@
         </div>
 
         <div class="lrc-actions">
-          <button type="button" class="btn-soft" onclick="goLuckyFromHome()">
-            <i class="fa-solid fa-dice" style="color:var(--accent);"></i> Al azar
+          <button type="button" class="btn-crystal-light" onclick="goLuckyFromHome()">
+            <i class="fa-solid fa-dice"></i> Al azar
           </button>
           <button type="button" class="btn-orange" onclick="switchView('sorteos')">
             Ver puestos <i class="fa-solid fa-arrow-right"></i>
@@ -1714,7 +1538,7 @@
     </div>
 
     <!-- Resultados rápidos si usan el buscador -->
-    <div class="quick-results-box crystal-surface" id="homeSearchResultsBox">
+    <div class="quick-results-box orange-crystal" id="homeSearchResultsBox">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <strong style="font-size:13.5px;">Resultados en stock:</strong>
         <span id="homeSearchCount" style="font-size:12px; color:var(--accent); font-weight:800;"></span>
@@ -1722,9 +1546,9 @@
       <div class="product-grid" id="grid-home-search"></div>
     </div>
 
-    <!-- 2 Portales Cortantes -->
+    <!-- 2 Portales Principales -->
     <div class="showcase-portals">
-      <div class="portal-showcase-card crystal-surface" onclick="switchView('joyeria')">
+      <div class="portal-showcase-card orange-crystal" onclick="switchView('joyeria')">
         <div class="psc-info">
           <span class="psc-badge"><i class="fa-solid fa-gem"></i> Garantía 5 años</span>
           <h2 class="psc-title">Oro Laminado 18k</h2>
@@ -1732,11 +1556,11 @@
           <span class="psc-cta">Abrir catálogo <i class="fa-solid fa-arrow-right"></i></span>
         </div>
         <div class="psc-media">
-          <img id="portalOroCover" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=500&q=80" alt="Oro Laminado 18k">
+          <img id="portalOroCover" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80" decoding="async" alt="Oro Laminado 18k">
         </div>
       </div>
 
-      <div class="portal-showcase-card crystal-surface" onclick="switchView('perfumes')">
+      <div class="portal-showcase-card orange-crystal" onclick="switchView('perfumes')">
         <div class="psc-info">
           <span class="psc-badge"><i class="fa-solid fa-spray-can-sparkles"></i> 100 % Original</span>
           <h2 class="psc-title">Perfumería</h2>
@@ -1744,30 +1568,27 @@
           <span class="psc-cta">Abrir catálogo <i class="fa-solid fa-arrow-right"></i></span>
         </div>
         <div class="psc-media">
-          <img id="portalPerfumeCover" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80" alt="Perfumería Original">
+          <img id="portalPerfumeCover" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=400&q=80" decoding="async" alt="Perfumería Original">
         </div>
       </div>
     </div>
 
-    <!-- Cotizador Directo Bodega en 1 línea -->
-    <div class="bodega-compact-bar crystal-surface">
+    <!-- Bodega (+1.500 perfumes): SIN barra de búsqueda, SOLO botón de WhatsApp -->
+    <div class="bodega-compact-bar orange-crystal">
       <div class="bcb-copy">
         <strong><i class="fa-solid fa-truck-fast" style="color:var(--accent);"></i> Bodega (+1.500 perfumes)</strong>
-        <span>Precios más económicos pidiendo por envío en Interrapidísimo.</span>
+        <span>Precios más económicos cotizando por envío en Interrapidísimo.</span>
       </div>
-      <div class="bcb-form">
-        <input type="text" id="bodegaInput" placeholder="¿Qué perfume cotizamos? (Ej: Khamrah, 9pm)">
-        <button type="button" class="btn-orange" onclick="cotizarBodega()">
-          <i class="fa-brands fa-whatsapp"></i> Cotizar
-        </button>
-      </div>
+      <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, quiero cotizar perfumes de bodega a precio económico con envío por Interrapidísimo:\n- ')">
+        <i class="fa-brands fa-whatsapp" style="font-size:15px;"></i> Cotizar por WhatsApp
+      </button>
     </div>
 
   </section>
 
   <!-- ================= 2. ORO LAMINADO 18K ================= -->
   <section id="view-joyeria" class="view-section">
-    <div class="cat-top-box crystal-surface">
+    <div class="cat-top-box orange-crystal">
       <div>
         <h1>ORO LAMINADO 18K</h1>
         <p><b>5 años de garantía</b> · Domicilios hoy en Medellín hasta las 10:00 p. m. y envíos por Interrapidísimo.</p>
@@ -1787,44 +1608,46 @@
 
       <div class="search-pill">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="search-joyas-catalogo" placeholder="Buscar cadena, dije, medida..." oninput="filtrarCatalogo('joyas-catalogo')">
+        <input type="text" id="search-joyas-catalogo" placeholder="Buscar cadena, dije, medida..." oninput="debouncedFilter('joyas-catalogo')">
         <button type="button" class="clear-x" id="clear-joyas-catalogo" onclick="limpiarBusqueda('joyas-catalogo')"><i class="fa-solid fa-xmark"></i></button>
       </div>
     </div>
 
     <div class="product-grid" id="grid-joyas-catalogo"></div>
+    <div id="sentinel-joyas-catalogo" class="scroll-sentinel"></div>
   </section>
 
   <!-- ================= 3. PERFUMERÍA ================= -->
   <section id="view-perfumes" class="view-section">
-    <div class="cat-top-box crystal-surface">
+    <div class="cat-top-box orange-crystal">
       <div>
         <h1>PERFUMERÍA 100% ORIGINAL</h1>
         <p>Stock para <b>entrega inmediata en Medellín</b> · Precios más bajos bajo pedido por envío Interrapidísimo.</p>
       </div>
       <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, quiero cotizar mejores precios con envío por Interrapidísimo:\n- ')">
-        <i class="fa-solid fa-tags"></i> Cotizar envío
+        <i class="fa-brands fa-whatsapp"></i> Cotizar envío
       </button>
     </div>
 
     <div class="filter-bar">
       <div class="search-pill">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="search-perfumes-inmediata" placeholder="Buscar perfume..." oninput="filtrarCatalogo('perfumes-inmediata')">
+        <input type="text" id="search-perfumes-inmediata" placeholder="Buscar perfume..." oninput="debouncedFilter('perfumes-inmediata')">
         <button type="button" class="clear-x" id="clear-perfumes-inmediata" onclick="limpiarBusqueda('perfumes-inmediata')"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
-      <button type="button" class="btn-soft" id="btnAskPerfumeWa" style="display:none; color:#15803D;" onclick="preguntarDisponibilidadPerfume()">
+      <button type="button" class="btn-crystal-light" id="btnAskPerfumeWa" style="display:none;" onclick="preguntarDisponibilidadPerfume()">
         <i class="fa-brands fa-whatsapp"></i> Consultar en bodega (+1.500)
       </button>
     </div>
 
     <div class="product-grid" id="grid-perfumes-inmediata"></div>
+    <div id="sentinel-perfumes-inmediata" class="scroll-sentinel"></div>
   </section>
 
   <!-- ================= 4. DINÁMICAS (30 PUESTOS + NOTIFICACIÓN BONO 10 PRIMEROS) ================= -->
   <section id="view-sorteos" class="view-section">
-    <div class="cat-top-box crystal-surface">
+    <div class="cat-top-box orange-crystal">
       <div>
         <h1>DINÁMICAS</h1>
         <p>Juega cuando se venda la <b>totalidad de los números</b> · Solo <b>30 personas</b> (3 números por puesto).</p>
@@ -1834,7 +1657,6 @@
       </button>
     </div>
 
-    <!-- Notificación destacada allí mismo en la Dinámica -->
     <div class="apple-bonus-banner" style="margin-bottom: 14px;">
       <div class="abb-icon"><i class="fa-solid fa-gift"></i></div>
       <div class="abb-body">
@@ -1853,7 +1675,7 @@
     <div class="lucky-box" id="luckyResultBar">
       <div id="luckyResultText" style="font-size:13px; font-weight:700;"></div>
       <div style="display:flex; gap:8px;">
-        <button type="button" class="btn-soft" style="padding:8px 12px;" onclick="pickRandomFreeSlot()">Otro</button>
+        <button type="button" class="btn-crystal-light" style="padding:8px 12px;" onclick="pickRandomFreeSlot()">Otro</button>
         <button type="button" class="btn-orange" style="padding:8px 14px;" id="luckyReserveBtn">
           <i class="fa-brands fa-whatsapp"></i> Apartar puesto
         </button>
@@ -1866,7 +1688,7 @@
 
   <!-- ================= 5. GARANTÍA Y ENVÍOS ================= -->
   <section id="view-info" class="view-section">
-    <div class="cat-top-box crystal-surface">
+    <div class="cat-top-box orange-crystal">
       <div>
         <h1>GARANTÍA Y ENVÍOS</h1>
         <p>Políticas claras y sin letra pequeña.</p>
@@ -1877,7 +1699,7 @@
     </div>
 
     <div class="info-cards">
-      <div class="info-box crystal-surface">
+      <div class="info-box orange-crystal">
         <h3>Garantía 5 años (Oro 18k)</h3>
         <ul>
           <li><b>Cubre:</b> Cambio de color anormal, defectos de fábrica, broches o caída de circones sin golpes.</li>
@@ -1886,7 +1708,7 @@
         </ul>
       </div>
 
-      <div class="info-box crystal-surface">
+      <div class="info-box orange-crystal">
         <h3>Medellín (Hasta 10 p. m.)</h3>
         <ul>
           <li><b>Perfumería en stock:</b> Domicilio gratis sujeto a disponibilidad.</li>
@@ -1894,7 +1716,7 @@
         </ul>
       </div>
 
-      <div class="info-box crystal-surface">
+      <div class="info-box orange-crystal">
         <h3>Envíos Interrapidísimo</h3>
         <ul>
           <li><b>Mismo día:</b> Pedidos confirmados antes de las <b>6:00 p. m.</b> viajan ese mismo día hábil.</li>
@@ -1912,7 +1734,7 @@
   <span><span id="floatCartCount">0</span> en tu carrito · Ver</span>
 </div>
 
-<!-- CARRITO LATERAL CRYSTAL -->
+<!-- CARRITO LATERAL CRISTAL NARANJA -->
 <div class="overlay-bg" id="cartBackdrop" onclick="if(event.target===this)toggleCartDrawer(false)">
   <div class="cart-panel">
     <div class="cp-head">
@@ -1939,19 +1761,19 @@
     </div>
 
     <div class="cp-foot" id="cartFootBox" style="display:none;">
-      <button type="button" class="btn-wa-green" onclick="checkoutCartToWhatsApp()">
+      <button type="button" class="btn-wa-send" onclick="checkoutCartToWhatsApp()">
         <i class="fa-brands fa-whatsapp" style="font-size:17px;"></i> Enviar pedido a John
       </button>
-      <button type="button" class="btn-soft" style="padding:9px;" onclick="clearCart()">Vaciar carrito</button>
+      <button type="button" class="btn-crystal-light" style="padding:9px;" onclick="clearCart()">Vaciar carrito</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL ZOOM HD CRYSTAL -->
+<!-- MODAL ZOOM HD CRISTAL NARANJA -->
 <div class="modal-center" id="zoomModalOverlay" onclick="closeZoomModal(event)">
   <div class="sheet-box zoom-w" onclick="event.stopPropagation()">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <span style="font-size:11.5px; font-weight:700; color:var(--accent); background:rgba(255,102,0,0.1); padding:5px 11px; border-radius:999px;">
+      <span style="font-size:11.5px; font-weight:800; color:var(--accent-dark); background:rgba(255,102,0,0.12); padding:5px 11px; border-radius:999px;">
         <i class="fa-solid fa-magnifying-glass-plus"></i> Pellizca o arrastra la foto
       </span>
       <button type="button" class="close-circle" onclick="closeZoomModal()"><i class="fa-solid fa-xmark"></i></button>
@@ -1975,9 +1797,9 @@
 
     <div style="display:flex; gap:8px;">
       <button type="button" class="btn-orange" style="flex:1;" onclick="askFromZoomModal()">
-        <i class="fa-brands fa-whatsapp"></i> Preguntar precio
+        <i class="fa-brands fa-whatsapp"></i> Pedir
       </button>
-      <button type="button" class="btn-soft" onclick="addZoomItemToCart()">
+      <button type="button" class="btn-crystal-light" onclick="addZoomItemToCart()">
         <i class="fa-solid fa-plus"></i> Carrito
       </button>
     </div>
@@ -1993,7 +1815,7 @@
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <a href="https://wa.me/573245706274?text=Hola%20John%2C%20agr%C3%A9game%20para%20ver%20tus%20estados%20de%20WhatsApp." target="_blank" rel="noopener" class="social-pill">
-        <i class="fa-brands fa-whatsapp" style="color:#16A34A; font-size:15px;"></i> Estados WhatsApp
+        <i class="fa-brands fa-whatsapp" style="font-size:15px;"></i> Estados WhatsApp
       </a>
       <a href="https://www.tiktok.com/@soyjohnstiven" target="_blank" rel="noopener" class="social-pill">
         <i class="fa-brands fa-tiktok"></i> @soyjohnstiven
@@ -2004,7 +1826,7 @@
 
 <script>
   const PHONE = "573245706274";
-  const DEF_IMG = 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80';
+  const DEF_IMG = 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=400&q=80';
 
   const SHEET_PUB_BASE = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQlEU_5RcCDy9eUMUupjhGSTr1AwbN7ZxUTQOb9IiDZH8rbxayJ-o17nEXxGGwi7rgmUpCOoc9DlMel/pub';
   const URL_PERFUMES_INM = `${SHEET_PUB_BASE}?gid=0&single=true&output=csv`;
@@ -2012,7 +1834,12 @@
   const URL_JOYAS_CAT = `${SHEET_PUB_BASE}?gid=1835000586&single=true&output=csv`;
   const URL_JOYAS_SORTEOS = `${SHEET_PUB_BASE}?gid=1408527128&single=true&output=csv`;
 
+  const PAGE_CHUNK = 24;
   let globalData = { 'perfumes-inmediata': [], 'joyas-catalogo': [] };
+  let filteredState = {
+    'perfumes-inmediata': { list: [], rendered: 0, tipo: 'perfumes' },
+    'joyas-catalogo': { list: [], rendered: 0, tipo: 'joyas' }
+  };
   let rawSorteoCSVs = { perfumes: '', joyas: '' };
   let sorteoMetaCache = { perfumes: null, joyas: null };
   let sorteoStatusFilter = { perfumes: 'all', joyas: 'all' };
@@ -2034,7 +1861,7 @@
     t.textContent = txt;
     t.classList.add('show');
     clearTimeout(t._tid);
-    t._tid = setTimeout(() => t.classList.remove('show'), 2100);
+    t._tid = setTimeout(() => t.classList.remove('show'), 1900);
   }
 
   function startLivePeopleTicker() {
@@ -2055,21 +1882,26 @@
     });
     const target = document.getElementById('view-' + viewName);
     if (target) target.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
     if (viewName === 'sorteos' && typeof confetti === 'function') {
-      confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 }, colors: ['#FF6600', '#FFA94D', '#0F172A'] });
+      confetti({ particleCount: 45, spread: 60, origin: { y: 0.6 }, colors: ['#FF6600', '#FF944D', '#FFFFFF'] });
     }
   }
 
-  function cotizarBodega() {
-    const val = (document.getElementById('bodegaInput')?.value || '').trim();
-    const msg = val
-      ? `Hola John, quiero cotizar estos perfumes a precio económico (por envío en Interrapidísimo):\n- ${val}`
-      : `Hola John, quiero cotizar estos perfumes a precio económico por envío:\n- `;
-    openWhatsApp(msg);
+  // ================= BUSCADOR CON DEBOUNCE RÁPIDO =================
+  let _homeSearchTimer = null;
+  function debouncedHomeSearch() {
+    clearTimeout(_homeSearchTimer);
+    _homeSearchTimer = setTimeout(runHomeQuickSearch, 100);
   }
 
-  // ================= BUSCADOR RÁPIDO EN INICIO =================
+  let _filterTimers = {};
+  function debouncedFilter(dataKey) {
+    clearTimeout(_filterTimers[dataKey]);
+    _filterTimers[dataKey] = setTimeout(() => filtrarCatalogo(dataKey), 100);
+  }
+
   function runHomeQuickSearch() {
     const inp = document.getElementById('homeGlobalSearch');
     const clearBtn = document.getElementById('clearHomeSearch');
@@ -2079,16 +1911,17 @@
     if (clearBtn) clearBtn.classList.toggle('visible', term.length > 0);
     if (!term) { box.classList.remove('visible'); return; }
 
-    const pHits = (globalData['perfumes-inmediata'] || []).filter(p => normalizeText(p.nombre).includes(term)).map(p => ({ ...p, _t: 'perfumes' }));
-    const jHits = (globalData['joyas-catalogo'] || []).filter(j => normalizeText(j.nombre).includes(term)).map(j => ({ ...j, _t: 'joyas' }));
+    const pHits = (globalData['perfumes-inmediata'] || []).filter(p => p.norm.includes(term));
+    const jHits = (globalData['joyas-catalogo'] || []).filter(j => j.norm.includes(term));
     const combined = [...pHits, ...jHits].slice(0, 8);
 
     box.classList.add('visible');
     document.getElementById('homeSearchCount').textContent = `${combined.length} encontrados`;
 
+    const grid = document.getElementById('grid-home-search');
     if (!combined.length) {
       const raw = inp.value.trim();
-      document.getElementById('grid-home-search').innerHTML = `
+      grid.innerHTML = `
         <div class="empty-state">
           <span>"${esc(raw)}" no está en entrega inmediata, pero lo revisamos en las +1.500 referencias de bodega.</span>
           <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, busco \\'${esc(raw)}\\'. ¿Me lo cotizas?')">
@@ -2097,7 +1930,7 @@
         </div>`;
       return;
     }
-    renderGrid(combined, 'grid-home-search', combined[0]._t || 'perfumes');
+    grid.innerHTML = combined.map((p, i) => buildCardHTML(p, p._t, i < 4)).join('');
   }
 
   function clearHomeQuickSearch() {
@@ -2106,8 +1939,9 @@
     runHomeQuickSearch();
   }
 
-  // ================= CARRITO =================
-  let cart = JSON.parse(localStorage.getItem('js_store_cart_v1') || '[]');
+  // ================= CARRITO INSTANTÁNEO (SIN RE-RENDERIZAR CATÁLOGOS) =================
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem('js_store_cart_v1') || '[]'); } catch (e) {}
   let cartDelivery = 'envio';
 
   function saveCart() {
@@ -2117,14 +1951,30 @@
     document.getElementById('floatCartCount').textContent = total;
     document.getElementById('floatingCartPill').classList.toggle('visible', total > 0);
   }
+
   function isInCart(nombre) { return cart.some(i => i.nombre === nombre); }
+
+  function syncCartButtonsInDOM(targetName) {
+    document.querySelectorAll('.btn-plus-cart').forEach(btn => {
+      const bName = btn.getAttribute('data-name');
+      if (targetName && bName !== targetName) return;
+      const added = isInCart(bName);
+      btn.classList.toggle('added', added);
+      btn.innerHTML = `<i class="fa-solid ${added ? 'fa-check' : 'fa-plus'}"></i>`;
+    });
+  }
 
   function toggleCartItem(nombre, foto, estado) {
     const idx = cart.findIndex(i => i.nombre === nombre);
-    if (idx > -1) { cart.splice(idx, 1); showToast('Quitado del carrito'); }
-    else { cart.push({ nombre, foto: foto || DEF_IMG, estado: estado || 'Disponible', qty: 1 }); showToast('Agregado al carrito'); }
+    if (idx > -1) {
+      cart.splice(idx, 1);
+      showToast('Quitado del carrito');
+    } else {
+      cart.push({ nombre, foto: foto || DEF_IMG, estado: estado || 'Disponible', qty: 1 });
+      showToast('Agregado al carrito');
+    }
     saveCart();
-    refreshAllGrids();
+    syncCartButtonsInDOM(nombre);
   }
 
   function addItemToCart(nombre, foto, estado, openDrawer = false) {
@@ -2132,25 +1982,26 @@
     if (found) found.qty += 1;
     else cart.push({ nombre, foto: foto || DEF_IMG, estado: estado || 'Disponible', qty: 1 });
     saveCart();
-    refreshAllGrids();
+    syncCartButtonsInDOM(nombre);
     if (openDrawer) toggleCartDrawer(true);
     else showToast('Agregado al carrito');
   }
 
   function stepCartQty(idx, delta) {
     if (!cart[idx]) return;
+    const itemName = cart[idx].nombre;
     cart[idx].qty += delta;
     if (cart[idx].qty <= 0) cart.splice(idx, 1);
     saveCart();
     renderCartDrawer();
-    refreshAllGrids();
+    syncCartButtonsInDOM(itemName);
   }
 
   function clearCart() {
     cart = [];
     saveCart();
     renderCartDrawer();
-    refreshAllGrids();
+    syncCartButtonsInDOM();
   }
 
   function toggleCartDrawer(open) {
@@ -2179,7 +2030,7 @@
     footBox.style.display = 'flex';
     box.innerHTML = cart.map((item, idx) => `
       <div class="cp-item">
-        <img src="${esc(item.foto)}" onerror="this.src='${DEF_IMG}'" alt="${esc(item.nombre)}">
+        <img src="${esc(item.foto)}" onerror="this.src='${DEF_IMG}'" decoding="async" alt="${esc(item.nombre)}">
         <div style="flex:1; min-width:0;">
           <div style="font-size:12.5px; font-weight:700;">${esc(splitJoyaTitle(item.nombre).title)}</div>
           <div style="font-size:11px; color:var(--accent); font-weight:700;">${esc(item.estado)}</div>
@@ -2202,7 +2053,7 @@
     openWhatsApp(`Hola John, quiero hacer este pedido:\n${lines}\n\n${datos}`);
   }
 
-  // ================= MÚSICA AUTO-ACTIVA =================
+  // ================= MÚSICA AUTO-ACTIVA SIN FRENAR LA CARGA =================
   const MUSIC_START_SEC = 20, MUSIC_SOFT_VOL = 0.16;
   let musicJumped = false, musicPlaying = false, userPausedMusic = false;
   let musicSources = [], musicSourceIdx = 0;
@@ -2232,7 +2083,6 @@
     if (musicSourceIdx >= musicSources.length) return;
     a.src = musicSources[musicSourceIdx];
     a.volume = MUSIC_SOFT_VOL;
-    a.load();
   }
 
   function tryForceAutoPlay() {
@@ -2284,12 +2134,13 @@
       }
     };
     audio.addEventListener('loadedmetadata', () => jumpToStartSecond(audio));
-    audio.addEventListener('canplay', () => {
-      jumpToStartSecond(audio);
-      if (!userPausedMusic && !musicPlaying) tryForceAutoPlay();
-    });
-    applyNextAudioSource(audio);
-    tryForceAutoPlay();
+    audio.addEventListener('canplay', () => jumpToStartSecond(audio));
+
+    // Diferir 600ms para dar prioridad total a las imágenes del inicio
+    setTimeout(() => {
+      applyNextAudioSource(audio);
+      tryForceAutoPlay();
+    }, 600);
   }
 
   function updateMusicUI() {
@@ -2324,7 +2175,7 @@
     }
   }
 
-  // ================= CATÁLOGOS Y CSV =================
+  // ================= CATÁLOGOS VELOCES (CARGA PROGRESIVA EN LOTES) =================
   function shuffleItems(arr) {
     const c = [...arr];
     for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
@@ -2337,7 +2188,7 @@
     title = title.replace(/[\s\-/|]+$/g, '').replace(/\s{2,}/g, ' ').trim();
     return { title: title || rawName, subtitle: details.join(' · ') };
   }
-  function formatImageLink(fotoStr, size = 500) {
+  function formatImageLink(fotoStr, size = 400) {
     const url = String(fotoStr || '').trim();
     if (!url) return DEF_IMG;
     if (url.includes('drive.google.com')) {
@@ -2356,19 +2207,18 @@
     if (f !== '' || row.length) { row.push(f); rows.push(row); }
     return rows;
   }
-  function matchesJoyaCategory(nombre, filterKey) {
+  function matchesJoyaCategory(normName, filterKey) {
     if (filterKey === 'todos') return true;
-    const n = normalizeText(nombre);
-    if (filterKey === 'cadenas') return n.includes('cadena');
-    if (filterKey === 'topos') return n.includes('topo') || n.includes('arete');
-    if (filterKey === 'dijes') return n.includes('dije');
+    if (filterKey === 'cadenas') return normName.includes('cadena');
+    if (filterKey === 'topos') return normName.includes('topo') || normName.includes('arete');
+    if (filterKey === 'dijes') return normName.includes('dije');
     return true;
   }
   function updateJoyaFilterCounts(lista) {
     document.getElementById('count-todos').textContent = lista.length;
-    document.getElementById('count-cadenas').textContent = lista.filter(p => matchesJoyaCategory(p.nombre, 'cadenas')).length;
-    document.getElementById('count-topos').textContent = lista.filter(p => matchesJoyaCategory(p.nombre, 'topos')).length;
-    document.getElementById('count-dijes').textContent = lista.filter(p => matchesJoyaCategory(p.nombre, 'dijes')).length;
+    document.getElementById('count-cadenas').textContent = lista.filter(p => matchesJoyaCategory(p.norm, 'cadenas')).length;
+    document.getElementById('count-topos').textContent = lista.filter(p => matchesJoyaCategory(p.norm, 'topos')).length;
+    document.getElementById('count-dijes').textContent = lista.filter(p => matchesJoyaCategory(p.norm, 'dijes')).length;
   }
   function setJoyaFilter(filterKey, btnEl) {
     activeJoyaFilter = filterKey;
@@ -2381,49 +2231,67 @@
     openWhatsApp(q ? `Hola John, busqué "${q}" en tu página y no apareció en entrega inmediata. ¿Me lo consigues por bodega?` : 'Hola John, quiero consultar por un perfume.');
   }
 
-  function renderGrid(lista, containerId, tipo) {
-    const grid = document.getElementById(containerId);
-    if (!grid) return;
-    if (!lista.length) {
-      grid.innerHTML = tipo === 'perfumes'
+  function buildCardHTML(p, tipo, eager = false) {
+    const itemTipo = p._t || tipo;
+    const isAgotado = p.isAgotado;
+    const added = isInCart(p.nombre);
+    const wspMsg = itemTipo === 'joyas'
+      ? `Hola John, ¿qué precio tiene esta joya?\n- ${p.nombre}`
+      : `Hola John, ¿qué precio tiene hoy el perfume ${p.nombre} y hay descuento?`;
+    const info = p.titleInfo;
+
+    return `
+      <article class="prod-card">
+        <div class="prod-photo"
+             data-img="${esc(p.foto)}" data-img-hd="${esc(p.fotoHD)}"
+             data-title="${esc(p.nombre)}" data-estado="${esc(p.estado)}"
+             data-wa="${esc(wspMsg)}" onclick="${isAgotado ? '' : 'openZoomModal(this)'}">
+          ${isAgotado ? `<div class="agotado-layer"><span>Llegan pronto</span></div>` : `<span class="hd-tag"><i class="fa-solid fa-magnifying-glass-plus"></i> HD</span>`}
+          <img src="${esc(p.foto)}" onerror="this.src='${DEF_IMG}'" ${eager ? '' : 'loading="lazy"'} decoding="async" alt="${esc(p.nombre)}">
+        </div>
+        <h3 class="prod-title">${esc(info.title)}</h3>
+        ${info.subtitle ? `<div class="prod-sub">${esc(info.subtitle)}</div>` : ''}
+        <div class="prod-state">${esc(p.estado)}</div>
+        <div class="prod-btns">
+          <button type="button" class="btn-ask-wa" ${isAgotado ? 'disabled' : `data-wa="${esc(wspMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))"`}>
+            ${isAgotado ? 'Agotado' : '<i class="fa-brands fa-whatsapp"></i> Pedir'}
+          </button>
+          ${isAgotado ? '' : `
+          <button type="button" class="btn-plus-cart${added ? ' added' : ''}"
+                  data-name="${esc(p.nombre)}" data-foto="${esc(p.foto)}" data-estado="${esc(p.estado)}"
+                  onclick="toggleCartItem(this.getAttribute('data-name'), this.getAttribute('data-foto'), this.getAttribute('data-estado'))">
+            <i class="fa-solid ${added ? 'fa-check' : 'fa-plus'}"></i>
+          </button>`}
+        </div>
+      </article>`;
+  }
+
+  function renderInitialChunk(dataKey) {
+    const state = filteredState[dataKey];
+    const grid = document.getElementById('grid-' + dataKey);
+    if (!grid || !state) return;
+
+    if (!state.list.length) {
+      grid.innerHTML = state.tipo === 'perfumes'
         ? `<div class="empty-state"><span>No está hoy en entrega inmediata, pero pregúntame entre las +1.500 referencias de bodega.</span><button type="button" class="btn-orange" onclick="preguntarDisponibilidadPerfume()"><i class="fa-brands fa-whatsapp"></i> Preguntarle a John</button></div>`
         : `<div class="empty-state">Sin resultados con ese filtro.</div>`;
+      state.rendered = 0;
       return;
     }
-    grid.innerHTML = lista.map(p => {
-      const itemTipo = p._t || tipo;
-      const isAgotado = p.estado.toLowerCase().includes('agotad');
-      const added = isInCart(p.nombre);
-      const wspMsg = itemTipo === 'joyas'
-        ? `Hola John, ¿qué precio tiene esta joya?\n- ${p.nombre}`
-        : `Hola John, ¿qué precio tiene hoy el perfume ${p.nombre} y hay descuento?`;
-      const info = itemTipo === 'joyas' ? splitJoyaTitle(p.nombre) : { title: p.nombre, subtitle: '' };
 
-      return `
-        <article class="prod-card">
-          <div class="prod-photo"
-               data-img="${esc(p.foto)}" data-img-hd="${esc(p.fotoHD)}"
-               data-title="${esc(p.nombre)}" data-estado="${esc(p.estado)}"
-               data-wa="${esc(wspMsg)}" onclick="${isAgotado ? '' : 'openZoomModal(this)'}">
-            ${isAgotado ? `<div class="agotado-layer"><span>Llegan pronto</span></div>` : `<span class="hd-tag"><i class="fa-solid fa-magnifying-glass-plus"></i> HD</span>`}
-            <img src="${esc(p.foto)}" onerror="this.src='${DEF_IMG}'" loading="lazy" alt="${esc(p.nombre)}">
-          </div>
-          <h3 class="prod-title">${esc(info.title)}</h3>
-          ${info.subtitle ? `<div class="prod-sub">${esc(info.subtitle)}</div>` : ''}
-          <div class="prod-state">${esc(p.estado)}</div>
-          <div class="prod-btns">
-            <button type="button" class="btn-ask-wa" ${isAgotado ? 'disabled' : `data-wa="${esc(wspMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))"`}>
-              ${isAgotado ? 'Llegan pronto' : '<i class="fa-brands fa-whatsapp"></i> Precio hoy'}
-            </button>
-            ${isAgotado ? '' : `
-            <button type="button" class="btn-plus-cart${added ? ' added' : ''}"
-                    data-name="${esc(p.nombre)}" data-foto="${esc(p.foto)}" data-estado="${esc(p.estado)}"
-                    onclick="toggleCartItem(this.getAttribute('data-name'), this.getAttribute('data-foto'), this.getAttribute('data-estado'))">
-              <i class="fa-solid ${added ? 'fa-check' : 'fa-plus'}"></i>
-            </button>`}
-          </div>
-        </article>`;
-    }).join('');
+    const slice = state.list.slice(0, PAGE_CHUNK);
+    state.rendered = slice.length;
+    grid.innerHTML = slice.map((p, idx) => buildCardHTML(p, state.tipo, idx < 6)).join('');
+  }
+
+  function appendNextChunk(dataKey) {
+    const state = filteredState[dataKey];
+    const grid = document.getElementById('grid-' + dataKey);
+    if (!grid || !state || state.rendered >= state.list.length) return;
+
+    const nextSlice = state.list.slice(state.rendered, state.rendered + PAGE_CHUNK);
+    state.rendered += nextSlice.length;
+    grid.insertAdjacentHTML('beforeend', nextSlice.map(p => buildCardHTML(p, state.tipo, false)).join(''));
   }
 
   function filtrarCatalogo(dataKey) {
@@ -2433,15 +2301,18 @@
     if (clearBtn) clearBtn.classList.toggle('visible', term.length > 0);
 
     const filtrados = (globalData[dataKey] || []).filter(p => {
-      const okText = !term || normalizeText(p.nombre).includes(term);
-      const okCat = dataKey === 'joyas-catalogo' ? matchesJoyaCategory(p.nombre, activeJoyaFilter) : true;
+      const okText = !term || p.norm.includes(term);
+      const okCat = dataKey === 'joyas-catalogo' ? matchesJoyaCategory(p.norm, activeJoyaFilter) : true;
       return okText && okCat;
     });
+
     if (dataKey === 'perfumes-inmediata') {
       const askBtn = document.getElementById('btnAskPerfumeWa');
       if (askBtn) askBtn.style.display = (term.length > 0 && filtrados.length === 0) ? 'inline-flex' : 'none';
     }
-    renderGrid(filtrados, 'grid-' + dataKey, dataKey.split('-')[0]);
+
+    filteredState[dataKey].list = filtrados;
+    renderInitialChunk(dataKey);
   }
 
   function limpiarBusqueda(dataKey) {
@@ -2450,15 +2321,8 @@
     filtrarCatalogo(dataKey);
   }
 
-  function refreshAllGrids() {
-    filtrarCatalogo('joyas-catalogo');
-    filtrarCatalogo('perfumes-inmediata');
-    if (document.getElementById('homeGlobalSearch')?.value) runHomeQuickSearch();
-  }
-
-  function isComboPublished(nombre) {
-    const n = normalizeText(nombre).trim();
-    return n.startsWith('combo') || n === 'duo perfecto' || n.startsWith('duo ');
+  function isComboPublished(normName) {
+    return normName.startsWith('combo') || normName === 'duo perfecto' || normName.startsWith('duo ');
   }
 
   // ================= LUPA HD =================
@@ -2538,7 +2402,7 @@
     const t = document.getElementById('hlrTitle')?.dataset?.tipo || 'perfumes';
     switchView('sorteos');
     switchSorteoType(t);
-    setTimeout(() => pickRandomFreeSlot(), 220);
+    setTimeout(() => pickRandomFreeSlot(), 160);
   }
   function pickRandomFreeSlot() {
     const tipo = currentSorteoType;
@@ -2556,7 +2420,7 @@
     document.getElementById('luckyReserveBtn').onclick = () => openWhatsApp(wa);
     document.getElementById('luckyResultBar').classList.add('visible');
     if (typeof confetti === 'function') {
-      confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 }, colors: ['#FF6600', '#FFA94D'] });
+      confetti({ particleCount: 38, spread: 50, origin: { y: 0.7 }, colors: ['#FF6600', '#FFA94D'] });
     }
   }
 
@@ -2613,9 +2477,9 @@
 
     return `
       <div class="sorteo-cols">
-        <div class="prize-panel crystal-surface">
+        <div class="prize-panel orange-crystal">
           <div class="prize-top-flex ${hasImg ? 'has-img' : ''}">
-            ${hasImg ? `<img src="${esc(formatImageLink(rawFoto, 900))}" alt="${esc(title)}" onerror="this.style.display='none'">` : ''}
+            ${hasImg ? `<img src="${esc(formatImageLink(rawFoto, 700))}" decoding="async" alt="${esc(title)}" onerror="this.style.display='none'">` : ''}
             <div style="min-width:0;">
               <span style="font-size:11px; font-weight:800; color:var(--accent); text-transform:uppercase;">${tipo === 'joyas' ? 'Oro Laminado 18k' : 'Perfumería Original'}</span>
               <h3 style="font-size:19px; font-weight:800; margin-top:2px; line-height:1.2;">${esc(title)}</h3>
@@ -2623,14 +2487,14 @@
             </div>
           </div>
           ${desc ? `<p style="font-size:13px; color:var(--text-muted); line-height:1.45; margin-top:8px;">${esc(desc)}</p>` : ''}
-          <p style="font-size:12px; color:var(--text-muted); border-top:1px solid rgba(15,23,42,0.08); margin-top:10px; padding-top:10px; line-height:1.45;">
+          <p style="font-size:12px; color:var(--text-muted); border-top:1px solid var(--crystal-border); margin-top:10px; padding-top:10px; line-height:1.45;">
             Juega cuando se venda la <b style="color:var(--text-dark);">totalidad de los números</b> · 30 puestos (3 números c/u).
           </p>
         </div>
-        <div class="board-panel crystal-surface">
+        <div class="board-panel orange-crystal">
           <div style="margin-bottom:13px;">
             <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:6px;">
-              <span style="color:var(--accent);">Quedan ${total - ocu} de 30 disponibles</span>
+              <span style="color:var(--accent-dark);">Quedan ${total - ocu} de 30 disponibles</span>
               <span>${pct}% vendido</span>
             </div>
             <div class="lrc-progress-track" style="margin-top:0;"><div class="lrc-progress-fill" style="width:${pct}%;"></div></div>
@@ -2646,13 +2510,24 @@
       </div>`;
   }
 
+  // Caché Instantánea: muestra en 0ms y solo re-renderiza si el Sheet cambió de verdad
   function cargarConCache(key, url, cb) {
-    try { const c = localStorage.getItem(key); if (c) cb(c); } catch (e) {}
-    fetch(url + '&t=' + Date.now()).then(r => r.text()).then(csv => {
-      if (!csv || csv.length < 10) return;
-      try { localStorage.setItem(key, csv); } catch (e) {}
-      cb(csv);
-    }).catch(() => {});
+    let cached = null;
+    try {
+      cached = localStorage.getItem(key);
+      if (cached) cb(cached);
+    } catch (e) {}
+
+    fetch(url + '&t=' + Date.now())
+      .then(r => r.text())
+      .then(csv => {
+        if (!csv || csv.length < 10) return;
+        if (csv !== cached) {
+          try { localStorage.setItem(key, csv); } catch (e) {}
+          cb(csv);
+        }
+      })
+      .catch(() => {});
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -2663,6 +2538,22 @@
       const el = document.getElementById(id);
       if (el) el.innerHTML = Array.from({ length: 8 }).map(() => '<div class="skel-box"></div>').join('');
     });
+
+    // Observador para carga infinita fluida sin congelar el navegador
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          if (entry.target.id === 'sentinel-perfumes-inmediata') appendNextChunk('perfumes-inmediata');
+          if (entry.target.id === 'sentinel-joyas-catalogo') appendNextChunk('joyas-catalogo');
+        });
+      }, { rootMargin: '450px' });
+
+      const s1 = document.getElementById('sentinel-perfumes-inmediata');
+      const s2 = document.getElementById('sentinel-joyas-catalogo');
+      if (s1) io.observe(s1);
+      if (s2) io.observe(s2);
+    }
 
     const stage = document.getElementById('zoomStage');
     stage.addEventListener('dblclick', () => { zoomState.scale = zoomState.scale > 1.2 ? 1 : 2.6; applyZoomTransform(); });
@@ -2707,10 +2598,21 @@
       const list = rows.slice(1).map(c => {
         const nombre = String(c?.[0] || '').replace(/"/g, '').trim();
         if (!nombre) return null;
-        return { nombre, estado: String(c?.[1] || '').replace(/"/g, '').trim(), foto: formatImageLink(c?.[2], 500), fotoHD: formatImageLink(c?.[2], 2000) };
+        const estado = String(c?.[1] || '').replace(/"/g, '').trim();
+        return {
+          nombre,
+          norm: normalizeText(nombre),
+          estado,
+          isAgotado: estado.toLowerCase().includes('agotad'),
+          titleInfo: { title: nombre, subtitle: '' },
+          foto: formatImageLink(c?.[2], 360),
+          fotoHD: formatImageLink(c?.[2], 1600),
+          _t: 'perfumes'
+        };
       }).filter(Boolean);
+
       globalData['perfumes-inmediata'] = shuffleItems(list);
-      const avail = globalData['perfumes-inmediata'].find(p => !p.estado.toLowerCase().includes('agotad'));
+      const avail = globalData['perfumes-inmediata'].find(p => !p.isAgotado);
       if (avail) document.getElementById('portalPerfumeCover').src = avail.foto;
       filtrarCatalogo('perfumes-inmediata');
     });
@@ -2719,10 +2621,23 @@
       const list = parseCSV(csv).slice(1).map(c => {
         const nombre = String(c?.[0] || '').replace(/"/g, '').trim();
         if (!nombre) return null;
-        return { nombre, estado: String(c?.[1] || '').replace(/"/g, '').trim(), foto: formatImageLink(c?.[2], 500), fotoHD: formatImageLink(c?.[2], 2000) };
+        const norm = normalizeText(nombre).trim();
+        if (isComboPublished(norm)) return null;
+        const estado = String(c?.[1] || '').replace(/"/g, '').trim();
+        return {
+          nombre,
+          norm,
+          estado,
+          isAgotado: estado.toLowerCase().includes('agotad'),
+          titleInfo: splitJoyaTitle(nombre),
+          foto: formatImageLink(c?.[2], 360),
+          fotoHD: formatImageLink(c?.[2], 1600),
+          _t: 'joyas'
+        };
       }).filter(Boolean);
-      globalData['joyas-catalogo'] = shuffleItems(list.filter(p => !isComboPublished(p.nombre)));
-      const avail = globalData['joyas-catalogo'].find(p => !p.estado.toLowerCase().includes('agotad'));
+
+      globalData['joyas-catalogo'] = shuffleItems(list);
+      const avail = globalData['joyas-catalogo'].find(p => !p.isAgotado);
       if (avail) document.getElementById('portalOroCover').src = avail.foto;
       updateJoyaFilterCounts(globalData['joyas-catalogo']);
       filtrarCatalogo('joyas-catalogo');
