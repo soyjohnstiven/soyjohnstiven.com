@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F4F6FA">
 <title>John Stiven · Perfumería Original & Oro Laminado 18k</title>
 
 <link rel="preconnect" href="https://docs.google.com" crossorigin>
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 
 <meta property="og:title" content="John Stiven · Perfumería Original & Oro Laminado 18k">
-<meta property="og:description" content="Entregas hoy mismo en Medellín hasta las 10:00 p. m., precios especiales por envío nacional y Oro Laminado 18k con 5 años de garantía.">
+<meta property="og:description" content="Perfumería 100 % Original y Oro Laminado 18k con 5 años de garantía. Medellín y envíos nacionales.">
 <meta property="og:url" content="https://www.soyjohnstiven.com">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w800">
@@ -20,27 +20,38 @@
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
   :root {
-    --bg-main: #FFFFFF;
-    --bg-pastel: #F8F9FC;
-    --bg-warm: #FFF5EE;
-    --bg-mint: #ECFDF5;
+    --bg-base: #F2F4F8;
     --accent: #FF6600;
-    --accent-hover: #E65800;
-    --accent-border: rgba(255, 102, 0, 0.25);
+    --accent-light: #FF8533;
+    --accent-grad: linear-gradient(180deg, #FF7B24 0%, #FF5900 100%);
+    --accent-tint: rgba(255, 102, 0, 0.10);
+    --accent-border: rgba(255, 102, 0, 0.28);
     --text-dark: #0F172A;
-    --text-muted: #64748B;
+    --text-muted: #5B677D;
     --green-wa: #16A34A;
-    --border: #E8ECF4;
-    --border-strong: #D5DCE8;
-    --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.04);
-    --shadow-md: 0 18px 42px rgba(15, 23, 42, 0.08);
-    --shadow-orange: 0 14px 30px rgba(255, 102, 0, 0.24);
-    --radius-xl: 24px;
-    --radius-lg: 18px;
-    --max-w: 1200px;
+
+    /* Apple Crystal / Liquid Glass Tokens */
+    --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.52) 100%);
+    --glass-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%);
+    --glass-warm: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 237, 222, 0.62) 100%);
+    --glass-border: rgba(255, 255, 255, 0.92);
+    --glass-edge: rgba(15, 23, 42, 0.06);
+    --glass-blur: blur(28px) saturate(190%);
+    --glass-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.98),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.45),
+      0 14px 34px -8px rgba(15, 23, 42, 0.07);
+    --glass-shadow-hover:
+      inset 0 1px 1px rgba(255, 255, 255, 1),
+      0 20px 42px -10px rgba(255, 102, 0, 0.14);
+
+    --radius-xl: 26px;
+    --radius-lg: 20px;
+    --radius-md: 15px;
+    --max-w: 1180px;
     --spring: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -55,9 +66,9 @@
     width: 100%;
     max-width: 100%;
     min-height: 100%;
-    background: var(--bg-pastel);
+    background: var(--bg-base);
     color: var(--text-dark);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
     scroll-behavior: smooth;
@@ -66,53 +77,59 @@
   body.modal-open { overflow: hidden; }
 
   h1, h2, h3, .font-heading {
-    font-family: 'Montserrat', sans-serif;
-    letter-spacing: -0.025em;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.03em;
   }
 
-  /* Halos decorativos suaves en el fondo */
-  .ambient-bg {
+  /* ================= FONDO MESH CRYSTAL (DA PROFUNDIDAD AL VIDRIO) ================= */
+  .crystal-mesh {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 0;
     overflow: hidden;
+    background:
+      radial-gradient(circle at 12% 14%, rgba(255, 102, 0, 0.15) 0%, transparent 42%),
+      radial-gradient(circle at 88% 18%, rgba(255, 168, 96, 0.18) 0%, transparent 45%),
+      radial-gradient(circle at 50% 85%, rgba(214, 226, 248, 0.55) 0%, transparent 52%),
+      linear-gradient(180deg, #F7F9FC 0%, #EEF2F8 100%);
   }
-  .ambient-orb {
+  .crystal-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.5;
-    animation: floatOrb 14s ease-in-out infinite alternate;
+    filter: blur(70px);
+    opacity: 0.65;
+    animation: driftOrb 13s ease-in-out infinite alternate;
   }
-  .ambient-orb.orb-1 {
-    width: 340px;
-    height: 340px;
-    background: rgba(255, 102, 0, 0.11);
-    top: -100px;
-    right: -80px;
+  .crystal-orb.o1 {
+    width: 320px;
+    height: 320px;
+    background: rgba(255, 102, 0, 0.16);
+    top: -70px;
+    right: -50px;
   }
-  .ambient-orb.orb-2 {
-    width: 300px;
-    height: 300px;
-    background: rgba(251, 191, 36, 0.1);
-    bottom: 8%;
-    left: -100px;
-    animation-delay: -6s;
+  .crystal-orb.o2 {
+    width: 290px;
+    height: 290px;
+    background: rgba(255, 184, 108, 0.18);
+    bottom: 6%;
+    left: -70px;
+    animation-delay: -5s;
   }
-  @keyframes floatOrb {
+  @keyframes driftOrb {
     0% { transform: translate3d(0, 0, 0) scale(1); }
-    100% { transform: translate3d(24px, 28px, 0) scale(1.08); }
+    100% { transform: translate3d(24px, 30px, 0) scale(1.08); }
   }
 
-  /* ================= CINTA SUPERIOR FLUIDA ================= */
+  /* ================= CINTA SUPERIOR CRYSTAL ================= */
   .top-marquee {
     position: relative;
     z-index: 10;
     width: 100%;
-    max-width: 100%;
-    background: linear-gradient(90deg, #FFF5EE 0%, #FFFFFF 50%, #FFF5EE 100%);
-    border-bottom: 1px solid var(--accent-border);
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border-bottom: 1px solid var(--glass-border);
     overflow: hidden;
     white-space: nowrap;
     padding: 7px 0;
@@ -122,8 +139,8 @@
   }
   .marquee-track {
     display: inline-flex;
-    gap: 40px;
-    animation: slideMarquee 26s linear infinite;
+    gap: 38px;
+    animation: slideMarquee 25s linear infinite;
   }
   .marquee-track span b { color: var(--accent); font-weight: 800; }
   @keyframes slideMarquee {
@@ -131,16 +148,17 @@
     to { transform: translateX(-50%); }
   }
 
-  /* ================= HEADER PRINCIPAL ================= */
+  /* ================= HEADER APPLE LIQUID GLASS ================= */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 900;
     width: 100%;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(232, 236, 244, 0.95);
+    background: rgba(255, 255, 255, 0.66);
+    backdrop-filter: blur(30px) saturate(200%);
+    -webkit-backdrop-filter: blur(30px) saturate(200%);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
   }
   .header-row {
     max-width: var(--max-w);
@@ -169,14 +187,14 @@
   .logo-box {
     width: 36px;
     height: 36px;
-    border-radius: 10px;
-    background: #FFFFFF;
-    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #FFFFFF;
     padding: 3px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     flex-shrink: 0;
   }
   .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -193,8 +211,9 @@
     width: 35px;
     height: 35px;
     border-radius: 50%;
-    border: 1.5px solid var(--border-strong);
-    background: #FFFFFF;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: inset 0 1px 1px #FFF, 0 4px 10px rgba(15, 23, 42, 0.05);
     color: var(--text-muted);
     cursor: pointer;
     display: inline-flex;
@@ -204,37 +223,38 @@
     flex-shrink: 0;
     transition: all 0.25s var(--spring);
   }
-  .music-btn:hover { border-color: var(--accent); color: var(--accent); }
   .music-btn.playing {
-    background: var(--bg-warm);
-    border-color: var(--accent);
+    background: rgba(255, 102, 0, 0.14);
+    border-color: rgba(255, 102, 0, 0.4);
     color: var(--accent);
     animation: musicPulse 2s infinite;
   }
   @keyframes musicPulse {
-    0% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.35); }
+    0% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.32); }
     70% { box-shadow: 0 0 0 8px rgba(255, 102, 0, 0); }
     100% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0); }
   }
 
+  /* Control segmentado tipo Apple iOS */
   .web-nav {
     display: flex;
     align-items: center;
-    gap: 4px;
-    background: var(--bg-pastel);
-    padding: 5px;
-    border-radius: 100px;
-    border: 1px solid var(--border);
+    gap: 3px;
+    background: rgba(15, 23, 42, 0.05);
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
   }
   .nav-tab {
     background: transparent;
     border: none;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     color: var(--text-muted);
-    padding: 8px 15px;
-    border-radius: 100px;
+    padding: 7px 15px;
+    border-radius: 999px;
     cursor: pointer;
     transition: all 0.22s var(--spring);
     white-space: nowrap;
@@ -242,9 +262,9 @@
   }
   .nav-tab:hover { color: var(--text-dark); }
   .nav-tab.active {
-    background: #FFFFFF;
+    background: rgba(255, 255, 255, 0.94);
     color: var(--accent);
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 #FFFFFF;
   }
 
   .header-right {
@@ -254,11 +274,12 @@
     flex-shrink: 0;
   }
   .btn-raffle-top {
-    background: var(--bg-warm);
+    background: rgba(255, 255, 255, 0.75);
     color: var(--accent);
-    border: 1px solid var(--accent-border);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 #FFF, 0 4px 12px rgba(15, 23, 42, 0.05);
     padding: 8px 13px;
-    border-radius: 100px;
+    border-radius: 999px;
     font-family: inherit;
     font-size: 12px;
     font-weight: 800;
@@ -268,14 +289,14 @@
     gap: 6px;
     transition: all 0.2s var(--spring);
   }
-  .btn-raffle-top:hover { background: var(--accent); color: #FFFFFF; }
+  .btn-raffle-top:hover { background: #FFFFFF; transform: translateY(-1px); }
 
   .btn-cart-top {
-    background: var(--accent);
+    background: var(--accent-grad);
     color: #FFFFFF;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.35);
     padding: 8px 14px;
-    border-radius: 100px;
+    border-radius: 999px;
     font-family: inherit;
     font-size: 12px;
     font-weight: 800;
@@ -283,10 +304,10 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    box-shadow: 0 5px 14px rgba(255, 102, 0, 0.25);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 6px 16px rgba(255, 102, 0, 0.28);
     transition: all 0.2s var(--spring);
   }
-  .btn-cart-top:hover { background: var(--accent-hover); }
+  .btn-cart-top:hover { transform: translateY(-1px); }
   .cart-pill-num {
     background: #FFFFFF;
     color: var(--accent);
@@ -294,7 +315,7 @@
     font-weight: 800;
     min-width: 20px;
     height: 20px;
-    border-radius: 100px;
+    border-radius: 999px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -304,8 +325,8 @@
   .mobile-menu-bar {
     display: none;
     width: 100%;
-    background: rgba(255, 255, 255, 0.96);
-    border-top: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.55);
+    border-top: 1px solid rgba(255, 255, 255, 0.75);
     padding: 7px 12px;
     gap: 6px;
     overflow-x: auto;
@@ -326,44 +347,95 @@
     width: 100%;
     max-width: var(--max-w);
     margin: 0 auto;
-    padding: 24px 18px 80px;
+    padding: 22px 18px 80px;
     min-height: 76vh;
   }
 
   .view-section { display: none; width: 100%; min-width: 0; }
   .view-section.active {
     display: block;
-    animation: viewReveal 0.38s var(--spring);
+    animation: viewReveal 0.36s var(--spring);
   }
   @keyframes viewReveal {
-    from { opacity: 0; transform: translateY(12px); }
+    from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .stagger-1 { animation: staggerUp 0.5s var(--spring) 0.03s both; }
-  .stagger-2 { animation: staggerUp 0.5s var(--spring) 0.10s both; }
-  .stagger-3 { animation: staggerUp 0.5s var(--spring) 0.17s both; }
-  .stagger-4 { animation: staggerUp 0.5s var(--spring) 0.24s both; }
-  @keyframes staggerUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
+  /* Superficie Base Crystal */
+  .crystal-surface {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    outline: 1px solid var(--glass-edge);
   }
 
-  /* ================= 1. HERO PRINCIPAL ================= */
+  /* ================= NOTIFICACIÓN APPLE CRYSTAL (BONO PRIMEROS 10) ================= */
+  .apple-bonus-banner {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 236, 220, 0.78) 100%);
+    backdrop-filter: blur(24px) saturate(190%);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    border: 1px solid #FFFFFF;
+    outline: 1px solid rgba(255, 102, 0, 0.22);
+    box-shadow:
+      inset 0 1px 1px #FFFFFF,
+      0 10px 26px -6px rgba(255, 102, 0, 0.16);
+    border-radius: 18px;
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .abb-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: var(--accent-grad);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(255, 102, 0, 0.3);
+  }
+  .abb-body {
+    min-width: 0;
+    flex: 1;
+  }
+  .abb-tag {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .abb-text {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.35;
+  }
+  .abb-text b {
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  /* ================= 1. INICIO CORTANTE, DIRECTO Y CRYSTAL ================= */
   .hero-bento {
     display: grid;
-    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
-    gap: 18px;
-    margin-bottom: 20px;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 16px;
+    margin-bottom: 16px;
     width: 100%;
   }
 
   .hero-main-card {
-    background: linear-gradient(135deg, #FFFFFF 0%, #FFFBF8 100%);
-    border: 1px solid var(--border);
     border-radius: var(--radius-xl);
-    padding: 28px;
-    box-shadow: var(--shadow-sm);
+    padding: 26px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -375,15 +447,17 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: var(--bg-mint);
-    border: 1px solid rgba(22, 163, 74, 0.22);
+    background: rgba(236, 253, 245, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    outline: 1px solid rgba(22, 163, 74, 0.2);
     color: #15803D;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 800;
     padding: 5px 12px;
-    border-radius: 100px;
+    border-radius: 999px;
     width: fit-content;
     margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);
   }
   .pulse-ring {
     width: 8px;
@@ -406,11 +480,11 @@
   }
 
   .hero-headline {
-    font-size: clamp(23px, 3.5vw, 36px);
+    font-size: clamp(24px, 3.4vw, 35px);
     font-weight: 900;
-    line-height: 1.14;
+    line-height: 1.1;
     color: var(--text-dark);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .hero-headline span {
     background: linear-gradient(135deg, #FF6600 0%, #FF8C38 100%);
@@ -418,27 +492,30 @@
     -webkit-text-fill-color: transparent;
   }
   .hero-lead {
-    font-size: 14px;
-    line-height: 1.56;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
     color: var(--text-muted);
   }
-  .hero-lead b { color: var(--text-dark); }
+  .hero-lead b { color: var(--text-dark); font-weight: 800; }
 
   .hero-search-bar {
-    background: #FFFFFF;
-    border: 1.5px solid var(--border-strong);
-    border-radius: 15px;
-    padding: 6px 8px 6px 14px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #FFFFFF;
+    outline: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 16px;
+    padding: 5px 8px 5px 14px;
     display: flex;
     align-items: center;
     gap: 9px;
     width: 100%;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 18px rgba(15, 23, 42, 0.04);
+    transition: outline-color 0.2s, box-shadow 0.2s, background 0.2s;
   }
   .hero-search-bar:focus-within {
-    border-color: var(--accent);
-    box-shadow: 0 8px 22px rgba(255, 102, 0, 0.13);
+    background: #FFFFFF;
+    outline: 1.5px solid var(--accent);
+    box-shadow: 0 8px 24px rgba(255, 102, 0, 0.14);
   }
   .hero-search-bar i.fa-magnifying-glass { color: var(--accent); font-size: 15px; flex-shrink: 0; }
   .hero-search-bar input {
@@ -447,66 +524,36 @@
     width: 100%;
     min-width: 0;
     font-family: inherit;
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--text-dark);
     outline: none;
-    padding: 7px 0;
-  }
-
-  .quick-tags-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-top: 10px;
-  }
-  .q-tag {
-    background: var(--bg-pastel);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    font-family: inherit;
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 5px 11px;
-    border-radius: 100px;
-    cursor: pointer;
-    transition: all 0.2s var(--spring);
-  }
-  .q-tag:hover {
-    background: var(--bg-warm);
-    color: var(--accent);
-    border-color: var(--accent-border);
+    padding: 8px 0;
   }
 
   .quick-results-box {
     display: none;
-    background: #FFFFFF;
-    border: 1px solid var(--accent-border);
     border-radius: var(--radius-lg);
     padding: 16px;
-    margin-bottom: 20px;
-    box-shadow: var(--shadow-md);
+    margin-bottom: 16px;
   }
   .quick-results-box.visible { display: block; }
 
-  /* Tarjeta Derecha: DINÁMICA ACTIVA */
+  /* Tarjeta Derecha: DINÁMICA ACTIVA CRYSTAL */
   .live-raffle-card {
-    background: linear-gradient(150deg, #FFFFFF 0%, #FFF3E8 100%);
-    border: 1px solid var(--accent-border);
+    background: var(--glass-warm);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    outline: 1px solid rgba(255, 102, 0, 0.2);
+    box-shadow: var(--glass-shadow);
     border-radius: var(--radius-xl);
-    padding: 24px;
-    box-shadow: var(--shadow-sm);
+    padding: 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
     min-width: 0;
-    transition: transform 0.3s var(--spring), box-shadow 0.3s var(--spring);
-  }
-  .live-raffle-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
   }
   .lrc-kicker {
     display: flex;
@@ -520,72 +567,57 @@
     color: var(--accent);
   }
   .lrc-badge {
-    background: #FFFFFF;
-    border: 1px solid var(--accent-border);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #FFFFFF;
     padding: 4px 10px;
-    border-radius: 100px;
+    border-radius: 999px;
     font-size: 11px;
     font-weight: 800;
-    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(255, 102, 0, 0.1);
   }
   .lrc-title {
-    font-size: 19px;
-    font-weight: 800;
-    line-height: 1.24;
+    font-size: 18.5px;
+    font-weight: 900;
+    line-height: 1.2;
     color: var(--text-dark);
-    margin-top: 6px;
+    margin-top: 4px;
   }
+  .lrc-rule {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+  .lrc-rule b { color: var(--text-dark); }
   .lrc-progress-track {
     width: 100%;
-    height: 9px;
-    background: rgba(255, 102, 0, 0.14);
-    border-radius: 100px;
+    height: 8px;
+    background: rgba(255, 102, 0, 0.13);
+    border-radius: 999px;
     overflow: hidden;
-    margin-top: 10px;
+    margin-top: 8px;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
   }
   .lrc-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #FF6600, #FF9248);
-    border-radius: 100px;
+    background: linear-gradient(90deg, #FF6600, #FF944D);
+    border-radius: 999px;
     width: 0%;
     transition: width 0.7s var(--spring);
   }
-  .lrc-perks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .lrc-perk-chip {
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid var(--accent-border);
-    color: var(--text-dark);
-    font-size: 11px;
-    font-weight: 800;
-    padding: 4px 9px;
-    border-radius: 8px;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .lrc-perk-chip i { color: var(--accent); font-size: 11px; }
-  .lrc-copy {
-    font-size: 13px;
-    color: var(--text-muted);
-    line-height: 1.5;
-  }
-  .lrc-copy b { color: var(--text-dark); font-weight: 800; }
   .lrc-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
+  /* Botones Crystal */
   .btn-orange {
-    background: var(--accent);
+    background: var(--accent-grad);
     color: #FFFFFF;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.35);
     padding: 11px 15px;
-    border-radius: 13px;
+    border-radius: 14px;
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 800;
@@ -595,22 +627,22 @@
     justify-content: center;
     gap: 7px;
     transition: all 0.22s var(--spring);
-    box-shadow: 0 6px 16px rgba(255, 102, 0, 0.22);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.48), 0 8px 20px -4px rgba(255, 102, 0, 0.34);
     white-space: nowrap;
   }
-  .btn-orange:hover {
-    background: var(--accent-hover);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-orange);
-  }
+  .btn-orange:hover { transform: translateY(-2px); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 12px 24px -4px rgba(255, 102, 0, 0.42); }
   .btn-orange:active { transform: scale(0.97); }
 
   .btn-soft {
-    background: #FFFFFF;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     color: var(--text-dark);
-    border: 1px solid var(--border-strong);
+    border: 1px solid #FFFFFF;
+    outline: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 12px rgba(15, 23, 42, 0.04);
     padding: 11px 15px;
-    border-radius: 13px;
+    border-radius: 14px;
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 700;
@@ -623,39 +655,37 @@
     white-space: nowrap;
   }
   .btn-soft:hover {
-    border-color: var(--accent);
+    background: #FFFFFF;
+    outline-color: var(--accent-border);
     color: var(--accent);
+    transform: translateY(-1px);
   }
 
-  /* ================= PORTALES VISUALES GRANDES ================= */
+  /* ================= 2 PORTALES LIMPIOS Y DIRECTOS ================= */
   .showcase-portals {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 20px;
+    gap: 16px;
+    margin-bottom: 16px;
     width: 100%;
   }
 
   .portal-showcase-card {
-    background: #FFFFFF;
-    border: 1px solid var(--border);
     border-radius: var(--radius-xl);
-    padding: 20px;
+    padding: 18px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
     cursor: pointer;
     position: relative;
     overflow: hidden;
     min-width: 0;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.32s var(--spring), box-shadow 0.32s var(--spring), border-color 0.32s;
+    transition: transform 0.3s var(--spring), box-shadow 0.3s var(--spring);
   }
   .portal-showcase-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--accent-border);
+    transform: translateY(-3px);
+    box-shadow: var(--glass-shadow-hover);
   }
 
   .psc-info {
@@ -666,220 +696,133 @@
     align-items: flex-start;
   }
   .psc-badge {
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 800;
     text-transform: uppercase;
     padding: 4px 10px;
-    border-radius: 100px;
-    background: var(--bg-warm);
+    border-radius: 999px;
+    background: rgba(255, 102, 0, 0.11);
     color: var(--accent);
-    margin-bottom: 8px;
+    margin-bottom: 7px;
     display: inline-flex;
     align-items: center;
     gap: 5px;
   }
   .psc-title {
-    font-size: clamp(19px, 2.3vw, 24px);
+    font-size: clamp(19px, 2.2vw, 23px);
     font-weight: 900;
     color: var(--text-dark);
-    margin-bottom: 5px;
+    margin-bottom: 3px;
     line-height: 1.15;
   }
   .psc-desc {
-    font-size: 13px;
+    font-size: 12.5px;
+    font-weight: 600;
     color: var(--text-muted);
-    line-height: 1.42;
-    margin-bottom: 12px;
+    margin-bottom: 11px;
   }
   .psc-cta {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    font-size: 12.5px;
+    gap: 6px;
+    font-size: 12px;
     font-weight: 800;
     color: var(--accent);
-    transition: gap 0.22s var(--spring);
+    transition: gap 0.2s var(--spring);
   }
-  .portal-showcase-card:hover .psc-cta { gap: 11px; }
+  .portal-showcase-card:hover .psc-cta { gap: 10px; }
 
   .psc-media {
-    width: 124px;
-    height: 124px;
-    border-radius: 18px;
+    width: 106px;
+    height: 106px;
+    border-radius: 20px;
     overflow: hidden;
-    background: var(--bg-pastel);
-    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #FFFFFF;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
     flex-shrink: 0;
   }
   .psc-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s var(--spring);
+    transition: transform 0.45s var(--spring);
   }
-  .portal-showcase-card:hover .psc-media img { transform: scale(1.08); }
+  .portal-showcase-card:hover .psc-media img { transform: scale(1.07); }
 
-  /* ================= CARRUSEL EN VIVO EN PORTADA ================= */
-  .live-showcase-strip {
-    background: #FFFFFF;
-    border: 1px solid var(--border);
+  /* ================= BARRA COMPACTA BODEGA (+1.500 REFS) ================= */
+  .bodega-compact-bar {
     border-radius: var(--radius-xl);
-    padding: 20px;
-    margin-bottom: 20px;
-    box-shadow: var(--shadow-sm);
-    width: 100%;
-    min-width: 0;
-    overflow: hidden;
-  }
-  .lss-header {
+    padding: 16px 20px;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  .lss-title-group { min-width: 0; }
-  .lss-title-group h2 {
-    font-size: 18px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .lss-title-group p {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-  .lss-controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    gap: 16px;
     flex-wrap: wrap;
+    width: 100%;
   }
-  .lss-tab {
-    background: var(--bg-pastel);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    padding: 6px 12px;
-    border-radius: 100px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.2s var(--spring);
+  .bcb-copy {
+    flex: 1;
+    min-width: 230px;
   }
-  .lss-tab.active {
-    background: var(--text-dark);
-    color: #FFFFFF;
-    border-color: var(--text-dark);
-  }
-  .lss-arrow {
-    width: 33px;
-    height: 33px;
-    border-radius: 50%;
-    border: 1px solid var(--border-strong);
-    background: #FFFFFF;
+  .bcb-copy strong {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15.5px;
+    font-weight: 900;
     color: var(--text-dark);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: 0.2s;
   }
-  .lss-arrow:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* Flex horizontal seguro que jamás rompe el ancho en móviles */
-  .horizontal-reel {
-    display: flex;
-    gap: 13px;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    padding-bottom: 4px;
-    scroll-behavior: smooth;
+  .bcb-copy span {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
   }
-  .horizontal-reel::-webkit-scrollbar { display: none; }
-  .horizontal-reel > .prod-card,
-  .horizontal-reel > .skel-box {
-    flex: 0 0 calc(25% - 10px);
-    min-width: 0;
-    scroll-snap-align: start;
-  }
-
-  /* ================= BANNER BODEGA (+1.500 REFS) ================= */
-  .bodega-interactive-card {
-    background: linear-gradient(135deg, #FFFFFF 0%, #FFF6EE 100%);
-    border: 1px solid var(--accent-border);
-    border-radius: var(--radius-xl);
-    padding: 22px;
-    box-shadow: var(--shadow-sm);
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 18px;
-    align-items: center;
-    width: 100%;
-  }
-  .bic-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--accent);
-    background: #FFFFFF;
-    border: 1px solid var(--accent-border);
-    padding: 4px 10px;
-    border-radius: 100px;
-    margin-bottom: 8px;
-  }
-  .bic-form {
+  .bcb-form {
     display: flex;
     gap: 8px;
-    width: 100%;
+    flex: 1.1;
+    min-width: 260px;
   }
-  .bic-form input {
+  .bcb-form input {
     flex: 1;
     min-width: 0;
-    background: #FFFFFF;
-    border: 1.5px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #FFFFFF;
+    outline: 1px solid rgba(15, 23, 42, 0.09);
     border-radius: 13px;
-    padding: 12px 14px;
+    padding: 11px 14px;
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     color: var(--text-dark);
-    outline: none;
+    outline-offset: 0;
   }
-  .bic-form input:focus { border-color: var(--accent); }
-
-  /* ================= CATÁLOGOS Y TARJETAS ================= */
-  .cat-top-box {
+  .bcb-form input:focus {
     background: #FFFFFF;
-    border: 1px solid var(--border);
+    outline: 1.5px solid var(--accent);
+  }
+
+  /* ================= CATÁLOGOS Y TARJETAS CRYSTAL ================= */
+  .cat-top-box {
     border-radius: var(--radius-xl);
-    padding: 20px 22px;
+    padding: 18px 22px;
     margin-bottom: 14px;
-    box-shadow: var(--shadow-sm);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
   }
-  .cat-top-box h1 { font-size: clamp(21px, 3vw, 28px); font-weight: 900; }
-  .cat-top-box p { font-size: 13px; color: var(--text-muted); margin-top: 4px; max-width: 680px; line-height: 1.46; }
+  .cat-top-box h1 { font-size: clamp(20px, 2.8vw, 26px); font-weight: 900; }
+  .cat-top-box p { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-top: 2px; max-width: 640px; }
 
   .filter-bar {
     position: sticky;
     top: 59px;
     z-index: 800;
-    background: rgba(248, 249, 252, 0.94);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(242, 244, 248, 0.78);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
     padding: 9px 0 11px;
     margin-bottom: 14px;
     display: flex;
@@ -899,13 +842,16 @@
   }
   .chips-row::-webkit-scrollbar { display: none; }
   .chip-btn {
-    background: #FFFFFF;
-    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.76);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #FFFFFF;
+    outline: 1px solid rgba(15, 23, 42, 0.07);
     color: var(--text-muted);
     padding: 7px 13px;
-    border-radius: 100px;
+    border-radius: 999px;
     font-family: inherit;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
@@ -916,16 +862,18 @@
     transition: 0.2s;
   }
   .chip-btn span {
-    background: var(--bg-pastel);
+    background: rgba(15, 23, 42, 0.06);
     padding: 1px 7px;
-    border-radius: 100px;
+    border-radius: 999px;
     font-size: 10.5px;
     font-weight: 800;
   }
   .chip-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--accent-grad);
+    border-color: rgba(255, 255, 255, 0.4);
+    outline-color: transparent;
     color: #FFFFFF;
+    box-shadow: 0 5px 14px rgba(255, 102, 0, 0.26);
   }
   .chip-btn.active span {
     background: rgba(255, 255, 255, 0.24);
@@ -935,33 +883,36 @@
   .search-pill {
     display: flex;
     align-items: center;
-    background: #FFFFFF;
-    border: 1.5px solid var(--border-strong);
-    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid #FFFFFF;
+    outline: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 999px;
     padding: 8px 14px;
     width: 100%;
-    max-width: 330px;
+    max-width: 320px;
   }
-  .search-pill:focus-within { border-color: var(--accent); }
-  .search-pill i { color: var(--text-muted); font-size: 13px; margin-right: 8px; flex-shrink: 0; }
+  .search-pill:focus-within { background: #FFFFFF; outline: 1.5px solid var(--accent); }
+  .search-pill i { color: var(--accent); font-size: 13px; margin-right: 8px; flex-shrink: 0; }
   .search-pill input {
     border: none;
     background: transparent;
     width: 100%;
     min-width: 0;
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     color: var(--text-dark);
     outline: none;
   }
   .clear-x {
     display: none;
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
     border-radius: 50%;
     border: none;
-    background: var(--bg-pastel);
+    background: rgba(15, 23, 42, 0.08);
     cursor: pointer;
     align-items: center;
     justify-content: center;
@@ -973,35 +924,38 @@
   .product-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
+    gap: 14px;
     width: 100%;
   }
 
   .prod-card {
-    background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-radius: 18px;
+    background: var(--glass-strong);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    outline: 1px solid var(--glass-edge);
+    box-shadow: var(--glass-shadow);
+    border-radius: 20px;
     padding: 10px;
     display: flex;
     flex-direction: column;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.28s var(--spring), box-shadow 0.28s var(--spring), border-color 0.28s;
+    transition: transform 0.28s var(--spring), box-shadow 0.28s var(--spring);
     min-width: 0;
   }
   .prod-card:hover {
     transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--accent-border);
+    box-shadow: var(--glass-shadow-hover);
   }
   .prod-photo {
     width: 100%;
     aspect-ratio: 1 / 1;
-    background: var(--bg-pastel);
-    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 14px;
     overflow: hidden;
     position: relative;
     margin-bottom: 9px;
     cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.95);
   }
   .prod-photo img {
     width: 100%;
@@ -1014,30 +968,33 @@
     position: absolute;
     bottom: 7px;
     right: 7px;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     color: var(--text-dark);
-    border: 1px solid var(--border);
+    border: 1px solid #FFFFFF;
     font-size: 9.5px;
     font-weight: 800;
-    padding: 3px 7px;
-    border-radius: 100px;
+    padding: 3px 8px;
+    border-radius: 999px;
   }
   .agotado-layer {
     position: absolute;
     inset: 0;
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
     justify-content: center;
   }
   .agotado-layer span {
-    background: #F1F5F9;
-    color: var(--text-muted);
-    border: 1px solid var(--border-strong);
+    background: rgba(15, 23, 42, 0.75);
+    color: #FFFFFF;
     font-size: 10px;
     font-weight: 800;
-    padding: 5px 10px;
-    border-radius: 100px;
+    padding: 5px 11px;
+    border-radius: 999px;
     text-transform: uppercase;
   }
 
@@ -1072,9 +1029,9 @@
     flex: 1;
     min-width: 0;
     min-height: 37px;
-    border-radius: 11px;
-    border: 1px solid var(--accent-border);
-    background: var(--bg-warm);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 102, 0, 0.22);
+    background: rgba(255, 102, 0, 0.10);
     color: var(--accent);
     font-family: inherit;
     font-size: 11.5px;
@@ -1087,21 +1044,23 @@
     transition: 0.2s;
   }
   .btn-ask-wa:hover:not(:disabled) {
-    background: var(--accent);
+    background: var(--accent-grad);
+    border-color: transparent;
     color: #FFFFFF;
   }
   .btn-ask-wa:disabled {
-    background: var(--bg-pastel);
-    border-color: var(--border);
+    background: rgba(15, 23, 42, 0.05);
+    border-color: transparent;
     color: var(--text-muted);
     cursor: not-allowed;
   }
   .btn-plus-cart {
     width: 37px;
     min-height: 37px;
-    border-radius: 11px;
-    border: 1px solid var(--border-strong);
-    background: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid #FFFFFF;
+    outline: 1px solid rgba(15, 23, 42, 0.08);
+    background: rgba(255, 255, 255, 0.85);
     color: var(--text-dark);
     cursor: pointer;
     display: flex;
@@ -1111,33 +1070,34 @@
     transition: 0.2s;
   }
   .btn-plus-cart.added {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--accent-grad);
+    outline-color: transparent;
     color: #FFFFFF;
   }
 
-  /* ================= 4. DINÁMICAS (30 PUESTOS) ================= */
+  /* ================= 4. DINÁMICAS (30 PUESTOS + BONO CRYSTAL) ================= */
   .sorteo-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 14px;
+    margin: 14px 0;
   }
   .sorteo-switch {
     display: inline-flex;
-    background: #FFFFFF;
-    border: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.05);
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.7);
     padding: 4px;
-    border-radius: 100px;
+    border-radius: 999px;
     gap: 4px;
   }
   .sw-btn {
     border: none;
     background: transparent;
     padding: 8px 16px;
-    border-radius: 100px;
+    border-radius: 999px;
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 800;
@@ -1146,15 +1106,19 @@
     transition: 0.2s;
   }
   .sw-btn.active {
-    background: var(--accent);
-    color: #FFFFFF;
+    background: #FFFFFF;
+    color: var(--accent);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
   }
 
   .lucky-box {
     display: none;
-    background: var(--bg-warm);
-    border: 1.5px solid var(--accent);
-    border-radius: 16px;
+    background: var(--glass-warm);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid #FFFFFF;
+    outline: 1.5px solid var(--accent);
+    border-radius: 18px;
     padding: 12px 15px;
     margin-bottom: 14px;
     align-items: center;
@@ -1173,24 +1137,19 @@
   }
 
   .prize-panel, .board-panel {
-    background: #FFFFFF;
-    border: 1px solid var(--border);
     border-radius: var(--radius-xl);
     padding: 18px;
-    box-shadow: var(--shadow-sm);
     min-width: 0;
     width: 100%;
   }
-  .prize-top-flex {
-    display: flex;
-    flex-direction: column;
-  }
+  .prize-top-flex { display: flex; flex-direction: column; }
   .prize-panel img {
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    border-radius: 14px;
+    border-radius: 16px;
     margin-bottom: 12px;
+    border: 1px solid #FFFFFF;
     flex-shrink: 0;
   }
   .prize-price {
@@ -1209,9 +1168,11 @@
   }
 
   .puesto-tile {
-    background: #FFFFFF;
-    border: 1px solid var(--border-strong);
-    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid #FFFFFF;
+    outline: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 8px rgba(15, 23, 42, 0.03);
+    border-radius: 13px;
     padding: 8px 3px;
     text-align: center;
     cursor: pointer;
@@ -1224,14 +1185,14 @@
     transition: all 0.18s var(--spring);
   }
   .puesto-tile:hover {
-    border-color: var(--accent);
-    background: var(--bg-warm);
+    background: #FFFFFF;
+    outline-color: var(--accent);
     transform: translateY(-2px);
   }
   .puesto-tile.lucky-pick {
-    border: 2px solid var(--accent);
-    background: var(--bg-warm);
-    box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.2);
+    background: #FFF6EE;
+    outline: 2px solid var(--accent);
+    box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.18);
     transform: scale(1.05);
   }
   .pt-lbl { font-size: 7.5px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); line-height: 1.1; }
@@ -1247,15 +1208,15 @@
   }
 
   .puesto-tile.pendiente {
-    border-style: dashed;
-    border-color: var(--accent);
-    background: var(--bg-warm);
+    outline: 1.5px dashed var(--accent);
+    background: rgba(255, 245, 238, 0.85);
   }
   .puesto-tile.pendiente .pt-nums { color: var(--accent); }
   .puesto-tile.ocupado {
-    background: #F1F5F9;
-    border-color: var(--border);
-    opacity: 0.62;
+    background: rgba(241, 245, 249, 0.55);
+    outline-color: transparent;
+    box-shadow: none;
+    opacity: 0.58;
     cursor: not-allowed;
   }
   .puesto-tile.ocupado:hover { transform: none; }
@@ -1269,24 +1230,21 @@
     gap: 16px;
   }
   .info-box {
-    background: #FFFFFF;
-    border: 1px solid var(--border);
     border-radius: var(--radius-xl);
     padding: 22px;
-    box-shadow: var(--shadow-sm);
   }
-  .info-box h3 { font-size: 17px; font-weight: 800; margin-bottom: 12px; color: var(--text-dark); }
-  .info-box ul { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
+  .info-box h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 10px; color: var(--text-dark); }
+  .info-box ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-muted); line-height: 1.48; }
   .info-box b { color: var(--text-dark); }
 
-  /* ================= CARRITO Y ZOOM HD ================= */
+  /* ================= CARRITO Y MODALES CRYSTAL ================= */
   .overlay-bg {
     position: fixed;
     inset: 0;
     z-index: 10500;
-    background: rgba(15, 23, 42, 0.35);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(15, 23, 42, 0.28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease;
@@ -1299,18 +1257,21 @@
     width: 100%;
     max-width: 410px;
     height: 100%;
-    background: #FFFFFF;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border-left: 1px solid #FFFFFF;
     display: flex;
     flex-direction: column;
     transform: translateX(100%);
     transition: transform 0.32s var(--spring);
-    box-shadow: -12px 0 36px rgba(15, 23, 42, 0.14);
+    box-shadow: -14px 0 40px rgba(15, 23, 42, 0.14);
   }
   .overlay-bg.active .cart-panel { transform: translateX(0); }
 
   .cp-head {
     padding: 16px 18px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.07);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1320,44 +1281,46 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: var(--bg-pastel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid #FFFFFF;
+    outline: 1px solid rgba(15, 23, 42, 0.06);
+    border-radius: 15px;
     padding: 9px;
   }
-  .cp-item img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: #FFF; flex-shrink: 0; }
+  .cp-item img { width: 52px; height: 52px; border-radius: 11px; object-fit: cover; background: #FFF; flex-shrink: 0; }
   .cp-qty {
     display: flex;
     align-items: center;
     gap: 6px;
     background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-radius: 100px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 999px;
     padding: 3px 8px;
   }
   .cp-qty button { border: none; background: none; font-weight: 800; cursor: pointer; width: 18px; }
 
   .del-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
   .del-opt {
-    background: #FFFFFF;
-    border: 1.5px solid var(--border-strong);
-    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1.5px solid rgba(15, 23, 42, 0.09);
+    border-radius: 13px;
     padding: 10px 8px;
     font-family: inherit;
     cursor: pointer;
     text-align: center;
   }
-  .del-opt.selected { border-color: var(--accent); background: var(--bg-warm); }
+  .del-opt.selected { border-color: var(--accent); background: rgba(255, 102, 0, 0.09); }
   .del-opt strong { display: block; font-size: 12px; }
   .del-opt small { font-size: 10.5px; color: var(--text-muted); }
 
-  .cp-foot { padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+  .cp-foot { padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(15, 23, 42, 0.07); display: flex; flex-direction: column; gap: 8px; }
   .btn-wa-green {
     width: 100%;
     padding: 14px;
-    border-radius: 13px;
-    border: none;
-    background: var(--green-wa);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 20px rgba(22, 163, 74, 0.26);
     color: #FFFFFF;
     font-family: inherit;
     font-size: 13px;
@@ -1374,11 +1337,12 @@
     right: 16px;
     bottom: calc(18px + env(safe-area-inset-bottom));
     z-index: 920;
-    background: var(--accent);
+    background: var(--accent-grad);
+    border: 1px solid rgba(255, 255, 255, 0.4);
     color: #FFFFFF;
     padding: 12px 18px;
-    border-radius: 100px;
-    box-shadow: 0 12px 28px rgba(255, 102, 0, 0.34);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 12px 28px rgba(255, 102, 0, 0.36);
     display: flex;
     align-items: center;
     gap: 9px;
@@ -1396,9 +1360,9 @@
     position: fixed;
     inset: 0;
     z-index: 10800;
-    background: rgba(15, 23, 42, 0.42);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(15, 23, 42, 0.34);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1409,8 +1373,11 @@
   }
   .modal-center.active { opacity: 1; pointer-events: auto; }
   .sheet-box {
-    background: #FFFFFF;
-    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid #FFFFFF;
+    border-radius: 24px;
     width: 100%;
     overflow: hidden;
     display: flex;
@@ -1423,8 +1390,8 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--bg-pastel);
+    border: 1px solid #FFFFFF;
+    background: rgba(15, 23, 42, 0.06);
     cursor: pointer;
     flex-shrink: 0;
   }
@@ -1433,8 +1400,9 @@
     width: 100%;
     aspect-ratio: 1 / 1;
     max-height: 50dvh;
-    background: var(--bg-pastel);
-    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #FFFFFF;
+    border-radius: 16px;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -1445,15 +1413,23 @@
   .zoom-stage img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.18s ease-out; pointer-events: none; }
   .zoom-stage.dragging img { transition: none; }
 
-  .skel-box { aspect-ratio: 1/1; background: #EEF1F7; border-radius: 16px; animation: pulse 1.2s infinite alternate; }
-  @keyframes pulse { from { opacity: 0.55; } to { opacity: 1; } }
+  .skel-box {
+    aspect-ratio: 1 / 1;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid #FFFFFF;
+    border-radius: 18px;
+    animation: pulse 1.2s infinite alternate;
+  }
+  @keyframes pulse { from { opacity: 0.45; } to { opacity: 0.95; } }
 
   .empty-state {
     grid-column: 1 / -1;
-    background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 26px 16px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid #FFFFFF;
+    border-radius: 18px;
+    padding: 24px 16px;
     text-align: center;
     color: var(--text-muted);
     font-size: 13px;
@@ -1471,10 +1447,12 @@
     bottom: 24px;
     transform: translateX(-50%) translateY(80px);
     z-index: 13000;
-    background: var(--text-dark);
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     color: #FFFFFF;
     padding: 10px 18px;
-    border-radius: 100px;
+    border-radius: 999px;
     font-size: 12.5px;
     font-weight: 700;
     opacity: 0;
@@ -1487,9 +1465,11 @@
   .site-footer {
     position: relative;
     z-index: 2;
-    background: #FFFFFF;
-    border-top: 1px solid var(--border);
-    padding: 26px 18px;
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border-top: 1px solid #FFFFFF;
+    padding: 24px 18px;
   }
   .footer-row {
     max-width: var(--max-w);
@@ -1504,10 +1484,11 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: var(--bg-pastel);
-    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid #FFFFFF;
+    outline: 1px solid rgba(15, 23, 42, 0.07);
     padding: 9px 14px;
-    border-radius: 100px;
+    border-radius: 999px;
     text-decoration: none;
     color: var(--text-dark);
     font-size: 12px;
@@ -1517,8 +1498,6 @@
   /* ================= RESPONSIVE PERFECTO EN TABLETS Y CELULARES ================= */
   @media (max-width: 960px) {
     .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .horizontal-reel > .prod-card,
-    .horizontal-reel > .skel-box { flex: 0 0 calc(33.333% - 9px); }
     .hero-bento { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .sorteo-cols { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .info-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -1534,12 +1513,11 @@
     .btn-raffle-top { padding: 7px 10px; }
     .mobile-menu-bar { padding: 6px 10px; gap: 5px; }
     .nav-tab { padding: 7px 12px; font-size: 12px; }
-    .filter-bar { top: 97px; padding: 8px 0 10px; }
+    .filter-bar { top: 96px; padding: 8px 0 10px; }
     .search-pill { max-width: 100%; }
 
-    /* Evitar auto-zoom en iPhone al tocar cualquier buscador o campo */
     .hero-search-bar input,
-    .bic-form input,
+    .bcb-form input,
     .search-pill input {
       font-size: 16px;
     }
@@ -1548,59 +1526,44 @@
 
     .hero-main-card,
     .live-raffle-card,
-    .live-showcase-strip,
-    .bodega-interactive-card,
+    .bodega-compact-bar,
     .cat-top-box,
     .prize-panel,
     .board-panel,
     .info-box {
       padding: 16px 14px;
-      border-radius: 18px;
+      border-radius: 20px;
     }
 
-    .hero-headline { font-size: 23px; line-height: 1.16; }
-    .hero-lead { font-size: 13.5px; line-height: 1.5; }
-    .lrc-title { font-size: 17.5px; }
+    .hero-headline { font-size: 23px; }
+    .lrc-title { font-size: 17px; }
 
-    .showcase-portals { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 16px; }
-    .portal-showcase-card { padding: 15px; gap: 12px; border-radius: 18px; }
-    .psc-title { font-size: 18.5px; }
-    .psc-desc { font-size: 12.5px; margin-bottom: 9px; }
-    .psc-media { width: 92px; height: 92px; border-radius: 14px; }
+    .showcase-portals { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
+    .portal-showcase-card { padding: 14px; gap: 12px; border-radius: 20px; }
+    .psc-title { font-size: 18px; }
+    .psc-media { width: 88px; height: 88px; border-radius: 16px; }
 
-    /* Carrusel móvil: 2 tarjetas proporcionadas en vista */
-    .lss-arrow { display: none; }
-    .horizontal-reel { gap: 10px; }
-    .horizontal-reel > .prod-card,
-    .horizontal-reel > .skel-box {
-      flex: 0 0 calc(47.5% - 5px);
-    }
+    .bcb-form { width: 100%; flex-direction: column; min-width: 0; }
+    .bcb-form .btn-orange { width: 100%; padding: 12px; }
 
-    /* Bodega apilada limpia */
-    .bodega-interactive-card { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .bic-form { flex-direction: column; }
-    .bic-form .btn-orange { width: 100%; padding: 12px; }
-
-    /* Grilla de catálogo en 2 columnas simétricas */
     .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .prod-card { padding: 8px; border-radius: 15px; }
-    .prod-photo { border-radius: 11px; margin-bottom: 8px; }
+    .prod-card { padding: 8px; border-radius: 16px; }
+    .prod-photo { border-radius: 12px; margin-bottom: 8px; }
     .prod-title { font-size: 12px; min-height: 2.6em; }
     .prod-state { font-size: 11px; margin-bottom: 7px; }
-    .btn-ask-wa { min-height: 34px; font-size: 11px; border-radius: 9px; padding: 0 6px; }
-    .btn-plus-cart { width: 34px; min-height: 34px; border-radius: 9px; }
+    .btn-ask-wa { min-height: 34px; font-size: 11px; border-radius: 10px; padding: 0 6px; }
+    .btn-plus-cart { width: 34px; min-height: 34px; border-radius: 10px; }
 
-    /* Premio compacto horizontal en celular + 30 puestos en 5x6 perfectos */
     .prize-top-flex.has-img {
       flex-direction: row;
       align-items: center;
       gap: 12px;
     }
     .prize-top-flex.has-img img {
-      width: 84px;
-      height: 84px;
+      width: 82px;
+      height: 82px;
       margin-bottom: 0;
-      border-radius: 12px;
+      border-radius: 13px;
     }
     .prize-price { font-size: 21px; }
 
@@ -1611,7 +1574,7 @@
     .puesto-tile {
       min-height: 55px;
       padding: 6px 2px;
-      border-radius: 10px;
+      border-radius: 11px;
     }
     .pt-lbl { font-size: 6.8px; }
     .pt-id { font-size: 13.5px; margin: 1px 0; }
@@ -1621,31 +1584,30 @@
 </head>
 <body>
 
-<div class="ambient-bg" aria-hidden="true">
-  <div class="ambient-orb orb-1"></div>
-  <div class="ambient-orb orb-2"></div>
+<div class="crystal-mesh" aria-hidden="true">
+  <div class="crystal-orb o1"></div>
+  <div class="crystal-orb o2"></div>
 </div>
 
-<!-- AUDIO CONFIGURADO PARA AUTO-ACTIVARSE -->
 <audio id="bgMusic" loop autoplay preload="auto"></audio>
 
-<div class="toast-pill" id="toastMsg">Listo, agregado al carrito</div>
+<div class="toast-pill" id="toastMsg">Agregado al carrito</div>
 
-<!-- CINTA SUPERIOR EN MOVIMIENTO -->
+<!-- CINTA SUPERIOR -->
 <div class="top-marquee">
   <div class="marquee-track">
-    <span>Domicilios hoy en Medellín hasta las <b>10:00 p. m.</b></span>
-    <span>Oro Laminado 18k con <b>5 años de garantía</b></span>
-    <span>Perfumería <b>100 % Original</b> (+1.500 referencias)</span>
-    <span>Despachos nacionales hoy por <b>Interrapidísimo</b> (corte 6:00 p. m.)</span>
-    <span>Domicilios hoy en Medellín hasta las <b>10:00 p. m.</b></span>
-    <span>Oro Laminado 18k con <b>5 años de garantía</b></span>
-    <span>Perfumería <b>100 % Original</b> (+1.500 referencias)</span>
-    <span>Despachos nacionales hoy por <b>Interrapidísimo</b> (corte 6:00 p. m.)</span>
+    <span>Medellín hoy hasta las <b>10:00 p. m.</b></span>
+    <span>Oro Laminado 18k · <b>5 años de garantía</b></span>
+    <span>Perfumería <b>100 % Original</b></span>
+    <span>Envíos nacionales por <b>Interrapidísimo</b></span>
+    <span>Medellín hoy hasta las <b>10:00 p. m.</b></span>
+    <span>Oro Laminado 18k · <b>5 años de garantía</b></span>
+    <span>Perfumería <b>100 % Original</b></span>
+    <span>Envíos nacionales por <b>Interrapidísimo</b></span>
   </div>
 </div>
 
-<!-- HEADER PRINCIPAL -->
+<!-- HEADER CRYSTAL -->
 <header class="site-header">
   <div class="header-row">
     <div class="brand-wrap">
@@ -1664,10 +1626,10 @@
 
     <nav class="web-nav">
       <button type="button" class="nav-tab active" data-view="home" onclick="switchView('home')">Inicio</button>
-      <button type="button" class="nav-tab" data-view="joyeria" onclick="switchView('joyeria')">Oro Laminado 18k</button>
+      <button type="button" class="nav-tab" data-view="joyeria" onclick="switchView('joyeria')">Oro 18k</button>
       <button type="button" class="nav-tab" data-view="perfumes" onclick="switchView('perfumes')">Perfumería</button>
       <button type="button" class="nav-tab" data-view="sorteos" onclick="switchView('sorteos')">Dinámicas</button>
-      <button type="button" class="nav-tab" data-view="info" onclick="switchView('info')">Garantía y Envíos</button>
+      <button type="button" class="nav-tab" data-view="info" onclick="switchView('info')">Garantía</button>
     </nav>
 
     <div class="header-right">
@@ -1682,7 +1644,6 @@
     </div>
   </div>
 
-  <!-- Sub-menú móvil limpio -->
   <div class="mobile-menu-bar">
     <button type="button" class="nav-tab active" data-view="home" onclick="switchView('home')">Inicio</button>
     <button type="button" class="nav-tab" data-view="joyeria" onclick="switchView('joyeria')">Oro 18k</button>
@@ -1694,59 +1655,52 @@
 
 <main class="page-wrap">
 
-  <!-- ================= 1. INICIO ================= -->
+  <!-- ================= 1. INICIO CORTANTE Y DIRECTO ================= -->
   <section id="view-home" class="view-section active">
 
-    <div class="hero-bento stagger-1">
-      <div class="hero-main-card">
+    <div class="hero-bento">
+      <!-- Tarjeta Principal Directa -->
+      <div class="hero-main-card crystal-surface">
         <div>
           <div class="live-visitors-pill">
             <span class="pulse-ring"></span>
             <span><b id="activePeopleCount">192</b> personas activas</span>
           </div>
-          <h1 class="hero-headline" id="dynamicGreeting">¡Qué gusto <span>verte por acá</span>!</h1>
+          <h1 class="hero-headline">Oro Laminado 18k & <span>Perfumería Original.</span></h1>
           <p class="hero-lead">
-            Mira el catálogo con toda confianza. Manejo <b>Perfumería 100&nbsp;% Original</b> y <b>Oro Laminado 18k</b> con 5 años de garantía. Entrega hoy mismo en Medellín hasta las 10:00&nbsp;p.&nbsp;m. o envío nacional por Interrapidísimo.
+            <b>5 años de garantía</b> en joyería · Domicilios hoy en Medellín hasta las <b>10:00 p. m.</b> y envíos nacionales.
           </p>
         </div>
 
-        <div>
-          <div class="hero-search-bar">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="homeGlobalSearch" placeholder="Busca perfume, cadena, dije o topo..." oninput="runHomeQuickSearch()">
-            <button type="button" class="clear-x" id="clearHomeSearch" onclick="clearHomeQuickSearch()"><i class="fa-solid fa-xmark"></i></button>
-          </div>
-          <div class="quick-tags-row">
-            <span style="font-size:11px; font-weight:700; color:var(--text-muted);">Buscados hoy:</span>
-            <button type="button" class="q-tag" onclick="quickSearchTag('Khamrah')">Khamrah</button>
-            <button type="button" class="q-tag" onclick="quickSearchTag('9pm')">9pm</button>
-            <button type="button" class="q-tag" onclick="quickSearchTag('Cadena')">Cadenas 18k</button>
-            <button type="button" class="q-tag" onclick="quickSearchTag('Yara')">Yara</button>
-            <button type="button" class="q-tag" onclick="quickSearchTag('Topos')">Topos</button>
-          </div>
+        <div class="hero-search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="homeGlobalSearch" placeholder="Buscar perfume, cadena, dije o topo..." oninput="runHomeQuickSearch()">
+          <button type="button" class="clear-x" id="clearHomeSearch" onclick="clearHomeQuickSearch()"><i class="fa-solid fa-xmark"></i></button>
         </div>
       </div>
 
-      <!-- Tarjeta Derecha: DINÁMICA ACTIVA (30 PERSONAS / 3 NÚMEROS / 3 POSIBILIDADES) -->
+      <!-- Tarjeta Dinámica Activa + Notificación Bono Primeros 10 -->
       <div class="live-raffle-card">
         <div>
           <div class="lrc-kicker">
             <span><i class="fa-solid fa-bolt"></i> DINÁMICA ACTIVA</span>
             <span class="lrc-badge" id="hlrRemaining">30 cupos</span>
           </div>
-          <h2 class="lrc-title" id="hlrTitle">Participa hoy por la Lotería de Medellín</h2>
+          <h2 class="lrc-title" id="hlrTitle">Sorteo Oficial · 30 Puestos</h2>
+          <p class="lrc-rule">
+            Juega cuando se venda la <b>totalidad de los números</b> · 3 números por puesto (30 personas).
+          </p>
           <div class="lrc-progress-track"><div class="lrc-progress-fill" id="hlrFill"></div></div>
         </div>
 
-        <div class="lrc-perks">
-          <span class="lrc-perk-chip"><i class="fa-solid fa-trophy"></i> 3 posibilidades de ganar</span>
-          <span class="lrc-perk-chip"><i class="fa-solid fa-hashtag"></i> 3 números por puesto</span>
-          <span class="lrc-perk-chip"><i class="fa-solid fa-users"></i> Solo 30 personas</span>
+        <!-- Notificación Bono 10 Primeros -->
+        <div class="apple-bonus-banner">
+          <div class="abb-icon"><i class="fa-solid fa-gift"></i></div>
+          <div class="abb-body">
+            <span class="abb-tag">Notificación · Bono Primeros 10</span>
+            <p class="abb-text">Si eres uno de los <b>10 primeros en comprar</b> te regalamos un número, ¡así que tienes <b>4 posibilidades de ganar</b>!</p>
+          </div>
         </div>
-
-        <p class="lrc-copy">
-          Tienes <b>3 posibilidades de ganar</b>: cada puesto tiene <b>3 números</b> y solo participan <b>30 personas</b>.
-        </p>
 
         <div class="lrc-actions">
           <button type="button" class="btn-soft" onclick="goLuckyFromHome()">
@@ -1759,35 +1713,35 @@
       </div>
     </div>
 
-    <!-- Resultados instantáneos del buscador de inicio -->
-    <div class="quick-results-box" id="homeSearchResultsBox">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px;">
-        <strong style="font-size:14px;">Resultados en entrega inmediata:</strong>
+    <!-- Resultados rápidos si usan el buscador -->
+    <div class="quick-results-box crystal-surface" id="homeSearchResultsBox">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="font-size:13.5px;">Resultados en stock:</strong>
         <span id="homeSearchCount" style="font-size:12px; color:var(--accent); font-weight:800;"></span>
       </div>
       <div class="product-grid" id="grid-home-search"></div>
     </div>
 
-    <!-- PORTALES PRINCIPALES -->
-    <div class="showcase-portals stagger-2">
-      <div class="portal-showcase-card" onclick="switchView('joyeria')">
+    <!-- 2 Portales Cortantes -->
+    <div class="showcase-portals">
+      <div class="portal-showcase-card crystal-surface" onclick="switchView('joyeria')">
         <div class="psc-info">
-          <span class="psc-badge"><i class="fa-solid fa-gem"></i> 5 años de garantía</span>
+          <span class="psc-badge"><i class="fa-solid fa-gem"></i> Garantía 5 años</span>
           <h2 class="psc-title">Oro Laminado 18k</h2>
-          <p class="psc-desc">Cadenas, dijes y topos listos para entregar hoy mismo o despachar a tu ciudad.</p>
-          <span class="psc-cta">Ver catálogo <i class="fa-solid fa-arrow-right"></i></span>
+          <p class="psc-desc">Cadenas, dijes y topos listos hoy.</p>
+          <span class="psc-cta">Abrir catálogo <i class="fa-solid fa-arrow-right"></i></span>
         </div>
         <div class="psc-media">
           <img id="portalOroCover" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=500&q=80" alt="Oro Laminado 18k">
         </div>
       </div>
 
-      <div class="portal-showcase-card" onclick="switchView('perfumes')">
+      <div class="portal-showcase-card crystal-surface" onclick="switchView('perfumes')">
         <div class="psc-info">
           <span class="psc-badge"><i class="fa-solid fa-spray-can-sparkles"></i> 100 % Original</span>
-          <h2 class="psc-title">Perfumería en Stock</h2>
-          <p class="psc-desc">Árabes, diseñador y nicho en mis manos para domicilio inmediato en Medellín.</p>
-          <span class="psc-cta">Ver perfumes <i class="fa-solid fa-arrow-right"></i></span>
+          <h2 class="psc-title">Perfumería</h2>
+          <p class="psc-desc">Árabes, diseñador y nicho en stock.</p>
+          <span class="psc-cta">Abrir catálogo <i class="fa-solid fa-arrow-right"></i></span>
         </div>
         <div class="psc-media">
           <img id="portalPerfumeCover" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80" alt="Perfumería Original">
@@ -1795,37 +1749,16 @@
       </div>
     </div>
 
-    <!-- CARRUSEL EN VIVO DE DISPONIBLES -->
-    <div class="live-showcase-strip stagger-3">
-      <div class="lss-header">
-        <div class="lss-title-group">
-          <h2><i class="fa-solid fa-fire" style="color:var(--accent);"></i> Disponibles para entrega hoy</h2>
-          <p>Desliza hacia el lado o toca cualquier foto para verla en HD</p>
-        </div>
-        <div class="lss-controls">
-          <button type="button" class="lss-tab active" onclick="setReelCategory('mix', this)">Destacados</button>
-          <button type="button" class="lss-tab" onclick="setReelCategory('perfumes', this)">Perfumes</button>
-          <button type="button" class="lss-tab" onclick="setReelCategory('joyas', this)">Oro 18k</button>
-          <button type="button" class="lss-arrow" onclick="scrollHomeReel(-1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
-          <button type="button" class="lss-arrow" onclick="scrollHomeReel(1)" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
-        </div>
+    <!-- Cotizador Directo Bodega en 1 línea -->
+    <div class="bodega-compact-bar crystal-surface">
+      <div class="bcb-copy">
+        <strong><i class="fa-solid fa-truck-fast" style="color:var(--accent);"></i> Bodega (+1.500 perfumes)</strong>
+        <span>Precios más económicos pidiendo por envío en Interrapidísimo.</span>
       </div>
-      <div class="horizontal-reel" id="homeLiveReel"></div>
-    </div>
-
-    <!-- COTIZADOR BODEGA (+1.500 REFS) -->
-    <div class="bodega-interactive-card stagger-4">
-      <div>
-        <span class="bic-pill"><i class="fa-solid fa-truck-fast"></i> +1.500 REFERENCIAS EN BODEGA</span>
-        <h2 style="font-size:19px; font-weight:900; margin-bottom:6px;">¿Buscas precio más económico sin afán de hoy?</h2>
-        <p style="font-size:13px; color:var(--text-muted); line-height:1.5;">
-          Los precios más bajos salen directo desde bodega exclusivamente por envío en <b>Interrapidísimo</b> (así estés en Medellín). Escribe qué perfumes buscas y te los cotizo:
-        </p>
-      </div>
-      <div class="bic-form">
-        <input type="text" id="bodegaInput" placeholder="Ej: Khamrah, 9pm, Bharara King...">
+      <div class="bcb-form">
+        <input type="text" id="bodegaInput" placeholder="¿Qué perfume cotizamos? (Ej: Khamrah, 9pm)">
         <button type="button" class="btn-orange" onclick="cotizarBodega()">
-          <i class="fa-brands fa-whatsapp"></i> Cotizar por envío
+          <i class="fa-brands fa-whatsapp"></i> Cotizar
         </button>
       </div>
     </div>
@@ -1834,13 +1767,13 @@
 
   <!-- ================= 2. ORO LAMINADO 18K ================= -->
   <section id="view-joyeria" class="view-section">
-    <div class="cat-top-box">
+    <div class="cat-top-box crystal-surface">
       <div>
         <h1>ORO LAMINADO 18K</h1>
-        <p>Cadenas, dijes y topos con <b>5 años de garantía</b>. Domicilios hoy en Medellín hasta las 10:00 p. m. o envíos nacionales por Interrapidísimo.</p>
+        <p><b>5 años de garantía</b> · Domicilios hoy en Medellín hasta las 10:00 p. m. y envíos por Interrapidísimo.</p>
       </div>
       <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, quiero asesoría para elegir una joya en Oro Laminado 18k.')">
-        <i class="fa-brands fa-whatsapp"></i> Asesoría directa
+        <i class="fa-brands fa-whatsapp"></i> Asesoría
       </button>
     </div>
 
@@ -1864,13 +1797,13 @@
 
   <!-- ================= 3. PERFUMERÍA ================= -->
   <section id="view-perfumes" class="view-section">
-    <div class="cat-top-box">
+    <div class="cat-top-box crystal-surface">
       <div>
         <h1>PERFUMERÍA 100% ORIGINAL</h1>
-        <p>Estos los tengo para <b>entrega inmediata en Medellín</b>. Si buscas precios más económicos (sin afán de hoy), cotízalos para envío directo por <b>Interrapidísimo</b>.</p>
+        <p>Stock para <b>entrega inmediata en Medellín</b> · Precios más bajos bajo pedido por envío Interrapidísimo.</p>
       </div>
       <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, quiero cotizar mejores precios con envío por Interrapidísimo:\n- ')">
-        <i class="fa-solid fa-tags"></i> Quiero mejores precios
+        <i class="fa-solid fa-tags"></i> Cotizar envío
       </button>
     </div>
 
@@ -1881,24 +1814,33 @@
         <button type="button" class="clear-x" id="clear-perfumes-inmediata" onclick="limpiarBusqueda('perfumes-inmediata')"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
-      <button type="button" class="btn-soft" id="btnAskPerfumeWa" style="display:none; border-color:#16A34A; color:#15803D;" onclick="preguntarDisponibilidadPerfume()">
-        <i class="fa-brands fa-whatsapp"></i> Preguntarle a John si está en bodega
+      <button type="button" class="btn-soft" id="btnAskPerfumeWa" style="display:none; color:#15803D;" onclick="preguntarDisponibilidadPerfume()">
+        <i class="fa-brands fa-whatsapp"></i> Consultar en bodega (+1.500)
       </button>
     </div>
 
     <div class="product-grid" id="grid-perfumes-inmediata"></div>
   </section>
 
-  <!-- ================= 4. DINÁMICAS (SOLO 30 PUESTOS) ================= -->
+  <!-- ================= 4. DINÁMICAS (30 PUESTOS + NOTIFICACIÓN BONO 10 PRIMEROS) ================= -->
   <section id="view-sorteos" class="view-section">
-    <div class="cat-top-box">
+    <div class="cat-top-box crystal-surface">
       <div>
         <h1>DINÁMICAS</h1>
-        <p>Solo participan <b>30 personas</b>. Cada puesto incluye <b>3 números</b> (<b>3 posibilidades de ganar</b>) por la Lotería de Medellín.</p>
+        <p>Juega cuando se venda la <b>totalidad de los números</b> · Solo <b>30 personas</b> (3 números por puesto).</p>
       </div>
       <button type="button" class="btn-orange" onclick="pickRandomFreeSlot()">
-        <i class="fa-solid fa-dice"></i> Escoger puesto a la suerte
+        <i class="fa-solid fa-dice"></i> Puesto a la suerte
       </button>
+    </div>
+
+    <!-- Notificación destacada allí mismo en la Dinámica -->
+    <div class="apple-bonus-banner" style="margin-bottom: 14px;">
+      <div class="abb-icon"><i class="fa-solid fa-gift"></i></div>
+      <div class="abb-body">
+        <span class="abb-tag">Notificación · Bono Primeros 10</span>
+        <p class="abb-text">Si eres uno de los <b>10 primeros en comprar</b> te regalamos un número, ¡así que tienes <b>4 posibilidades de ganar</b>!</p>
+      </div>
     </div>
 
     <div class="sorteo-bar">
@@ -1924,10 +1866,10 @@
 
   <!-- ================= 5. GARANTÍA Y ENVÍOS ================= -->
   <section id="view-info" class="view-section">
-    <div class="cat-top-box">
+    <div class="cat-top-box crystal-surface">
       <div>
         <h1>GARANTÍA Y ENVÍOS</h1>
-        <p>Todo claro desde el principio para que compres con total tranquilidad.</p>
+        <p>Políticas claras y sin letra pequeña.</p>
       </div>
       <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, tengo una duda antes de hacer un pedido.')">
         <i class="fa-brands fa-whatsapp"></i> Hablar con John
@@ -1935,29 +1877,28 @@
     </div>
 
     <div class="info-cards">
-      <div class="info-box">
+      <div class="info-box crystal-surface">
         <h3>Garantía 5 años (Oro 18k)</h3>
         <ul>
-          <li><b>Sí cubre:</b> Cambio de color anormal, imperfectos de fábrica, broches o caída de circones sin golpes.</li>
-          <li><b>No cubre:</b> Cadenas reventadas por tirones, golpes o contacto directo con químicos fuertes.</li>
-          <li><b>Tip clave:</b> Aplícate el perfume 5 minutos antes de ponerte la joya y quítatela en piscina o mar.</li>
+          <li><b>Cubre:</b> Cambio de color anormal, defectos de fábrica, broches o caída de circones sin golpes.</li>
+          <li><b>No cubre:</b> Reventones por tirones, golpes o químicos directos.</li>
+          <li><b>Cuidado:</b> Aplica el perfume 5 minutos antes de ponerte la joya y retírala en mar o piscina.</li>
         </ul>
       </div>
 
-      <div class="info-box">
-        <h3>Entregas hoy en Medellín</h3>
+      <div class="info-box crystal-surface">
+        <h3>Medellín (Hasta 10 p. m.)</h3>
         <ul>
-          <li><b>Horario:</b> Domicilios todos los días hasta las <b>10:00 p. m.</b></li>
-          <li><b>Perfumería en stock:</b> Domicilio gratis en Medellín (sujeto a disponibilidad).</li>
-          <li><b>Oro Laminado 18k:</b> Domicilio con costo según el barrio o recogida personal cuadrando por WhatsApp.</li>
+          <li><b>Perfumería en stock:</b> Domicilio gratis sujeto a disponibilidad.</li>
+          <li><b>Oro Laminado 18k:</b> Domicilio según tarifa de barrio o recogida personal acordada por WhatsApp.</li>
         </ul>
       </div>
 
-      <div class="info-box">
-        <h3>Envíos por Interrapidísimo</h3>
+      <div class="info-box crystal-surface">
+        <h3>Envíos Interrapidísimo</h3>
         <ul>
-          <li><b>Despacho rápido:</b> Lo que quede confirmado antes de las <b>6:00 p. m.</b> sale ese mismo día hábil.</li>
-          <li><b>Precios económicos:</b> Los precios más bajos de cotización en perfumería son exclusivos por envío, incluso si vives en Medellín.</li>
+          <li><b>Mismo día:</b> Pedidos confirmados antes de las <b>6:00 p. m.</b> viajan ese mismo día hábil.</li>
+          <li><b>Precio bodega:</b> Exclusivo enviando por transportadora (incluso dentro de Medellín).</li>
         </ul>
       </div>
     </div>
@@ -1971,7 +1912,7 @@
   <span><span id="floatCartCount">0</span> en tu carrito · Ver</span>
 </div>
 
-<!-- CARRITO LATERAL -->
+<!-- CARRITO LATERAL CRYSTAL -->
 <div class="overlay-bg" id="cartBackdrop" onclick="if(event.target===this)toggleCartDrawer(false)">
   <div class="cart-panel">
     <div class="cp-head">
@@ -2006,11 +1947,11 @@
   </div>
 </div>
 
-<!-- MODAL ZOOM HD -->
+<!-- MODAL ZOOM HD CRYSTAL -->
 <div class="modal-center" id="zoomModalOverlay" onclick="closeZoomModal(event)">
   <div class="sheet-box zoom-w" onclick="event.stopPropagation()">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <span style="font-size:11.5px; font-weight:700; color:var(--accent); background:var(--bg-warm); padding:5px 11px; border-radius:100px;">
+      <span style="font-size:11.5px; font-weight:700; color:var(--accent); background:rgba(255,102,0,0.1); padding:5px 11px; border-radius:999px;">
         <i class="fa-solid fa-magnifying-glass-plus"></i> Pellizca o arrastra la foto
       </span>
       <button type="button" class="close-circle" onclick="closeZoomModal()"><i class="fa-solid fa-xmark"></i></button>
@@ -2048,11 +1989,11 @@
   <div class="footer-row">
     <div>
       <div class="brand-name">JOHN<span>STIVEN</span></div>
-      <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Medellín, Colombia · Perfumería 100 % Original & Oro Laminado 18k</p>
+      <p style="font-size:12px; color:var(--text-muted); margin-top:3px;">Medellín, Colombia · Perfumería 100 % Original & Oro Laminado 18k</p>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <a href="https://wa.me/573245706274?text=Hola%20John%2C%20agr%C3%A9game%20para%20ver%20tus%20estados%20de%20WhatsApp." target="_blank" rel="noopener" class="social-pill">
-        <i class="fa-brands fa-whatsapp" style="color:#16A34A; font-size:15px;"></i> Ver mis estados
+        <i class="fa-brands fa-whatsapp" style="color:#16A34A; font-size:15px;"></i> Estados WhatsApp
       </a>
       <a href="https://www.tiktok.com/@soyjohnstiven" target="_blank" rel="noopener" class="social-pill">
         <i class="fa-brands fa-tiktok"></i> @soyjohnstiven
@@ -2077,7 +2018,6 @@
   let sorteoStatusFilter = { perfumes: 'all', joyas: 'all' };
   let currentSorteoType = 'perfumes';
   let activeJoyaFilter = 'todos';
-  let currentReelCat = 'mix';
 
   function esc(s) {
     return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2095,15 +2035,6 @@
     t.classList.add('show');
     clearTimeout(t._tid);
     t._tid = setTimeout(() => t.classList.remove('show'), 2100);
-  }
-
-  function setDynamicGreeting() {
-    const h = new Date().getHours();
-    let txt = '¡Buenas <span>noches</span>, qué gusto verte!';
-    if (h >= 5 && h < 12) txt = '¡Buenos <span>días</span>, qué gusto verte!';
-    else if (h >= 12 && h < 19) txt = '¡Buenas <span>tardes</span>, qué gusto verte!';
-    const el = document.getElementById('dynamicGreeting');
-    if (el) el.innerHTML = txt;
   }
 
   function startLivePeopleTicker() {
@@ -2138,15 +2069,7 @@
     openWhatsApp(msg);
   }
 
-  // ================= BUSCADOR INSTANTÁNEO EN INICIO =================
-  function quickSearchTag(term) {
-    const inp = document.getElementById('homeGlobalSearch');
-    if (!inp) return;
-    inp.value = term;
-    runHomeQuickSearch();
-    document.getElementById('homeSearchResultsBox')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
+  // ================= BUSCADOR RÁPIDO EN INICIO =================
   function runHomeQuickSearch() {
     const inp = document.getElementById('homeGlobalSearch');
     const clearBtn = document.getElementById('clearHomeSearch');
@@ -2161,14 +2084,14 @@
     const combined = [...pHits, ...jHits].slice(0, 8);
 
     box.classList.add('visible');
-    document.getElementById('homeSearchCount').textContent = `${combined.length} disponibles`;
+    document.getElementById('homeSearchCount').textContent = `${combined.length} encontrados`;
 
     if (!combined.length) {
       const raw = inp.value.trim();
       document.getElementById('grid-home-search').innerHTML = `
         <div class="empty-state">
-          <span>No veo "${esc(raw)}" en entrega inmediata, pero te lo puedo revisar ya mismo entre las +1.500 referencias de bodega.</span>
-          <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, estoy buscando \\'${esc(raw)}\\' en tu página. ¿Me lo cotizas?')">
+          <span>"${esc(raw)}" no está en entrega inmediata, pero lo revisamos en las +1.500 referencias de bodega.</span>
+          <button type="button" class="btn-orange" onclick="openWhatsApp('Hola John, busco \\'${esc(raw)}\\'. ¿Me lo cotizas?')">
             <i class="fa-brands fa-whatsapp"></i> Preguntarle a John
           </button>
         </div>`;
@@ -2181,46 +2104,6 @@
     const inp = document.getElementById('homeGlobalSearch');
     if (inp) inp.value = '';
     runHomeQuickSearch();
-  }
-
-  // ================= CARRUSEL EN VIVO DE PORTADA =================
-  function setReelCategory(cat, btn) {
-    currentReelCat = cat;
-    document.querySelectorAll('.lss-tab').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    renderHomeLiveReel();
-  }
-
-  function scrollHomeReel(dir) {
-    const reel = document.getElementById('homeLiveReel');
-    if (!reel) return;
-    const step = Math.max(240, reel.clientWidth * 0.72);
-    reel.scrollBy({ left: dir * step, behavior: 'smooth' });
-  }
-
-  function renderHomeLiveReel() {
-    const reel = document.getElementById('homeLiveReel');
-    if (!reel) return;
-
-    const perfs = (globalData['perfumes-inmediata'] || []).filter(p => !p.estado.toLowerCase().includes('agotad')).map(p => ({ ...p, _t: 'perfumes' }));
-    const joyas = (globalData['joyas-catalogo'] || []).filter(j => !j.estado.toLowerCase().includes('agotad')).map(j => ({ ...j, _t: 'joyas' }));
-
-    let pool = [];
-    if (currentReelCat === 'perfumes') pool = perfs.slice(0, 12);
-    else if (currentReelCat === 'joyas') pool = joyas.slice(0, 12);
-    else {
-      const maxLen = Math.max(perfs.length, joyas.length);
-      for (let i = 0; i < maxLen && pool.length < 12; i++) {
-        if (perfs[i]) pool.push(perfs[i]);
-        if (joyas[i] && pool.length < 12) pool.push(joyas[i]);
-      }
-    }
-
-    if (!pool.length) {
-      reel.innerHTML = Array.from({ length: 4 }).map(() => '<div class="skel-box"></div>').join('');
-      return;
-    }
-    renderGrid(pool, 'homeLiveReel', 'perfumes');
   }
 
   // ================= CARRITO =================
@@ -2287,7 +2170,7 @@
     const delBox = document.getElementById('cartDeliveryBox');
     const footBox = document.getElementById('cartFootBox');
     if (!cart.length) {
-      box.innerHTML = '<div class="empty-state">Tu carrito está vacío.<br>Toca el botón <b>+</b> en lo que te guste para ir armando tu pedido.</div>';
+      box.innerHTML = '<div class="empty-state">Tu carrito está vacío.<br>Toca <b>+</b> en cualquier producto para agregarlo.</div>';
       delBox.style.display = 'none';
       footBox.style.display = 'none';
       return;
@@ -2319,7 +2202,7 @@
     openWhatsApp(`Hola John, quiero hacer este pedido:\n${lines}\n\n${datos}`);
   }
 
-  // ================= MÚSICA AUTO-ACTIVA (SOLO SE PAUSA TOCANDO EL BOTÓN) =================
+  // ================= MÚSICA AUTO-ACTIVA =================
   const MUSIC_START_SEC = 20, MUSIC_SOFT_VOL = 0.16;
   let musicJumped = false, musicPlaying = false, userPausedMusic = false;
   let musicSources = [], musicSourceIdx = 0;
@@ -2503,8 +2386,8 @@
     if (!grid) return;
     if (!lista.length) {
       grid.innerHTML = tipo === 'perfumes'
-        ? `<div class="empty-state"><span>No lo tengo hoy en entrega inmediata, pero pregúntame que en bodega manejamos +1.500 referencias.</span><button type="button" class="btn-orange" onclick="preguntarDisponibilidadPerfume()"><i class="fa-brands fa-whatsapp"></i> Preguntarle a John</button></div>`
-        : `<div class="empty-state">No encontramos resultados con ese filtro.</div>`;
+        ? `<div class="empty-state"><span>No está hoy en entrega inmediata, pero pregúntame entre las +1.500 referencias de bodega.</span><button type="button" class="btn-orange" onclick="preguntarDisponibilidadPerfume()"><i class="fa-brands fa-whatsapp"></i> Preguntarle a John</button></div>`
+        : `<div class="empty-state">Sin resultados con ese filtro.</div>`;
       return;
     }
     grid.innerHTML = lista.map(p => {
@@ -2570,7 +2453,6 @@
   function refreshAllGrids() {
     filtrarCatalogo('joyas-catalogo');
     filtrarCatalogo('perfumes-inmediata');
-    renderHomeLiveReel();
     if (document.getElementById('homeGlobalSearch')?.value) runHomeQuickSearch();
   }
 
@@ -2629,7 +2511,7 @@
     addItemToCart(zoomState.currentItem.nombre, zoomState.currentItem.foto, zoomState.currentItem.estado, false);
   }
 
-  // ================= DINÁMICAS (ESTRICTAMENTE 30 PUESTOS) =================
+  // ================= DINÁMICAS (30 PUESTOS · JUEGA AL VENDERSE LA TOTALIDAD) =================
   function switchSorteoType(tipo) {
     currentSorteoType = tipo;
     document.getElementById('seg-perfumes').classList.toggle('active', tipo === 'perfumes');
@@ -2670,7 +2552,7 @@
     pick.classList.add('lucky-pick');
     pick.scrollIntoView({ behavior: 'smooth', block: 'center' });
     const id = pick.getAttribute('data-spot-id') || '', nums = pick.getAttribute('data-spot-nums') || '', wa = pick.getAttribute('data-wa') || '';
-    document.getElementById('luckyResultText').innerHTML = `¡Te salió el puesto <b>#${esc(id)}</b>! ${nums ? `(Tus 3 números: <b style="color:var(--accent);">${esc(nums)}</b>)` : ''}`;
+    document.getElementById('luckyResultText').innerHTML = `¡Puesto <b>#${esc(id)}</b>! ${nums ? `(Números: <b style="color:var(--accent);">${esc(nums)}</b>)` : ''}`;
     document.getElementById('luckyReserveBtn').onclick = () => openWhatsApp(wa);
     document.getElementById('luckyResultBar').classList.add('visible');
     if (typeof confetti === 'function') {
@@ -2720,7 +2602,7 @@
         html += `<div class="puesto-tile ocupado"><span class="pt-lbl">Puesto</span><span class="pt-id">#${pad}</span><span class="pt-nums">Vendido</span></div>`;
       } else {
         const waNums = (p && p.numeros.length) ? p.numeros.join(' - ') : 'Por asignar';
-        const waMsg = `Juega hoy por la Lotería de Medellín.\nEste es tu puesto: #${pad}\nEstos son tus números: ${waNums}`;
+        const waMsg = `Hola John, quiero apartar este puesto (juega cuando se venda la totalidad de los números):\n- Puesto: #${pad}\n- Números: ${waNums}`;
         html += `<div class="puesto-tile ${estado}" data-spot-id="${esc(pad)}" data-spot-nums="${esc(nums)}" data-wa="${esc(waMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))"><span class="pt-lbl">Puesto</span><span class="pt-id">#${pad}</span><span class="pt-nums">${esc(estado === 'pendiente' ? 'Pendiente' : (nums || 'Libre'))}</span></div>`;
       }
     }
@@ -2731,7 +2613,7 @@
 
     return `
       <div class="sorteo-cols">
-        <div class="prize-panel">
+        <div class="prize-panel crystal-surface">
           <div class="prize-top-flex ${hasImg ? 'has-img' : ''}">
             ${hasImg ? `<img src="${esc(formatImageLink(rawFoto, 900))}" alt="${esc(title)}" onerror="this.style.display='none'">` : ''}
             <div style="min-width:0;">
@@ -2741,11 +2623,11 @@
             </div>
           </div>
           ${desc ? `<p style="font-size:13px; color:var(--text-muted); line-height:1.45; margin-top:8px;">${esc(desc)}</p>` : ''}
-          <p style="font-size:12px; color:var(--text-muted); border-top:1px solid var(--border); margin-top:10px; padding-top:10px; line-height:1.45;">
-            Solo participan <b style="color:var(--text-dark);">30 personas</b> · Cada puesto tiene <b style="color:var(--text-dark);">3 números</b> (3 posibilidades de ganar).
+          <p style="font-size:12px; color:var(--text-muted); border-top:1px solid rgba(15,23,42,0.08); margin-top:10px; padding-top:10px; line-height:1.45;">
+            Juega cuando se venda la <b style="color:var(--text-dark);">totalidad de los números</b> · 30 puestos (3 números c/u).
           </p>
         </div>
-        <div class="board-panel">
+        <div class="board-panel crystal-surface">
           <div style="margin-bottom:13px;">
             <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:6px;">
               <span style="color:var(--accent);">Quedan ${total - ocu} de 30 disponibles</span>
@@ -2774,10 +2656,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    setDynamicGreeting();
     startLivePeopleTicker();
     saveCart();
-    renderHomeLiveReel();
 
     ['grid-perfumes-inmediata', 'grid-joyas-catalogo'].forEach(id => {
       const el = document.getElementById(id);
@@ -2833,7 +2713,6 @@
       const avail = globalData['perfumes-inmediata'].find(p => !p.estado.toLowerCase().includes('agotad'));
       if (avail) document.getElementById('portalPerfumeCover').src = avail.foto;
       filtrarCatalogo('perfumes-inmediata');
-      renderHomeLiveReel();
     });
 
     cargarConCache('cache_joyas_cat', URL_JOYAS_CAT, csv => {
@@ -2847,7 +2726,6 @@
       if (avail) document.getElementById('portalOroCover').src = avail.foto;
       updateJoyaFilterCounts(globalData['joyas-catalogo']);
       filtrarCatalogo('joyas-catalogo');
-      renderHomeLiveReel();
     });
 
     cargarConCache('cache_perfumes_sorteos', URL_PERFUMES_SORTEOS, csv => {
