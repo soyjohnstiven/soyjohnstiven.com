@@ -246,7 +246,7 @@
     padding: 18px 18px 86px;
   }
   @media (max-width: 768px) {
-    .container { padding: 10px 11px 78px; }
+    .container { padding: 12px 12px 78px; }
   }
 
   .view-section { display: none; }
@@ -259,7 +259,7 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* ================= HERO DE ENTRADA: LA DINÁMICA EN VIVO ================= */
+  /* ================= HERO DE ENTRADA: LA DINÁMICA CON BUSCADOR ================= */
   .entry-stage {
     background: var(--glass-card);
     border: 1px solid var(--line);
@@ -270,7 +270,7 @@
   }
   @media (max-width: 768px) {
     .entry-stage {
-      padding: 13px 12px;
+      padding: 14px 13px;
       border-radius: 22px;
       margin-bottom: 20px;
     }
@@ -333,7 +333,7 @@
     box-shadow: 0 2px 7px rgba(0, 0, 0, 0.08);
   }
 
-  /* ================= BANNER OFICIAL DE JUEGO (IDEAL PARA PANTALLAZO) ================= */
+  /* ================= BANNER OFICIAL DE JUEGO ================= */
   .draw-announce-card {
     background: #FFFFFF;
     border: 1.5px solid var(--accent-border);
@@ -342,7 +342,7 @@
       0 10px 26px -12px rgba(242, 95, 12, 0.18);
     border-radius: 20px;
     padding: 14px 16px;
-    margin-bottom: 14px;
+    margin-bottom: 15px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -408,7 +408,7 @@
       padding: 12px;
       border-radius: 17px;
       gap: 10px;
-      margin-bottom: 11px;
+      margin-bottom: 12px;
     }
     .dac-icon { width: 38px; height: 38px; font-size: 16px; border-radius: 11px; }
     .dac-headline { font-size: 14.5px; line-height: 1.22; }
@@ -421,169 +421,36 @@
     }
   }
 
-  /* ================= BUSCADOR "RECUERDA TU PUESTO Y NÚMEROS AQUÍ" ================= */
-  .spot-lookup-box {
-    background: var(--surface);
-    border: 1px solid var(--line-strong);
-    border-radius: 16px;
-    padding: 11px 12px;
-    margin-bottom: 12px;
-  }
-  .slb-label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--ink);
-    margin-bottom: 8px;
-  }
-  .slb-label i { color: var(--accent); font-size: 12px; }
-  .slb-controls {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-  .slb-input-wrap {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    background: #FFFFFF;
-    border: 1px solid var(--line-strong);
-    border-radius: 11px;
-    padding: 0 11px;
-    height: 38px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  .slb-input-wrap:focus-within {
-    border-color: var(--ink);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  }
-  .slb-hash {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--muted);
-    margin-right: 5px;
-  }
-  .slb-input-wrap input {
-    border: none;
-    background: transparent;
-    width: 100%;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--ink);
-    outline: none;
-  }
-  .slb-btn {
-    background: var(--ink);
-    color: #FFFFFF;
-    border: none;
-    height: 38px;
-    padding: 0 14px;
-    border-radius: 11px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .slb-result {
-    display: none;
-    margin-top: 10px;
-    background: #FFFFFF;
-    border: 1.5px solid var(--accent-border);
-    border-radius: 13px;
-    padding: 10px 12px;
-    animation: fadeView 0.2s var(--spring);
-  }
-  .slb-result.visible { display: block; }
-  .slb-res-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 7px;
-  }
-  .slb-res-spot {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--ink);
-  }
-  .slb-res-badge {
-    font-size: 10.5px;
-    font-weight: 800;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(22, 163, 74, 0.10);
-    color: var(--green-ok);
-  }
-  .slb-res-badge.pen {
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-  .slb-res-badge.free {
-    background: var(--surface);
-    color: var(--muted);
-  }
-  .slb-nums-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .slb-nums-lbl {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    margin-right: 2px;
-  }
-  .lookup-num-pill {
-    background: var(--ink);
-    color: #FFFFFF;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    padding: 4px 11px;
-    border-radius: 9px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 40px;
-  }
-
-  /* Layout interno de la Dinámica (Premio + Tablero 30 Puestos) */
+  /* Layout Premio + Cuadro Buscador de Números (SIN TABLERO) */
   .raffle-split {
     display: grid;
-    grid-template-columns: 285px minmax(0, 1fr);
-    gap: 15px;
-    align-items: start;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
   }
-  @media (max-width: 880px) {
-    .raffle-split { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  @media (max-width: 860px) {
+    .raffle-split { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   }
 
   .prize-crystal-box {
     background: #FFFFFF;
     border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 15px;
+    border-radius: 22px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    justify-content: space-between;
+    gap: 12px;
   }
   .prize-header-layout {
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 12px;
   }
   .prize-img-wrap {
     width: 100%;
     aspect-ratio: 1 / 1;
-    border-radius: 14px;
+    border-radius: 15px;
     overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--line);
@@ -633,12 +500,12 @@
   .prize-rules-list {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    padding-top: 9px;
+    gap: 6px;
+    padding-top: 10px;
     border-top: 1px solid var(--line);
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--muted);
-    line-height: 1.38;
+    line-height: 1.4;
   }
   .prize-rules-list div {
     display: flex;
@@ -655,30 +522,34 @@
   .prize-rules-list b { color: var(--ink); font-weight: 700; }
 
   @media (max-width: 768px) {
-    .prize-crystal-box { padding: 12px; border-radius: 17px; }
+    .prize-crystal-box { padding: 13px; border-radius: 18px; }
     .prize-header-layout {
       flex-direction: row;
       align-items: center;
     }
     .prize-img-wrap {
-      width: 84px;
-      height: 84px;
-      border-radius: 12px;
+      width: 88px;
+      height: 88px;
+      border-radius: 13px;
     }
-    .prize-name { font-size: 16.5px; }
-    .prize-price-tag { font-size: 19.5px; }
+    .prize-name { font-size: 17px; }
+    .prize-price-tag { font-size: 20px; }
   }
 
-  /* Panel Derecho: Tablero Interactivo de 30 Puestos */
-  .board-crystal-box {
+  /* ================= CUADRO BUSCADOR DE NÚMEROS Y PUESTOS ================= */
+  .finder-crystal-box {
     background: #FFFFFF;
     border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 15px;
+    border-radius: 22px;
+    padding: 22px;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
   }
   @media (max-width: 768px) {
-    .board-crystal-box { padding: 12px 10px; border-radius: 17px; }
+    .finder-crystal-box { padding: 16px 14px; border-radius: 18px; gap: 14px; }
   }
 
   .board-head-row {
@@ -687,7 +558,7 @@
     justify-content: space-between;
     gap: 8px;
     margin-bottom: 7px;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
   }
   .thin-progress {
@@ -696,7 +567,6 @@
     background: var(--surface-2);
     border-radius: 999px;
     overflow: hidden;
-    margin-bottom: 11px;
   }
   .thin-progress-fill {
     height: 100%;
@@ -709,7 +579,134 @@
     background: var(--green-ok);
   }
 
-  .board-toolbar {
+  .finder-main {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  @media (max-width: 768px) {
+    .finder-main { padding: 14px 12px; border-radius: 16px; }
+  }
+
+  .finder-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+  }
+  .finder-title {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .finder-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.42;
+  }
+  @media (max-width: 768px) {
+    .finder-title { font-size: 16.5px; }
+  }
+
+  .slb-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  @media (max-width: 480px) {
+    .slb-controls {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+  .slb-input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: #FFFFFF;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 13px;
+    padding: 0 13px;
+    height: 46px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .slb-input-wrap:focus-within {
+    border-color: var(--ink);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  }
+  .slb-search-ic {
+    font-size: 14px;
+    color: var(--accent);
+    margin-right: 9px;
+    flex-shrink: 0;
+  }
+  .slb-input-wrap input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    outline: none;
+  }
+  .slb-btn {
+    background: var(--ink);
+    color: #FFFFFF;
+    border: none;
+    height: 46px;
+    padding: 0 20px;
+    border-radius: 13px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .slb-btn:active { transform: scale(0.98); }
+
+  .slb-idle {
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px dashed var(--line-strong);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .slb-idle i {
+    font-size: 17px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .slb-result {
+    display: none;
+    background: #FFFFFF;
+    border: 1.5px solid var(--accent-border);
+    border-radius: 15px;
+    padding: 14px 15px;
+    box-shadow: 0 8px 22px -10px rgba(242, 95, 12, 0.16);
+    animation: fadeView 0.2s var(--spring);
+  }
+  .slb-result.visible { display: block; }
+
+  .slb-res-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -717,188 +714,73 @@
     flex-wrap: wrap;
     margin-bottom: 10px;
   }
-
-  .filter-pills {
-    display: flex;
-    gap: 5px;
-    overflow-x: auto;
-    max-width: 100%;
-    scrollbar-width: none;
-  }
-  .filter-pills::-webkit-scrollbar { display: none; }
-
-  .f-pill {
-    background: var(--surface);
-    border: 1px solid transparent;
-    color: var(--muted);
-    height: 31px;
-    padding: 0 11px;
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: all 0.18s;
-  }
-  .f-pill.active {
-    background: var(--ink);
-    color: #FFFFFF;
-  }
-
-  .btn-lucky-dice {
-    background: var(--surface);
+  .slb-res-spot {
+    font-size: 16px;
+    font-weight: 800;
     color: var(--ink);
-    border: 1px solid var(--line-strong);
-    height: 31px;
-    padding: 0 12px;
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    transition: all 0.18s var(--spring);
-    white-space: nowrap;
   }
-  .btn-lucky-dice i { color: var(--accent); }
-
-  .lucky-result-toast {
-    display: none;
+  .slb-res-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(22, 163, 74, 0.10);
+    color: var(--green-ok);
+  }
+  .slb-res-badge.pen {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .slb-res-badge.free {
     background: var(--surface);
-    border: 1.5px solid var(--accent-border);
-    border-radius: 14px;
-    padding: 10px 13px;
-    margin-bottom: 12px;
+    color: var(--muted);
+  }
+  .slb-nums-row {
+    display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    gap: 7px;
     flex-wrap: wrap;
   }
-  .lucky-result-toast.visible { display: flex; }
-
-  .puestos-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 7px;
-    width: 100%;
-  }
-  @media (max-width: 768px) {
-    .puestos-grid {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 5px;
-    }
-  }
-
-  .puesto-tile {
-    background: #FFFFFF;
-    border: 1px solid var(--line-strong);
-    border-radius: 12px;
-    padding: 6px 2px;
-    text-align: center;
-    cursor: pointer;
-    min-height: 62px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 2px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
-    transition: transform 0.15s var(--spring), border-color 0.15s, box-shadow 0.15s;
-  }
-  .puesto-tile:hover {
-    border-color: var(--ink);
-    transform: translateY(-2px);
-  }
-  .puesto-tile.roulette-step {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    transform: scale(1.04);
-  }
-  .puesto-tile.lucky-pick,
-  .puesto-tile.spot-found {
-    border: 2px solid var(--accent) !important;
-    background: #FFF9F5 !important;
-    box-shadow: 0 0 0 4px var(--accent-soft) !important;
-    transform: scale(1.04);
-    z-index: 2;
-  }
-  .pt-lbl {
-    font-size: 7px;
+  .slb-nums-lbl {
+    font-size: 12.5px;
     font-weight: 700;
     color: var(--muted);
-    text-transform: uppercase;
-    line-height: 1.1;
+    margin-right: 3px;
   }
-  .pt-id {
-    font-size: 14.5px;
-    font-weight: 800;
-    color: var(--ink);
-    line-height: 1.1;
-  }
-  .pt-nums {
-    font-size: 8.5px;
-    font-weight: 700;
-    color: var(--green-ok);
-    background: rgba(22, 163, 74, 0.09);
-    padding: 2px 5px;
-    border-radius: 5px;
-    white-space: nowrap;
-    line-height: 1.18;
-    letter-spacing: -0.02em;
-    max-width: 96%;
-  }
-
-  .puesto-tile.pendiente {
-    border: 1.5px dashed var(--accent);
-    background: #FFFBF8;
-  }
-  .puesto-tile.pendiente .pt-lbl { color: var(--accent); font-weight: 800; }
-  .puesto-tile.pendiente .pt-nums { color: var(--accent); background: var(--accent-soft); }
-
-  .puesto-tile.ocupado {
-    background: #EFF1F5;
-    border-color: rgba(15, 23, 42, 0.10);
-    box-shadow: none;
-  }
-  .puesto-tile.ocupado:hover {
-    transform: none;
-    border-color: var(--ink);
-  }
-  .puesto-tile.ocupado .pt-lbl {
-    background: #334155;
+  .lookup-num-pill {
+    background: var(--ink);
     color: #FFFFFF;
-    padding: 1.5px 5px;
-    border-radius: 4px;
-    font-size: 6.6px;
+    font-size: 16px;
     font-weight: 800;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.03em;
+    padding: 6px 13px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
   }
-  .puesto-tile.ocupado .pt-id { color: #334155; }
-  .puesto-tile.ocupado .pt-nums {
-    color: #0F172A;
-    background: #FFFFFF;
-    border: 1px solid rgba(15, 23, 42, 0.09);
+  .lookup-num-pill.matched {
+    background: var(--accent);
+    box-shadow: 0 4px 12px rgba(242, 95, 12, 0.28);
   }
+  .slb-secondary-note {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .slb-secondary-note b { color: var(--ink); }
 
   @media (max-width: 768px) {
-    .puesto-tile { min-height: 56px; border-radius: 10px; padding: 5px 1.5px; }
-    .pt-id { font-size: 13px; }
-    .pt-nums { font-size: 7.4px; padding: 1.5px 3.5px; letter-spacing: -0.03em; }
-    .puesto-tile.ocupado .pt-lbl { font-size: 6px; padding: 1.5px 4px; }
     .slb-input-wrap input { font-size: 16px; }
   }
 
   /* Barra sutil para próximo sorteo */
   .next-raffle-cta {
-    margin-top: 13px;
+    margin-top: 14px;
     padding-top: 12px;
     border-top: 1px solid var(--line);
     display: flex;
@@ -1173,6 +1055,38 @@
     gap: 10px;
   }
   @media (max-width: 860px) { .sticky-bar { top: 88px; } }
+
+  .filter-pills {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+  .filter-pills::-webkit-scrollbar { display: none; }
+
+  .f-pill {
+    background: var(--surface);
+    border: 1px solid transparent;
+    color: var(--muted);
+    height: 33px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+  .f-pill.active {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
 
   .product-grid {
     display: grid;
@@ -1630,7 +1544,7 @@
 
 <main class="container">
 
-  <!-- ================= 1. INICIO: DE ENTRADA LA DINÁMICA OFICIAL ================= -->
+  <!-- ================= 1. INICIO: DINÁMICA CON BUSCADOR DE NÚMEROS ================= -->
   <section id="view-home" class="view-section active">
 
     <div class="entry-stage">
@@ -1646,7 +1560,7 @@
         </div>
       </div>
 
-      <!-- ANUNCIO PRINCIPAL PARA PANTALLAZO TIKTOK / WHATSAPP -->
+      <!-- ANUNCIO OFICIAL DE JUEGO -->
       <div class="draw-announce-card">
         <div class="dac-left">
           <div class="dac-icon"><i class="fa-solid fa-trophy"></i></div>
@@ -1660,18 +1574,7 @@
         </div>
       </div>
 
-      <!-- Notificación del puesto elegido a la suerte en Inicio -->
-      <div class="lucky-result-toast" id="homeLuckyBar">
-        <div id="homeLuckyText" style="font-size:13px; font-weight:700;"></div>
-        <div style="display:flex; gap:7px;">
-          <button type="button" class="btn-white" style="height:34px; padding:0 13px; font-size:12px;" onclick="pickRandomFreeSlot('home')">Otro</button>
-          <button type="button" class="btn-dark" style="height:34px; padding:0 14px; font-size:12px;" id="homeLuckyReserveBtn">
-            <i class="fa-brands fa-whatsapp" style="color:#4ADE80;"></i> Apartar
-          </button>
-        </div>
-      </div>
-
-      <!-- Tablero, Premio y Buscador de Puesto en Vivo -->
+      <!-- Premio + Cuadro Buscador de Números (Sin Tablero) -->
       <div id="home-dinamica-mount"></div>
 
       <!-- Llamado para el Nuevo Sorteo -->
@@ -1818,16 +1721,6 @@
         </div>
         <div class="dac-cifras-pill">
           <i class="fa-solid fa-bullseye"></i> ÚLTIMAS 2 CIFRAS
-        </div>
-      </div>
-
-      <div class="lucky-result-toast" id="pageLuckyBar">
-        <div id="pageLuckyText" style="font-size:13px; font-weight:700;"></div>
-        <div style="display:flex; gap:7px;">
-          <button type="button" class="btn-white" style="height:34px; padding:0 13px; font-size:12px;" onclick="pickRandomFreeSlot('page')">Otro</button>
-          <button type="button" class="btn-dark" style="height:34px; padding:0 14px; font-size:12px;" id="pageLuckyReserveBtn">
-            <i class="fa-brands fa-whatsapp" style="color:#4ADE80;"></i> Apartar
-          </button>
         </div>
       </div>
 
@@ -1993,7 +1886,6 @@
   let parsedSorteoSlots = { perfumes: [], joyas: [] };
   let sorteoActiveCheck = { perfumes: false, joyas: false };
   let autoSelectedInitialRaffle = false;
-  let sorteoStatusFilter = { perfumes: 'all', joyas: 'all' };
   let currentSorteoType = 'perfumes';
   let activeJoyaFilter = 'todos';
 
@@ -2548,93 +2440,132 @@
     addItemToCart(zoomState.currentItem.nombre, zoomState.currentItem.foto, zoomState.currentItem.estado, false);
   }
 
-  // ================= CONSULTA "RECUERDA TU PUESTO Y NÚMEROS AQUÍ" =================
-  function lookupSpot(scope, forcedSpot) {
+  // ================= CUADRO BUSCADOR INTELIGENTE DE PUESTO Y NÚMEROS =================
+  function buildStatusBadgeHTML(estado) {
+    if (estado === 'pendiente') return `<span class="slb-res-badge pen">Pendiente</span>`;
+    if (estado === 'libre') return `<span class="slb-res-badge free">Disponible</span>`;
+    return `<span class="slb-res-badge"><i class="fa-solid fa-circle-check"></i> Puesto confirmado · Juega hoy</span>`;
+  }
+
+  function lookupSpot(scope) {
     const inp = document.getElementById(`spotLookupInput-${scope}`);
     const clearBtn = document.getElementById(`spotLookupClear-${scope}`);
+    const idleBox = document.getElementById(`spotLookupIdle-${scope}`);
     const resBox = document.getElementById(`spotLookupResult-${scope}`);
-    const mount = document.getElementById(scope === 'page' ? 'page-dinamica-mount' : 'home-dinamica-mount');
     if (!inp || !resBox) return;
 
-    if (forcedSpot !== undefined) {
-      inp.value = forcedSpot;
-    }
+    const raw = String(inp.value || '').replace(/[^0-9]/g, '').slice(0, 2);
+    if (inp.value !== raw && inp.value.trim() !== '') inp.value = raw;
 
-    const raw = String(inp.value || '').replace(/[^0-9]/g, '');
     if (clearBtn) clearBtn.classList.toggle('visible', raw.length > 0);
-    if (mount) mount.querySelectorAll('.puesto-tile.spot-found').forEach(el => el.classList.remove('spot-found'));
 
     if (!raw) {
       resBox.classList.remove('visible');
       resBox.innerHTML = '';
+      if (idleBox) idleBox.style.display = 'flex';
       return;
     }
 
+    if (idleBox) idleBox.style.display = 'none';
+
     const num = parseInt(raw, 10);
-    if (isNaN(num) || num < 1 || num > 30) {
-      resBox.innerHTML = `<div style="font-size:12.5px; font-weight:700; color:var(--accent);">Ingresa un número de puesto válido del 1 al 30.</div>`;
+    const cipher2 = raw.padStart(2, '0');
+    const slots = parsedSorteoSlots[currentSorteoType] || [];
+
+    // Construir lista completa de los 30 puestos
+    const all30 = [];
+    for (let i = 1; i <= 30; i++) {
+      const existing = slots.find(x => x.id === i);
+      all30.push(existing || { id: i, numeros: [], estado: 'libre' });
+    }
+
+    const isExplicitZeroZero = (raw === '00' || num === 0);
+    const spotMatch = (!isExplicitZeroZero && num >= 1 && num <= 30) ? all30.find(s => s.id === num) : null;
+    const cipherOwner = all30.find(s => s.numeros.includes(cipher2));
+
+    // Si escribe un número mayor a 30 o "00", busca directamente a qué puesto pertenece esa cifra de 2 dígitos
+    if (!spotMatch) {
+      if (cipherOwner) {
+        const padOwner = String(cipherOwner.id).padStart(2, '0');
+        const pills = cipherOwner.numeros.map(n =>
+          `<span class="lookup-num-pill ${n === cipher2 ? 'matched' : ''}">${esc(n)}</span>`
+        ).join('');
+        resBox.innerHTML = `
+          <div class="slb-res-top">
+            <span class="slb-res-spot">La cifra #${esc(cipher2)} está en el Puesto #${padOwner}</span>
+            ${buildStatusBadgeHTML(cipherOwner.estado)}
+          </div>
+          <div class="slb-nums-row">
+            <span class="slb-nums-lbl">Números del puesto:</span>
+            ${pills}
+          </div>`;
+      } else {
+        resBox.innerHTML = `
+          <div style="font-size:13px; font-weight:700; color:var(--muted);">
+            La cifra <b style="color:var(--ink);">${esc(cipher2)}</b> no aparece asignada (recuerda que los puestos van del 1 al 30).
+          </div>`;
+      }
       resBox.classList.add('visible');
       return;
     }
 
-    const slots = parsedSorteoSlots[currentSorteoType] || [];
-    const found = slots.find(x => x.id === num);
-    const pad = String(num).padStart(2, '0');
-    const nums = (found && found.numeros && found.numeros.length) ? found.numeros : [];
-    const estado = found ? found.estado : 'libre';
+    // Coincidencia directa por Puesto (1 al 30)
+    const padSpot = String(spotMatch.id).padStart(2, '0');
+    const pillsHtml = spotMatch.numeros.length
+      ? spotMatch.numeros.map(n => `<span class="lookup-num-pill">${esc(n)}</span>`).join('')
+      : `<span style="font-size:12.5px; color:var(--muted); font-weight:600;">Números por asignar</span>`;
 
-    let badgeHtml = `<span class="slb-res-badge"><i class="fa-solid fa-circle-check"></i> Puesto confirmado · Juega hoy</span>`;
-    if (estado === 'pendiente') {
-      badgeHtml = `<span class="slb-res-badge pen">Pendiente</span>`;
-    } else if (estado === 'libre') {
-      badgeHtml = `<span class="slb-res-badge free">Libre</span>`;
+    // Si además esa cifra de 2 dígitos pertenece a otro puesto distinto, lo informa abajo
+    let extraCipherNote = '';
+    if (cipherOwner && cipherOwner.id !== spotMatch.id) {
+      const padCipherOwner = String(cipherOwner.id).padStart(2, '0');
+      extraCipherNote = `
+        <div class="slb-secondary-note">
+          ¿Buscabas la cifra <b>${esc(cipher2)}</b>? Esa cifra pertenece al <b>Puesto #${padCipherOwner}</b> (${esc(cipherOwner.numeros.join(' · '))}).
+        </div>`;
     }
 
-    const pillsHtml = nums.length
-      ? nums.map(n => `<span class="lookup-num-pill">${esc(n)}</span>`).join('')
-      : `<span style="font-size:12.5px; color:var(--muted); font-weight:600;">Números por asignar</span>`;
+    let freeSpotAction = '';
+    if (spotMatch.estado === 'libre') {
+      const waNums = spotMatch.numeros.length ? spotMatch.numeros.join(' - ') : 'Por asignar';
+      const waMsg = `Hola John, quiero apartar este puesto:\n- Puesto: #${padSpot}\n- Números: ${waNums}`;
+      freeSpotAction = `
+        <div style="margin-top:10px;">
+          <button type="button" class="btn-dark" style="height:36px; font-size:12px;" data-wa="${esc(waMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))">
+            <i class="fa-brands fa-whatsapp" style="color:#4ADE80;"></i> Apartar Puesto #${padSpot}
+          </button>
+        </div>`;
+    }
 
     resBox.innerHTML = `
       <div class="slb-res-top">
-        <span class="slb-res-spot">Puesto #${pad}</span>
-        ${badgeHtml}
+        <span class="slb-res-spot">Puesto #${padSpot}</span>
+        ${buildStatusBadgeHTML(spotMatch.estado)}
       </div>
       <div class="slb-nums-row">
         <span class="slb-nums-lbl">Tus números:</span>
         ${pillsHtml}
-      </div>`;
+      </div>
+      ${freeSpotAction}
+      ${extraCipherNote}`;
     resBox.classList.add('visible');
-
-    if (mount) {
-      const tile = mount.querySelector(`.puesto-tile[data-spot-num="${num}"]`);
-      if (tile) tile.classList.add('spot-found');
-    }
   }
 
   function clearSpotLookup(scope) {
     const inp = document.getElementById(`spotLookupInput-${scope}`);
-    if (inp) inp.value = '';
+    if (inp) {
+      inp.value = '';
+      inp.focus();
+    }
     lookupSpot(scope);
   }
 
-  function onOccupiedTileClick(scope, num, toastMsg) {
-    lookupSpot(scope, String(num));
-    showToast(toastMsg);
-  }
-
-  // ================= MOTOR UNIFICADO DE DINÁMICAS =================
+  // ================= MOTOR DE DINÁMICA (SIN TABLERO, SOLO BUSCADOR) =================
   function switchSorteoType(tipo) {
     currentSorteoType = tipo;
     document.querySelectorAll('[data-raffle-sw]').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-raffle-sw') === tipo);
     });
-    document.getElementById('homeLuckyBar')?.classList.remove('visible');
-    document.getElementById('pageLuckyBar')?.classList.remove('visible');
-    mountActiveRaffleBoards();
-  }
-
-  function setSorteoFilter(tipo, val) {
-    sorteoStatusFilter[tipo] = val;
     mountActiveRaffleBoards();
   }
 
@@ -2642,66 +2573,11 @@
     const csv = rawSorteoCSVs[currentSorteoType];
     const homeMount = document.getElementById('home-dinamica-mount');
     const pageMount = document.getElementById('page-dinamica-mount');
-    if (homeMount) homeMount.innerHTML = buildSorteoBoardHTML(csv, currentSorteoType, 'home');
-    if (pageMount) pageMount.innerHTML = buildSorteoBoardHTML(csv, currentSorteoType, 'page');
+    if (homeMount) homeMount.innerHTML = buildSorteoFinderHTML(csv, currentSorteoType, 'home');
+    if (pageMount) pageMount.innerHTML = buildSorteoFinderHTML(csv, currentSorteoType, 'page');
   }
 
-  let _rouletteBusy = false;
-  function pickRandomFreeSlot(scope = 'home') {
-    if (_rouletteBusy) return;
-    const tipo = currentSorteoType;
-    if (sorteoStatusFilter[tipo] !== 'all') setSorteoFilter(tipo, 'all');
-
-    const mountId = scope === 'page' ? 'page-dinamica-mount' : 'home-dinamica-mount';
-    const cont = document.getElementById(mountId);
-    if (!cont) return;
-
-    cont.querySelectorAll('.puesto-tile').forEach(e => e.classList.remove('lucky-pick', 'roulette-step', 'spot-found'));
-    const libres = Array.from(cont.querySelectorAll('.puesto-tile.libre'));
-    if (!libres.length) {
-      showToast('¡Todos los puestos ya fueron vendidos!');
-      return;
-    }
-
-    _rouletteBusy = true;
-    let steps = 0;
-    const maxSteps = Math.min(7, libres.length > 1 ? 7 : 1);
-    let lastPreview = null;
-
-    const timer = setInterval(() => {
-      if (lastPreview) lastPreview.classList.remove('roulette-step');
-      const candidate = libres[Math.floor(Math.random() * libres.length)];
-      candidate.classList.add('roulette-step');
-      lastPreview = candidate;
-      steps++;
-
-      if (steps >= maxSteps) {
-        clearInterval(timer);
-        candidate.classList.remove('roulette-step');
-        candidate.classList.add('lucky-pick');
-        candidate.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-        const id = candidate.getAttribute('data-spot-id') || '';
-        const nums = candidate.getAttribute('data-spot-nums') || '';
-        const wa = candidate.getAttribute('data-wa') || '';
-
-        const barId = scope === 'page' ? 'pageLuckyBar' : 'homeLuckyBar';
-        const txtId = scope === 'page' ? 'pageLuckyText' : 'homeLuckyText';
-        const btnId = scope === 'page' ? 'pageLuckyReserveBtn' : 'homeLuckyReserveBtn';
-
-        document.getElementById(txtId).innerHTML = `Puesto a la suerte: <b>#${esc(id)}</b> ${nums ? `· Números: <b style="color:var(--accent);">${esc(nums)}</b>` : ''}`;
-        document.getElementById(btnId).onclick = () => openWhatsApp(wa);
-        document.getElementById(barId).classList.add('visible');
-
-        if (typeof confetti === 'function') {
-          confetti({ particleCount: 38, spread: 52, origin: { y: 0.65 }, colors: ['#141416', '#F25F0C'] });
-        }
-        _rouletteBusy = false;
-      }
-    }, 70);
-  }
-
-  function buildSorteoBoardHTML(csv, tipo, scope = 'home') {
+  function buildSorteoFinderHTML(csv, tipo, scope = 'home') {
     if (!csv) return '<div class="empty-state">Cargando dinámica en vivo...</div>';
     const rows = parseCSV(csv).slice(1);
     if (!rows.length) return '<div class="empty-state">Organizando la próxima dinámica...</div>';
@@ -2744,43 +2620,14 @@
     parsedSorteoSlots[tipo] = pData;
 
     if (!pData.length && !rawTitle) {
-      return '<div class="empty-state">Organizando los puestos de la próxima dinámica...</div>';
+      return '<div class="empty-state">Organizando la próxima dinámica...</div>';
     }
 
     const total = 30;
-    const curFilter = sorteoStatusFilter[tipo] || 'all';
-    let ocu = 0, pen = 0, lib = 0, html = '';
-
+    let ocu = 0;
     for (let i = 1; i <= total; i++) {
       const p = pData.find(x => x.id === i);
-      const estado = p ? p.estado : 'libre';
-      if (estado === 'ocupado') ocu++; else if (estado === 'pendiente') pen++; else lib++;
-      if (curFilter !== 'all' && estado !== curFilter) continue;
-
-      const pad = String(i).padStart(2, '0');
-      const numsJoined = (p && p.numeros.length) ? p.numeros.join('-') : '';
-
-      let tileNumsHtml = '';
-      if (p && p.numeros.length >= 4) {
-        const half = Math.ceil(p.numeros.length / 2);
-        tileNumsHtml = `${esc(p.numeros.slice(0, half).join('-'))}<br>${esc(p.numeros.slice(half).join('-'))}`;
-      } else if (p && p.numeros.length > 0) {
-        tileNumsHtml = esc(numsJoined);
-      }
-
-      if (estado === 'ocupado') {
-        const shown = tileNumsHtml || 'Asignado';
-        const toastInfo = numsJoined
-          ? `Puesto #${pad} · Números: ${numsJoined}`
-          : `Puesto #${pad} ocupado`;
-        html += `<div class="puesto-tile ocupado" data-spot-num="${i}" data-toast="${esc(toastInfo)}" onclick="onOccupiedTileClick('${scope}', ${i}, this.getAttribute('data-toast'))"><span class="pt-lbl">Ocupado</span><span class="pt-id">#${pad}</span><span class="pt-nums">${shown}</span></div>`;
-      } else {
-        const topLabel = estado === 'pendiente' ? 'Pendiente' : 'Puesto';
-        const shown = tileNumsHtml || (estado === 'pendiente' ? 'Apartado' : 'Libre');
-        const waNums = (p && p.numeros.length) ? p.numeros.join(' - ') : 'Por asignar';
-        const waMsg = `Hola John, quiero apartar este puesto:\n- Puesto: #${pad}\n- Números: ${waNums}`;
-        html += `<div class="puesto-tile ${estado}" data-spot-num="${i}" data-spot-id="${esc(pad)}" data-spot-nums="${esc(numsJoined)}" data-wa="${esc(waMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))"><span class="pt-lbl">${esc(topLabel)}</span><span class="pt-id">#${pad}</span><span class="pt-nums">${shown}</span></div>`;
-      }
+      if (p && p.estado === 'ocupado') ocu++;
     }
 
     const pct = Math.round((ocu / total) * 100);
@@ -2816,47 +2663,48 @@
           <div class="prize-rules-list">
             <div><i class="fa-solid fa-calendar-check"></i><span><b>Juega hoy Miércoles 30</b> · Lotería de Manizales</span></div>
             <div><i class="fa-solid fa-bullseye"></i><span>Ganador con las <b>últimas 2 cifras</b></span></div>
-            <div><i class="fa-solid fa-users"></i><span>Tablero oficial de <b>30 puestos</b></span></div>
+            <div><i class="fa-solid fa-users"></i><span>Sorteo exclusivo de <b>30 puestos</b></span></div>
           </div>
         </div>
 
-        <div class="board-crystal-box">
-          <!-- CONSULTA DE PUESTO Y NÚMEROS -->
-          <div class="spot-lookup-box">
-            <div class="slb-label">
-              <i class="fa-solid fa-magnifying-glass"></i> Recuerda tu puesto y números aquí:
+        <div class="finder-crystal-box">
+          <div>
+            <div class="board-head-row">
+              ${headLeftTxt}
+              <span style="color:var(--muted); font-weight:600;">${pct}% completado</span>
             </div>
+            <div class="thin-progress"><div class="thin-progress-fill ${isSoldOut ? 'soldout-bar' : ''}" style="width:${pct}%;"></div></div>
+          </div>
+
+          <div class="finder-main">
+            <div>
+              <span class="finder-kicker"><i class="fa-solid fa-ticket"></i> Buscador oficial</span>
+              <h3 class="finder-title">Recuerda tu puesto y números aquí</h3>
+              <p class="finder-sub">Escribe el número de puesto que compraste (del 1 al 30) o cualquier cifra (00 al 99) para ver tus números asignados.</p>
+            </div>
+
             <div class="slb-controls">
               <div class="slb-input-wrap">
-                <span class="slb-hash">#</span>
-                <input type="number" min="1" max="30" inputmode="numeric" id="spotLookupInput-${scope}" placeholder="Escribe el puesto que compraste (1 al 30)" oninput="lookupSpot('${scope}')">
+                <i class="fa-solid fa-magnifying-glass slb-search-ic"></i>
+                <input type="text"
+                       inputmode="numeric"
+                       maxlength="2"
+                       id="spotLookupInput-${scope}"
+                       placeholder="Escribe tu puesto (1 al 30) o número..."
+                       oninput="lookupSpot('${scope}')"
+                       onkeydown="if(event.key==='Enter'){event.preventDefault();lookupSpot('${scope}');}">
                 <button type="button" class="clear-btn" id="spotLookupClear-${scope}" onclick="clearSpotLookup('${scope}')"><i class="fa-solid fa-xmark"></i></button>
               </div>
-              <button type="button" class="slb-btn" onclick="lookupSpot('${scope}')">Ver números</button>
+              <button type="button" class="slb-btn" onclick="lookupSpot('${scope}')">Ver mis números</button>
             </div>
+
+            <div class="slb-idle" id="spotLookupIdle-${scope}">
+              <i class="fa-solid fa-shield-heart"></i>
+              <span>Ingresa tu puesto arriba y aquí aparecerán al instante tus cifras oficiales para el sorteo de hoy.</span>
+            </div>
+
             <div class="slb-result" id="spotLookupResult-${scope}"></div>
           </div>
-
-          <div class="board-head-row">
-            ${headLeftTxt}
-            <span style="color:var(--muted); font-weight:600;">${pct}% ocupado</span>
-          </div>
-          <div class="thin-progress"><div class="thin-progress-fill ${isSoldOut ? 'soldout-bar' : ''}" style="width:${pct}%;"></div></div>
-
-          ${!isSoldOut ? `
-          <div class="board-toolbar">
-            <div class="filter-pills">
-              <button type="button" class="f-pill ${curFilter === 'all' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}','all')">Todos (30)</button>
-              <button type="button" class="f-pill ${curFilter === 'libre' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}','libre')">Libres (${lib})</button>
-              <button type="button" class="f-pill ${curFilter === 'pendiente' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}','pendiente')">Pendientes (${pen})</button>
-              <button type="button" class="f-pill ${curFilter === 'ocupado' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}','ocupado')">Ocupados (${ocu})</button>
-            </div>
-            <button type="button" class="btn-lucky-dice" onclick="pickRandomFreeSlot('${scope}')">
-              <i class="fa-solid fa-dice"></i> Elegir a la suerte
-            </button>
-          </div>` : ''}
-
-          <div class="puestos-grid">${html || '<div class="empty-state">No hay puestos en este filtro.</div>'}</div>
         </div>
       </div>`;
   }
