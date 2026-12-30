@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 
 <meta property="og:title" content="John Stiven · Oro Laminado 18k & Perfumería Original">
-<meta property="og:description" content="Participa en nuestra dinámica activa de 30 puestos y explora Oro Laminado 18k (5 años de garantía) y Perfumería 100 % Original.">
+<meta property="og:description" content="Juega hoy Miércoles 30 por la Lotería de Manizales (Últimas 2 cifras). Consulta tu puesto y explora Oro Laminado 18k y Perfumería Original.">
 <meta property="og:url" content="https://www.soyjohnstiven.com">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w800">
@@ -36,13 +36,13 @@
     /* Naranja moderado para acentos puntuales */
     --accent: #F25F0C;
     --accent-soft: rgba(242, 95, 12, 0.09);
-    --accent-border: rgba(242, 95, 12, 0.22);
+    --accent-border: rgba(242, 95, 12, 0.25);
     --green-ok: #16A34A;
 
     /* Apple Crystal / Liquid Glass sobre blanco */
-    --glass-header: rgba(255, 255, 255, 0.82);
-    --glass-card: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(249, 250, 252, 0.88) 100%);
-    --glass-float: rgba(255, 255, 255, 0.86);
+    --glass-header: rgba(255, 255, 255, 0.84);
+    --glass-card: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(249, 250, 252, 0.90) 100%);
+    --glass-float: rgba(255, 255, 255, 0.88);
     --glass-blur: blur(24px) saturate(185%);
     --crystal-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 1),
@@ -246,7 +246,7 @@
     padding: 18px 18px 86px;
   }
   @media (max-width: 768px) {
-    .container { padding: 12px 12px 78px; }
+    .container { padding: 10px 11px 78px; }
   }
 
   .view-section { display: none; }
@@ -270,7 +270,7 @@
   }
   @media (max-width: 768px) {
     .entry-stage {
-      padding: 14px;
+      padding: 13px 12px;
       border-radius: 22px;
       margin-bottom: 20px;
     }
@@ -280,9 +280,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .live-pill {
@@ -291,9 +291,9 @@
     gap: 7px;
     background: #FFFFFF;
     border: 1px solid var(--line);
-    padding: 6px 12px;
+    padding: 5px 11px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     color: var(--muted);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
@@ -307,7 +307,6 @@
     box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
   }
 
-  /* Switcher iOS Cristal dentro de la Dinámica */
   .ios-seg {
     display: inline-flex;
     background: var(--surface);
@@ -319,10 +318,10 @@
   .ios-seg-btn {
     border: none;
     background: transparent;
-    padding: 6px 13px;
+    padding: 5px 12px;
     border-radius: 999px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     color: var(--muted);
     cursor: pointer;
@@ -334,77 +333,257 @@
     box-shadow: 0 2px 7px rgba(0, 0, 0, 0.08);
   }
 
-  /* Notificación iOS Cristal: Bono Primeros 10 */
-  .ios-bonus-alert {
+  /* ================= BANNER OFICIAL DE JUEGO (IDEAL PARA PANTALLAZO) ================= */
+  .draw-announce-card {
     background: #FFFFFF;
-    border: 1px solid var(--accent-border);
-    box-shadow: 0 8px 22px -10px rgba(242, 95, 12, 0.16);
-    border-radius: 18px;
-    padding: 11px 14px;
-    margin-bottom: 16px;
+    border: 1.5px solid var(--accent-border);
+    box-shadow:
+      inset 0 1px 0 #FFFFFF,
+      0 10px 26px -12px rgba(242, 95, 12, 0.18);
+    border-radius: 20px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .dac-left {
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
+    flex: 1;
   }
-  .iba-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
+  .dac-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
     background: var(--accent-soft);
     color: var(--accent);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 15px;
+    font-size: 18px;
     flex-shrink: 0;
   }
-  .iba-body { min-width: 0; flex: 1; }
-  .iba-kicker {
-    font-size: 10px;
+  .dac-copy { min-width: 0; flex: 1; }
+  .dac-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--accent);
-    display: block;
-    margin-bottom: 1px;
+    color: var(--green-ok);
+    margin-bottom: 2px;
   }
-  .iba-text {
-    font-size: 12.5px;
+  .dac-headline {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
     color: var(--ink);
-    line-height: 1.36;
-    font-weight: 500;
   }
-  .iba-text b { font-weight: 800; }
+  .dac-cifras-pill {
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .dac-cifras-pill i { color: var(--accent); }
+
+  @media (max-width: 768px) {
+    .draw-announce-card {
+      padding: 12px;
+      border-radius: 17px;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+    .dac-icon { width: 38px; height: 38px; font-size: 16px; border-radius: 11px; }
+    .dac-headline { font-size: 14.5px; line-height: 1.22; }
+    .dac-cifras-pill {
+      width: 100%;
+      justify-content: center;
+      padding: 7px 12px;
+      font-size: 11.5px;
+      border-radius: 10px;
+    }
+  }
+
+  /* ================= BUSCADOR "RECUERDA TU PUESTO Y NÚMEROS AQUÍ" ================= */
+  .spot-lookup-box {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    padding: 11px 12px;
+    margin-bottom: 12px;
+  }
+  .slb-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .slb-label i { color: var(--accent); font-size: 12px; }
+  .slb-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .slb-input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    border-radius: 11px;
+    padding: 0 11px;
+    height: 38px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .slb-input-wrap:focus-within {
+    border-color: var(--ink);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+  .slb-hash {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-right: 5px;
+  }
+  .slb-input-wrap input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    outline: none;
+  }
+  .slb-btn {
+    background: var(--ink);
+    color: #FFFFFF;
+    border: none;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .slb-result {
+    display: none;
+    margin-top: 10px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--accent-border);
+    border-radius: 13px;
+    padding: 10px 12px;
+    animation: fadeView 0.2s var(--spring);
+  }
+  .slb-result.visible { display: block; }
+  .slb-res-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+  }
+  .slb-res-spot {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .slb-res-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(22, 163, 74, 0.10);
+    color: var(--green-ok);
+  }
+  .slb-res-badge.pen {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .slb-res-badge.free {
+    background: var(--surface);
+    color: var(--muted);
+  }
+  .slb-nums-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .slb-nums-lbl {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 2px;
+  }
+  .lookup-num-pill {
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    padding: 4px 11px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+  }
 
   /* Layout interno de la Dinámica (Premio + Tablero 30 Puestos) */
   .raffle-split {
     display: grid;
-    grid-template-columns: 295px minmax(0, 1fr);
-    gap: 16px;
+    grid-template-columns: 285px minmax(0, 1fr);
+    gap: 15px;
     align-items: start;
   }
   @media (max-width: 880px) {
-    .raffle-split { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .raffle-split { grid-template-columns: minmax(0, 1fr); gap: 11px; }
   }
 
   .prize-crystal-box {
     background: #FFFFFF;
     border: 1px solid var(--line);
     border-radius: 20px;
-    padding: 16px;
+    padding: 15px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
   .prize-header-layout {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 11px;
   }
   .prize-img-wrap {
     width: 100%;
     aspect-ratio: 1 / 1;
-    border-radius: 15px;
+    border-radius: 14px;
     overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--line);
@@ -425,41 +604,41 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--accent);
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
   .prize-name {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 800;
     letter-spacing: -0.025em;
     line-height: 1.18;
     color: var(--ink);
   }
   .prize-price-tag {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 800;
     letter-spacing: -0.03em;
     color: var(--ink);
-    margin-top: 4px;
+    margin-top: 3px;
   }
   .prize-price-tag small {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     color: var(--muted);
   }
   .prize-rules-list {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding-top: 10px;
+    gap: 5px;
+    padding-top: 9px;
     border-top: 1px solid var(--line);
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--muted);
-    line-height: 1.4;
+    line-height: 1.38;
   }
   .prize-rules-list div {
     display: flex;
@@ -476,17 +655,18 @@
   .prize-rules-list b { color: var(--ink); font-weight: 700; }
 
   @media (max-width: 768px) {
+    .prize-crystal-box { padding: 12px; border-radius: 17px; }
     .prize-header-layout {
       flex-direction: row;
       align-items: center;
     }
     .prize-img-wrap {
-      width: 98px;
-      height: 98px;
-      border-radius: 14px;
+      width: 84px;
+      height: 84px;
+      border-radius: 12px;
     }
-    .prize-name { font-size: 17.5px; }
-    .prize-price-tag { font-size: 21px; }
+    .prize-name { font-size: 16.5px; }
+    .prize-price-tag { font-size: 19.5px; }
   }
 
   /* Panel Derecho: Tablero Interactivo de 30 Puestos */
@@ -494,11 +674,11 @@
     background: #FFFFFF;
     border: 1px solid var(--line);
     border-radius: 20px;
-    padding: 16px;
+    padding: 15px;
     min-width: 0;
   }
   @media (max-width: 768px) {
-    .board-crystal-box { padding: 13px 11px; }
+    .board-crystal-box { padding: 12px 10px; border-radius: 17px; }
   }
 
   .board-head-row {
@@ -506,8 +686,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 8px;
-    font-size: 12.5px;
+    margin-bottom: 7px;
+    font-size: 12px;
     font-weight: 700;
   }
   .thin-progress {
@@ -516,7 +696,7 @@
     background: var(--surface-2);
     border-radius: 999px;
     overflow: hidden;
-    margin-bottom: 12px;
+    margin-bottom: 11px;
   }
   .thin-progress-fill {
     height: 100%;
@@ -525,6 +705,9 @@
     width: 0%;
     transition: width 0.5s var(--spring);
   }
+  .thin-progress-fill.soldout-bar {
+    background: var(--green-ok);
+  }
 
   .board-toolbar {
     display: flex;
@@ -532,7 +715,7 @@
     justify-content: space-between;
     gap: 8px;
     flex-wrap: wrap;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .filter-pills {
@@ -548,11 +731,11 @@
     background: var(--surface);
     border: 1px solid transparent;
     color: var(--muted);
-    height: 33px;
-    padding: 0 12px;
+    height: 31px;
+    padding: 0 11px;
     border-radius: 999px;
     font-family: inherit;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
@@ -571,11 +754,11 @@
     background: var(--surface);
     color: var(--ink);
     border: 1px solid var(--line-strong);
-    height: 33px;
-    padding: 0 13px;
+    height: 31px;
+    padding: 0 12px;
     border-radius: 999px;
     font-family: inherit;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
@@ -585,12 +768,7 @@
     white-space: nowrap;
   }
   .btn-lucky-dice i { color: var(--accent); }
-  .btn-lucky-dice:hover { border-color: var(--ink); background: #FFFFFF; }
-  @media (max-width: 520px) {
-    .btn-lucky-dice { width: 100%; justify-content: center; height: 36px; }
-  }
 
-  /* Barra emergente cuando sale un puesto a la suerte */
   .lucky-result-toast {
     display: none;
     background: var(--surface);
@@ -621,11 +799,11 @@
   .puesto-tile {
     background: #FFFFFF;
     border: 1px solid var(--line-strong);
-    border-radius: 13px;
-    padding: 7px 3px;
+    border-radius: 12px;
+    padding: 6px 2px;
     text-align: center;
     cursor: pointer;
-    min-height: 64px;
+    min-height: 62px;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -644,11 +822,13 @@
     background: var(--accent-soft);
     transform: scale(1.04);
   }
-  .puesto-tile.lucky-pick {
-    border: 2px solid var(--accent);
-    background: #FFF9F5;
-    box-shadow: 0 0 0 4px var(--accent-soft);
-    transform: scale(1.05);
+  .puesto-tile.lucky-pick,
+  .puesto-tile.spot-found {
+    border: 2px solid var(--accent) !important;
+    background: #FFF9F5 !important;
+    box-shadow: 0 0 0 4px var(--accent-soft) !important;
+    transform: scale(1.04);
+    z-index: 2;
   }
   .pt-lbl {
     font-size: 7px;
@@ -658,7 +838,7 @@
     line-height: 1.1;
   }
   .pt-id {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 800;
     color: var(--ink);
     line-height: 1.1;
@@ -670,62 +850,81 @@
     background: rgba(22, 163, 74, 0.09);
     padding: 2px 5px;
     border-radius: 5px;
-    white-space: normal;
-    word-break: break-word;
-    line-height: 1.15;
+    white-space: nowrap;
+    line-height: 1.18;
     letter-spacing: -0.02em;
     max-width: 96%;
   }
 
-  /* Estado Pendiente: conserva los números visibles */
   .puesto-tile.pendiente {
     border: 1.5px dashed var(--accent);
     background: #FFFBF8;
   }
-  .puesto-tile.pendiente .pt-lbl {
-    color: var(--accent);
-    font-weight: 800;
-  }
-  .puesto-tile.pendiente .pt-nums {
-    color: var(--accent);
-    background: var(--accent-soft);
-  }
+  .puesto-tile.pendiente .pt-lbl { color: var(--accent); font-weight: 800; }
+  .puesto-tile.pendiente .pt-nums { color: var(--accent); background: var(--accent-soft); }
 
-  /* Estado Ocupado: se nota claramente ocupado y MANTIENE los números legibles */
   .puesto-tile.ocupado {
     background: #EFF1F5;
     border-color: rgba(15, 23, 42, 0.10);
     box-shadow: none;
-    cursor: default;
   }
   .puesto-tile.ocupado:hover {
     transform: none;
-    border-color: rgba(15, 23, 42, 0.10);
+    border-color: var(--ink);
   }
   .puesto-tile.ocupado .pt-lbl {
     background: #334155;
     color: #FFFFFF;
     padding: 1.5px 5px;
     border-radius: 4px;
-    font-size: 6.8px;
+    font-size: 6.6px;
     font-weight: 800;
     letter-spacing: 0.02em;
   }
-  .puesto-tile.ocupado .pt-id {
-    color: #475569;
-  }
+  .puesto-tile.ocupado .pt-id { color: #334155; }
   .puesto-tile.ocupado .pt-nums {
-    color: #1E293B;
+    color: #0F172A;
     background: #FFFFFF;
-    border: 1px solid rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(15, 23, 42, 0.09);
   }
 
   @media (max-width: 768px) {
-    .puesto-tile { min-height: 58px; border-radius: 11px; padding: 6px 2px; }
-    .pt-id { font-size: 13.5px; }
+    .puesto-tile { min-height: 56px; border-radius: 10px; padding: 5px 1.5px; }
+    .pt-id { font-size: 13px; }
     .pt-nums { font-size: 7.4px; padding: 1.5px 3.5px; letter-spacing: -0.03em; }
-    .puesto-tile.ocupado .pt-lbl { font-size: 6.2px; padding: 1.5px 4px; }
+    .puesto-tile.ocupado .pt-lbl { font-size: 6px; padding: 1.5px 4px; }
+    .slb-input-wrap input { font-size: 16px; }
   }
+
+  /* Barra sutil para próximo sorteo */
+  .next-raffle-cta {
+    margin-top: 13px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .next-raffle-cta b { color: var(--ink); }
+  .btn-next-raffle {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-next-raffle i { color: var(--green-ok); font-size: 14px; }
 
   /* ================= DEBAJO EN INICIO: TIENDA & CATÁLOGOS ================= */
   .store-divider-head {
@@ -794,7 +993,6 @@
   }
   .quick-search-results.visible { display: block; }
 
-  /* 2 Portales Apple Crystal con Barra Flotante sobre la Foto */
   .collections-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -874,7 +1072,6 @@
     transform: translateX(2px);
   }
 
-  /* Bodega Compacta (Sin barra de búsqueda, solo botón WhatsApp) */
   .bodega-strip {
     background: var(--glass-card);
     border: 1px solid var(--line);
@@ -899,7 +1096,6 @@
     color: var(--muted);
   }
 
-  /* Botones Principales */
   .btn-dark {
     background: var(--ink);
     color: #FFFFFF;
@@ -1434,10 +1630,9 @@
 
 <main class="container">
 
-  <!-- ================= 1. INICIO: DE ENTRADA APARECE LA DINÁMICA ================= -->
+  <!-- ================= 1. INICIO: DE ENTRADA LA DINÁMICA OFICIAL ================= -->
   <section id="view-home" class="view-section active">
 
-    <!-- ESCENARIO PRINCIPAL DE ENTRADA: LA DINÁMICA EN VIVO -->
     <div class="entry-stage">
       <div class="stage-topbar">
         <div class="live-pill">
@@ -1451,12 +1646,17 @@
         </div>
       </div>
 
-      <!-- Notificación iOS Bono Primeros 10 -->
-      <div class="ios-bonus-alert">
-        <div class="iba-icon"><i class="fa-solid fa-gift"></i></div>
-        <div class="iba-body">
-          <span class="iba-kicker">Bono primeros 10</span>
-          <p class="iba-text">Si eres uno de los <b>10 primeros en comprar</b> te regalamos un número, ¡así que tienes <b>4 posibilidades de ganar</b>!</p>
+      <!-- ANUNCIO PRINCIPAL PARA PANTALLAZO TIKTOK / WHATSAPP -->
+      <div class="draw-announce-card">
+        <div class="dac-left">
+          <div class="dac-icon"><i class="fa-solid fa-trophy"></i></div>
+          <div class="dac-copy">
+            <span class="dac-status"><i class="fa-solid fa-circle-check"></i> Sorteo Vendido · 30 Puestos</span>
+            <div class="dac-headline">JUEGA HOY MIÉRCOLES 30 POR LA LOTERÍA DE MANIZALES</div>
+          </div>
+        </div>
+        <div class="dac-cifras-pill">
+          <i class="fa-solid fa-bullseye"></i> ÚLTIMAS 2 CIFRAS
         </div>
       </div>
 
@@ -1471,8 +1671,16 @@
         </div>
       </div>
 
-      <!-- Tablero y Premio en Vivo en el Inicio -->
+      <!-- Tablero, Premio y Buscador de Puesto en Vivo -->
       <div id="home-dinamica-mount"></div>
+
+      <!-- Llamado para el Nuevo Sorteo -->
+      <div class="next-raffle-cta">
+        <span><b>¿Te quedaste sin puesto?</b> Ya viene el nuevo sorteo.</span>
+        <button type="button" class="btn-next-raffle" onclick="openWhatsApp('Hola John, vi que se vendió todo el sorteo de hoy. ¡Avísame o apártame puesto para el nuevo sorteo!')">
+          <i class="fa-brands fa-whatsapp"></i> Apartar en el nuevo sorteo
+        </button>
+      </div>
     </div>
 
     <!-- ACCESO RÁPIDO A CATÁLOGOS DEBAJO DE LA DINÁMICA -->
@@ -1593,18 +1801,23 @@
   <section id="view-sorteos" class="view-section">
     <div class="entry-stage" style="margin-bottom:0;">
       <div class="stage-topbar">
-        <h1 style="font-size:22px; font-weight:800; letter-spacing:-0.03em;">Dinámicas Oficiales</h1>
+        <h1 style="font-size:21px; font-weight:800; letter-spacing:-0.03em;">Dinámicas Oficiales</h1>
         <div class="ios-seg">
           <button type="button" class="ios-seg-btn active" data-raffle-sw="perfumes" onclick="switchSorteoType('perfumes')">Perfumería</button>
           <button type="button" class="ios-seg-btn" data-raffle-sw="joyas" onclick="switchSorteoType('joyas')">Oro 18k</button>
         </div>
       </div>
 
-      <div class="ios-bonus-alert">
-        <div class="iba-icon"><i class="fa-solid fa-gift"></i></div>
-        <div class="iba-body">
-          <span class="iba-kicker">Bono primeros 10</span>
-          <p class="iba-text">Si eres uno de los <b>10 primeros en comprar</b> te regalamos un número, ¡así que tienes <b>4 posibilidades de ganar</b>!</p>
+      <div class="draw-announce-card">
+        <div class="dac-left">
+          <div class="dac-icon"><i class="fa-solid fa-trophy"></i></div>
+          <div class="dac-copy">
+            <span class="dac-status"><i class="fa-solid fa-circle-check"></i> Sorteo Vendido · 30 Puestos</span>
+            <div class="dac-headline">JUEGA HOY MIÉRCOLES 30 POR LA LOTERÍA DE MANIZALES</div>
+          </div>
+        </div>
+        <div class="dac-cifras-pill">
+          <i class="fa-solid fa-bullseye"></i> ÚLTIMAS 2 CIFRAS
         </div>
       </div>
 
@@ -1777,6 +1990,7 @@
     'joyas-catalogo': { list: [], rendered: 0, tipo: 'joyas' }
   };
   let rawSorteoCSVs = { perfumes: '', joyas: '' };
+  let parsedSorteoSlots = { perfumes: [], joyas: [] };
   let sorteoActiveCheck = { perfumes: false, joyas: false };
   let autoSelectedInitialRaffle = false;
   let sorteoStatusFilter = { perfumes: 'all', joyas: 'all' };
@@ -1798,7 +2012,7 @@
     t.textContent = txt;
     t.classList.add('show');
     clearTimeout(t._tid);
-    t._tid = setTimeout(() => t.classList.remove('show'), 2100);
+    t._tid = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
   function startLivePeopleTicker() {
@@ -1826,7 +2040,7 @@
     }
   }
 
-  // ================= BUSCADOR CON DEBOUNCE =================
+  // ================= BUSCADOR DE CATÁLOGO CON DEBOUNCE =================
   let _homeTimer = null;
   function debouncedHomeSearch() {
     clearTimeout(_homeTimer);
@@ -2312,7 +2526,7 @@
     const zoomCartBtn = document.getElementById('zoomAddCartBtn');
     if (zoomCartBtn) zoomCartBtn.style.display = noCart ? 'none' : 'inline-flex';
     const zoomOrderTxt = document.getElementById('zoomOrderBtnTxt');
-    if (zoomOrderTxt) zoomOrderTxt.textContent = noCart ? 'Participar por WhatsApp' : 'Pedir';
+    if (zoomOrderTxt) zoomOrderTxt.textContent = noCart ? 'Consultar por WhatsApp' : 'Pedir';
 
     zoomState.currentWaMsg = el.getAttribute('data-wa') || '';
     zoomState.currentItem = noCart ? null : { nombre: title, foto: fb, estado };
@@ -2334,7 +2548,81 @@
     addItemToCart(zoomState.currentItem.nombre, zoomState.currentItem.foto, zoomState.currentItem.estado, false);
   }
 
-  // ================= MOTOR UNIFICADO DE DINÁMICAS (EN INICIO Y EN PESTAÑA) =================
+  // ================= CONSULTA "RECUERDA TU PUESTO Y NÚMEROS AQUÍ" =================
+  function lookupSpot(scope, forcedSpot) {
+    const inp = document.getElementById(`spotLookupInput-${scope}`);
+    const clearBtn = document.getElementById(`spotLookupClear-${scope}`);
+    const resBox = document.getElementById(`spotLookupResult-${scope}`);
+    const mount = document.getElementById(scope === 'page' ? 'page-dinamica-mount' : 'home-dinamica-mount');
+    if (!inp || !resBox) return;
+
+    if (forcedSpot !== undefined) {
+      inp.value = forcedSpot;
+    }
+
+    const raw = String(inp.value || '').replace(/[^0-9]/g, '');
+    if (clearBtn) clearBtn.classList.toggle('visible', raw.length > 0);
+    if (mount) mount.querySelectorAll('.puesto-tile.spot-found').forEach(el => el.classList.remove('spot-found'));
+
+    if (!raw) {
+      resBox.classList.remove('visible');
+      resBox.innerHTML = '';
+      return;
+    }
+
+    const num = parseInt(raw, 10);
+    if (isNaN(num) || num < 1 || num > 30) {
+      resBox.innerHTML = `<div style="font-size:12.5px; font-weight:700; color:var(--accent);">Ingresa un número de puesto válido del 1 al 30.</div>`;
+      resBox.classList.add('visible');
+      return;
+    }
+
+    const slots = parsedSorteoSlots[currentSorteoType] || [];
+    const found = slots.find(x => x.id === num);
+    const pad = String(num).padStart(2, '0');
+    const nums = (found && found.numeros && found.numeros.length) ? found.numeros : [];
+    const estado = found ? found.estado : 'libre';
+
+    let badgeHtml = `<span class="slb-res-badge"><i class="fa-solid fa-circle-check"></i> Puesto confirmado · Juega hoy</span>`;
+    if (estado === 'pendiente') {
+      badgeHtml = `<span class="slb-res-badge pen">Pendiente</span>`;
+    } else if (estado === 'libre') {
+      badgeHtml = `<span class="slb-res-badge free">Libre</span>`;
+    }
+
+    const pillsHtml = nums.length
+      ? nums.map(n => `<span class="lookup-num-pill">${esc(n)}</span>`).join('')
+      : `<span style="font-size:12.5px; color:var(--muted); font-weight:600;">Números por asignar</span>`;
+
+    resBox.innerHTML = `
+      <div class="slb-res-top">
+        <span class="slb-res-spot">Puesto #${pad}</span>
+        ${badgeHtml}
+      </div>
+      <div class="slb-nums-row">
+        <span class="slb-nums-lbl">Tus números:</span>
+        ${pillsHtml}
+      </div>`;
+    resBox.classList.add('visible');
+
+    if (mount) {
+      const tile = mount.querySelector(`.puesto-tile[data-spot-num="${num}"]`);
+      if (tile) tile.classList.add('spot-found');
+    }
+  }
+
+  function clearSpotLookup(scope) {
+    const inp = document.getElementById(`spotLookupInput-${scope}`);
+    if (inp) inp.value = '';
+    lookupSpot(scope);
+  }
+
+  function onOccupiedTileClick(scope, num, toastMsg) {
+    lookupSpot(scope, String(num));
+    showToast(toastMsg);
+  }
+
+  // ================= MOTOR UNIFICADO DE DINÁMICAS =================
   function switchSorteoType(tipo) {
     currentSorteoType = tipo;
     document.querySelectorAll('[data-raffle-sw]').forEach(btn => {
@@ -2358,7 +2646,6 @@
     if (pageMount) pageMount.innerHTML = buildSorteoBoardHTML(csv, currentSorteoType, 'page');
   }
 
-  // Efecto ruleta interactiva al escoger puesto a la suerte
   let _rouletteBusy = false;
   function pickRandomFreeSlot(scope = 'home') {
     if (_rouletteBusy) return;
@@ -2369,10 +2656,10 @@
     const cont = document.getElementById(mountId);
     if (!cont) return;
 
-    cont.querySelectorAll('.puesto-tile').forEach(e => e.classList.remove('lucky-pick', 'roulette-step'));
+    cont.querySelectorAll('.puesto-tile').forEach(e => e.classList.remove('lucky-pick', 'roulette-step', 'spot-found'));
     const libres = Array.from(cont.querySelectorAll('.puesto-tile.libre'));
     if (!libres.length) {
-      showToast('No quedan puestos libres en este tablero');
+      showToast('¡Todos los puestos ya fueron vendidos!');
       return;
     }
 
@@ -2424,7 +2711,6 @@
     const desc = rows[0]?.[4] ? rows[0][4].trim() : '';
     const price = rows[0]?.[6] ? rows[0][6].trim() : '';
 
-    // Detecta automáticamente el enlace de Google Drive tanto en D3 como debajo de D3 (D4, D5...)
     let rawFoto = '';
     for (let r = 1; r < Math.min(rows.length, 10); r++) {
       const cellD = (rows[r] && rows[r][3]) ? rows[r][3].trim() : '';
@@ -2440,7 +2726,7 @@
 
     const finalPhoto = rawFoto ? formatImageLink(rawFoto, 800) : fallbackCover;
     const finalPhotoHD = rawFoto ? formatImageLink(rawFoto, 1600) : fallbackCover;
-    const prizeWaMsg = `Hola John, quiero participar en la dinámica: ${title}`;
+    const prizeWaMsg = `Hola John, tengo una consulta sobre el sorteo de hoy (${title}).`;
 
     const pData = rows.map(cols => {
       const numId = parseInt(String(cols?.[0] || '').replace(/[^0-9]/g, ''), 10);
@@ -2454,6 +2740,8 @@
       else if (st.includes('OCU') || st.includes('VEN') || st.includes('PAG') || st.includes('X')) estado = 'ocupado';
       return { id: numId, numeros: arr, estado };
     }).filter(Boolean);
+
+    parsedSorteoSlots[tipo] = pData;
 
     if (!pData.length && !rawTitle) {
       return '<div class="empty-state">Organizando los puestos de la próxima dinámica...</div>';
@@ -2470,24 +2758,36 @@
       if (curFilter !== 'all' && estado !== curFilter) continue;
 
       const pad = String(i).padStart(2, '0');
-      const nums = (p && p.numeros.length) ? p.numeros.join('-') : '';
+      const numsJoined = (p && p.numeros.length) ? p.numeros.join('-') : '';
+
+      let tileNumsHtml = '';
+      if (p && p.numeros.length >= 4) {
+        const half = Math.ceil(p.numeros.length / 2);
+        tileNumsHtml = `${esc(p.numeros.slice(0, half).join('-'))}<br>${esc(p.numeros.slice(half).join('-'))}`;
+      } else if (p && p.numeros.length > 0) {
+        tileNumsHtml = esc(numsJoined);
+      }
 
       if (estado === 'ocupado') {
-        const displayNums = nums || 'Sin números';
-        const toastInfo = nums
-          ? `Puesto #${pad} ocupado · Números: ${nums}`
+        const shown = tileNumsHtml || 'Asignado';
+        const toastInfo = numsJoined
+          ? `Puesto #${pad} · Números: ${numsJoined}`
           : `Puesto #${pad} ocupado`;
-        html += `<div class="puesto-tile ocupado" data-toast="${esc(toastInfo)}" onclick="showToast(this.getAttribute('data-toast'))"><span class="pt-lbl">Ocupado</span><span class="pt-id">#${pad}</span><span class="pt-nums">${esc(displayNums)}</span></div>`;
+        html += `<div class="puesto-tile ocupado" data-spot-num="${i}" data-toast="${esc(toastInfo)}" onclick="onOccupiedTileClick('${scope}', ${i}, this.getAttribute('data-toast'))"><span class="pt-lbl">Ocupado</span><span class="pt-id">#${pad}</span><span class="pt-nums">${shown}</span></div>`;
       } else {
         const topLabel = estado === 'pendiente' ? 'Pendiente' : 'Puesto';
-        const displayNums = nums || (estado === 'pendiente' ? 'Apartado' : 'Libre');
+        const shown = tileNumsHtml || (estado === 'pendiente' ? 'Apartado' : 'Libre');
         const waNums = (p && p.numeros.length) ? p.numeros.join(' - ') : 'Por asignar';
-        const waMsg = `Hola John, quiero apartar este puesto (juega cuando se venda la totalidad de los números):\n- Puesto: #${pad}\n- Números: ${waNums}`;
-        html += `<div class="puesto-tile ${estado}" data-spot-id="${esc(pad)}" data-spot-nums="${esc(nums)}" data-wa="${esc(waMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))"><span class="pt-lbl">${esc(topLabel)}</span><span class="pt-id">#${pad}</span><span class="pt-nums">${esc(displayNums)}</span></div>`;
+        const waMsg = `Hola John, quiero apartar este puesto:\n- Puesto: #${pad}\n- Números: ${waNums}`;
+        html += `<div class="puesto-tile ${estado}" data-spot-num="${i}" data-spot-id="${esc(pad)}" data-spot-nums="${esc(numsJoined)}" data-wa="${esc(waMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))"><span class="pt-lbl">${esc(topLabel)}</span><span class="pt-id">#${pad}</span><span class="pt-nums">${shown}</span></div>`;
       }
     }
 
     const pct = Math.round((ocu / total) * 100);
+    const isSoldOut = (total - ocu) === 0;
+    const headLeftTxt = isSoldOut
+      ? `<span style="color:var(--green-ok);"><i class="fa-solid fa-circle-check"></i> ¡30 de 30 puestos vendidos!</span>`
+      : `<span>Quedan <b style="color:var(--accent);">${total - ocu}</b> de 30 puestos libres</span>`;
 
     return `
       <div class="raffle-split">
@@ -2497,7 +2797,7 @@
                  data-img="${esc(finalPhoto)}"
                  data-img-hd="${esc(finalPhotoHD)}"
                  data-title="${esc(title)}"
-                 data-estado="${esc(price ? price + ' / puesto' : 'Dinámica activa')}"
+                 data-estado="Juega hoy Miércoles 30 · Lotería de Manizales"
                  data-wa="${esc(prizeWaMsg)}"
                  data-no-cart="1"
                  onclick="openZoomModal(this)">
@@ -2505,7 +2805,7 @@
               <img src="${esc(finalPhoto)}" onerror="this.src='${DEF_IMG}'" decoding="async" alt="${esc(title)}">
             </div>
             <div style="min-width:0; flex:1;">
-              <span class="prize-tag"><i class="fa-solid fa-bolt"></i> ${tipo === 'joyas' ? 'Oro Laminado 18k' : 'Dinámica Activa'}</span>
+              <span class="prize-tag"><i class="fa-solid fa-star"></i> Premio Oficial</span>
               <h2 class="prize-name">${esc(title)}</h2>
               ${price ? `<div class="prize-price-tag">${esc(price)} <small>/ puesto</small></div>` : ''}
             </div>
@@ -2514,19 +2814,36 @@
           ${desc ? `<p style="font-size:12.5px; color:var(--muted); line-height:1.45;">${esc(desc)}</p>` : ''}
 
           <div class="prize-rules-list">
-            <div><i class="fa-solid fa-trophy"></i><span><b>3 posibilidades de ganar</b> (3 números por puesto)</span></div>
-            <div><i class="fa-solid fa-users"></i><span>Solo participan <b>30 personas</b></span></div>
-            <div><i class="fa-solid fa-circle-check"></i><span>Juega al venderse la <b>totalidad de los números</b></span></div>
+            <div><i class="fa-solid fa-calendar-check"></i><span><b>Juega hoy Miércoles 30</b> · Lotería de Manizales</span></div>
+            <div><i class="fa-solid fa-bullseye"></i><span>Ganador con las <b>últimas 2 cifras</b></span></div>
+            <div><i class="fa-solid fa-users"></i><span>Tablero oficial de <b>30 puestos</b></span></div>
           </div>
         </div>
 
         <div class="board-crystal-box">
+          <!-- CONSULTA DE PUESTO Y NÚMEROS -->
+          <div class="spot-lookup-box">
+            <div class="slb-label">
+              <i class="fa-solid fa-magnifying-glass"></i> Recuerda tu puesto y números aquí:
+            </div>
+            <div class="slb-controls">
+              <div class="slb-input-wrap">
+                <span class="slb-hash">#</span>
+                <input type="number" min="1" max="30" inputmode="numeric" id="spotLookupInput-${scope}" placeholder="Escribe el puesto que compraste (1 al 30)" oninput="lookupSpot('${scope}')">
+                <button type="button" class="clear-btn" id="spotLookupClear-${scope}" onclick="clearSpotLookup('${scope}')"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+              <button type="button" class="slb-btn" onclick="lookupSpot('${scope}')">Ver números</button>
+            </div>
+            <div class="slb-result" id="spotLookupResult-${scope}"></div>
+          </div>
+
           <div class="board-head-row">
-            <span>Quedan <b style="color:var(--accent);">${total - ocu}</b> de 30 puestos libres</span>
+            ${headLeftTxt}
             <span style="color:var(--muted); font-weight:600;">${pct}% ocupado</span>
           </div>
-          <div class="thin-progress"><div class="thin-progress-fill" style="width:${pct}%;"></div></div>
+          <div class="thin-progress"><div class="thin-progress-fill ${isSoldOut ? 'soldout-bar' : ''}" style="width:${pct}%;"></div></div>
 
+          ${!isSoldOut ? `
           <div class="board-toolbar">
             <div class="filter-pills">
               <button type="button" class="f-pill ${curFilter === 'all' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}','all')">Todos (30)</button>
@@ -2534,11 +2851,10 @@
               <button type="button" class="f-pill ${curFilter === 'pendiente' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}','pendiente')">Pendientes (${pen})</button>
               <button type="button" class="f-pill ${curFilter === 'ocupado' ? 'active' : ''}" onclick="setSorteoFilter('${tipo}','ocupado')">Ocupados (${ocu})</button>
             </div>
-
             <button type="button" class="btn-lucky-dice" onclick="pickRandomFreeSlot('${scope}')">
               <i class="fa-solid fa-dice"></i> Elegir a la suerte
             </button>
-          </div>
+          </div>` : ''}
 
           <div class="puestos-grid">${html || '<div class="empty-state">No hay puestos en este filtro.</div>'}</div>
         </div>
