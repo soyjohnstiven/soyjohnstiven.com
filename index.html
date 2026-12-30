@@ -1,0 +1,2878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>John Stiven · Dinámica Oficial, Oro Laminado 18k & Perfumería</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://docs.google.com" crossorigin>
+<link rel="preconnect" href="https://drive.google.com" crossorigin>
+<link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+
+<meta property="og:title" content="John Stiven · Oro Laminado 18k & Perfumería Original">
+<meta property="og:description" content="Juega hoy Miércoles 30 por la Lotería de Manizales (Últimas 2 cifras). Consulta tu puesto y explora Oro Laminado 18k y Perfumería Original.">
+<meta property="og:url" content="https://www.soyjohnstiven.com">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w800">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F6F7F9;
+    --surface-2: #ECEEF2;
+    --ink: #141416;
+    --muted: #686B73;
+    --line: rgba(15, 23, 42, 0.07);
+    --line-strong: rgba(15, 23, 42, 0.13);
+
+    /* Naranja moderado para acentos puntuales */
+    --accent: #F25F0C;
+    --accent-soft: rgba(242, 95, 12, 0.09);
+    --accent-border: rgba(242, 95, 12, 0.25);
+    --green-ok: #16A34A;
+
+    /* Apple Crystal / Liquid Glass sobre blanco */
+    --glass-header: rgba(255, 255, 255, 0.84);
+    --glass-card: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(249, 250, 252, 0.90) 100%);
+    --glass-float: rgba(255, 255, 255, 0.88);
+    --glass-blur: blur(24px) saturate(185%);
+    --crystal-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 14px 36px -12px rgba(15, 23, 42, 0.08),
+      0 2px 8px -2px rgba(15, 23, 42, 0.04);
+
+    --max-w: 1120px;
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100%;
+    background-color: var(--bg);
+    background-image: radial-gradient(ellipse 80% 320px at 50% 0%, rgba(242, 95, 12, 0.04), transparent 70%);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.012em;
+    overflow-x: clip;
+  }
+
+  body.modal-open { overflow: hidden; }
+
+  /* ================= HEADER APPLE LIQUID GLASS ================= */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    width: 100%;
+    background: var(--glass-header);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    height: 56px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .brand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .brand-logo-img {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+  .brand-logo-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  .brand-text {
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .brand-text span { color: var(--accent); }
+
+  .music-pill {
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    color: var(--muted);
+    font-size: 11.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s var(--spring);
+  }
+  .music-pill.playing {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    padding: 4px;
+    border-radius: 999px;
+  }
+  .nav-item {
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s var(--spring);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-item:hover { color: var(--ink); }
+  .nav-item.active {
+    background: #FFFFFF;
+    color: var(--ink);
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  }
+
+  .cart-trigger {
+    background: var(--ink);
+    color: #FFFFFF;
+    border: none;
+    height: 35px;
+    padding: 0 13px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: transform 0.18s var(--spring);
+  }
+  .cart-trigger:active { transform: scale(0.96); }
+  .cart-dot-count {
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cart-dot-count.has-items { background: var(--accent); }
+
+  .mobile-tabs {
+    display: none;
+    padding: 0 12px 9px;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mobile-tabs::-webkit-scrollbar { display: none; }
+  .mobile-tabs .nav-item { background: var(--surface); }
+  .mobile-tabs .nav-item.active {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  @media (max-width: 860px) {
+    .desktop-nav { display: none; }
+    .mobile-tabs { display: flex; }
+    .header-inner { height: 50px; padding: 0 12px; }
+  }
+
+  /* ================= CONTENEDOR ================= */
+  .container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 18px 18px 86px;
+  }
+  @media (max-width: 768px) {
+    .container { padding: 12px 12px 78px; }
+  }
+
+  .view-section { display: none; }
+  .view-section.active {
+    display: block;
+    animation: fadeView 0.24s var(--spring);
+  }
+  @keyframes fadeView {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ================= HERO DE ENTRADA: LA DINÁMICA CON BUSCADOR ================= */
+  .entry-stage {
+    background: var(--glass-card);
+    border: 1px solid var(--line);
+    box-shadow: var(--crystal-shadow);
+    border-radius: 28px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 768px) {
+    .entry-stage {
+      padding: 14px 13px;
+      border-radius: 22px;
+      margin-bottom: 20px;
+    }
+  }
+
+  .stage-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  }
+  .live-pill b { color: var(--ink); font-weight: 800; }
+  .pulse-green {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22C55E;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+  }
+
+  .ios-seg {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 3px;
+    border-radius: 999px;
+    gap: 2px;
+  }
+  .ios-seg-btn {
+    border: none;
+    background: transparent;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s var(--spring);
+  }
+  .ios-seg-btn.active {
+    background: #FFFFFF;
+    color: var(--ink);
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.08);
+  }
+
+  /* ================= BANNER OFICIAL DE JUEGO ================= */
+  .draw-announce-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--accent-border);
+    box-shadow:
+      inset 0 1px 0 #FFFFFF,
+      0 10px 26px -12px rgba(242, 95, 12, 0.18);
+    border-radius: 20px;
+    padding: 14px 16px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .dac-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+  }
+  .dac-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .dac-copy { min-width: 0; flex: 1; }
+  .dac-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--green-ok);
+    margin-bottom: 2px;
+  }
+  .dac-headline {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .dac-cifras-pill {
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .dac-cifras-pill i { color: var(--accent); }
+
+  @media (max-width: 768px) {
+    .draw-announce-card {
+      padding: 12px;
+      border-radius: 17px;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .dac-icon { width: 38px; height: 38px; font-size: 16px; border-radius: 11px; }
+    .dac-headline { font-size: 14.5px; line-height: 1.22; }
+    .dac-cifras-pill {
+      width: 100%;
+      justify-content: center;
+      padding: 7px 12px;
+      font-size: 11.5px;
+      border-radius: 10px;
+    }
+  }
+
+  /* Layout Premio + Cuadro Buscador de Números (SIN TABLERO) */
+  .raffle-split {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+  @media (max-width: 860px) {
+    .raffle-split { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  }
+
+  .prize-crystal-box {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .prize-header-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .prize-img-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 15px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+    position: relative;
+    cursor: pointer;
+  }
+  .prize-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s var(--spring);
+  }
+  .prize-img-wrap:hover img { transform: scale(1.03); }
+
+  .prize-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .prize-name {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+    color: var(--ink);
+  }
+  .prize-price-tag {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-top: 3px;
+  }
+  .prize-price-tag small {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .prize-rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .prize-rules-list div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .prize-rules-list i {
+    color: var(--accent);
+    font-size: 11px;
+    width: 14px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .prize-rules-list b { color: var(--ink); font-weight: 700; }
+
+  @media (max-width: 768px) {
+    .prize-crystal-box { padding: 13px; border-radius: 18px; }
+    .prize-header-layout {
+      flex-direction: row;
+      align-items: center;
+    }
+    .prize-img-wrap {
+      width: 88px;
+      height: 88px;
+      border-radius: 13px;
+    }
+    .prize-name { font-size: 17px; }
+    .prize-price-tag { font-size: 20px; }
+  }
+
+  /* ================= CUADRO BUSCADOR DE NÚMEROS Y PUESTOS ================= */
+  .finder-crystal-box {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 22px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  @media (max-width: 768px) {
+    .finder-crystal-box { padding: 16px 14px; border-radius: 18px; gap: 14px; }
+  }
+
+  .board-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .thin-progress {
+    width: 100%;
+    height: 6px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .thin-progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    width: 0%;
+    transition: width 0.5s var(--spring);
+  }
+  .thin-progress-fill.soldout-bar {
+    background: var(--green-ok);
+  }
+
+  .finder-main {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  @media (max-width: 768px) {
+    .finder-main { padding: 14px 12px; border-radius: 16px; }
+  }
+
+  .finder-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+  }
+  .finder-title {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .finder-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.42;
+  }
+  @media (max-width: 768px) {
+    .finder-title { font-size: 16.5px; }
+  }
+
+  .slb-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  @media (max-width: 480px) {
+    .slb-controls {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+  .slb-input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: #FFFFFF;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 13px;
+    padding: 0 13px;
+    height: 46px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .slb-input-wrap:focus-within {
+    border-color: var(--ink);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  }
+  .slb-search-ic {
+    font-size: 14px;
+    color: var(--accent);
+    margin-right: 9px;
+    flex-shrink: 0;
+  }
+  .slb-input-wrap input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    outline: none;
+  }
+  .slb-btn {
+    background: var(--ink);
+    color: #FFFFFF;
+    border: none;
+    height: 46px;
+    padding: 0 20px;
+    border-radius: 13px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .slb-btn:active { transform: scale(0.98); }
+
+  .slb-idle {
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px dashed var(--line-strong);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .slb-idle i {
+    font-size: 17px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .slb-result {
+    display: none;
+    background: #FFFFFF;
+    border: 1.5px solid var(--accent-border);
+    border-radius: 15px;
+    padding: 14px 15px;
+    box-shadow: 0 8px 22px -10px rgba(242, 95, 12, 0.16);
+    animation: fadeView 0.2s var(--spring);
+  }
+  .slb-result.visible { display: block; }
+
+  .slb-res-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .slb-res-spot {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .slb-res-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(22, 163, 74, 0.10);
+    color: var(--green-ok);
+  }
+  .slb-res-badge.pen {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .slb-res-badge.free {
+    background: var(--surface);
+    color: var(--muted);
+  }
+  .slb-nums-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .slb-nums-lbl {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 3px;
+  }
+  .lookup-num-pill {
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    padding: 6px 13px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+  }
+  .lookup-num-pill.matched {
+    background: var(--accent);
+    box-shadow: 0 4px 12px rgba(242, 95, 12, 0.28);
+  }
+  .slb-secondary-note {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .slb-secondary-note b { color: var(--ink); }
+
+  @media (max-width: 768px) {
+    .slb-input-wrap input { font-size: 16px; }
+  }
+
+  /* Barra sutil para próximo sorteo */
+  .next-raffle-cta {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .next-raffle-cta b { color: var(--ink); }
+  .btn-next-raffle {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-next-raffle i { color: var(--green-ok); font-size: 14px; }
+
+  /* ================= DEBAJO EN INICIO: TIENDA & CATÁLOGOS ================= */
+  .store-divider-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .store-divider-head h2 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .spotlight-search {
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0 14px;
+    height: 42px;
+    width: 100%;
+    max-width: 360px;
+    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  @media (max-width: 700px) { .spotlight-search { max-width: 100%; } }
+  .spotlight-search:focus-within {
+    background: #FFFFFF;
+    border-color: var(--ink);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  }
+  .spotlight-search i.fa-magnifying-glass { color: var(--muted); font-size: 13.5px; margin-right: 9px; }
+  .spotlight-search input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .clear-btn {
+    display: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.1);
+    color: var(--ink);
+    font-size: 10px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .clear-btn.visible { display: inline-flex; }
+
+  .quick-search-results {
+    display: none;
+    margin-bottom: 22px;
+  }
+  .quick-search-results.visible { display: block; }
+
+  .collections-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 700px) {
+    .collections-grid { grid-template-columns: 1fr; gap: 12px; }
+  }
+
+  .collection-card {
+    position: relative;
+    height: 250px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    cursor: pointer;
+  }
+  @media (max-width: 700px) {
+    .collection-card { height: 205px; border-radius: 20px; }
+  }
+  .collection-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--spring);
+    display: block;
+  }
+  .collection-card:hover img { transform: scale(1.04); }
+
+  .collection-glass-bar {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    background: var(--glass-float);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    border-radius: 17px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.10);
+  }
+  .cgb-kicker {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .cgb-title {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .cgb-arrow {
+    width: 33px;
+    height: 33px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+    flex-shrink: 0;
+    transition: transform 0.2s var(--spring), background 0.2s;
+  }
+  .collection-card:hover .cgb-arrow {
+    background: var(--accent);
+    transform: translateX(2px);
+  }
+
+  .bodega-strip {
+    background: var(--glass-card);
+    border: 1px solid var(--line);
+    box-shadow: var(--crystal-shadow);
+    border-radius: 22px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .bs-text strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .bs-text span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .btn-dark {
+    background: var(--ink);
+    color: #FFFFFF;
+    border: none;
+    height: 40px;
+    padding: 0 17px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .btn-dark:hover { opacity: 0.9; }
+  .btn-dark:active { transform: scale(0.97); }
+
+  .btn-white {
+    background: #FFFFFF;
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* ================= CATÁLOGOS INTERNOS ================= */
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .page-head h1 {
+    font-size: clamp(24px, 3.4vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  .page-head p {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 3px;
+    max-width: 600px;
+  }
+
+  .sticky-bar {
+    position: sticky;
+    top: 56px;
+    z-index: 800;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    padding: 10px 0 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  @media (max-width: 860px) { .sticky-bar { top: 88px; } }
+
+  .filter-pills {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+  .filter-pills::-webkit-scrollbar { display: none; }
+
+  .f-pill {
+    background: var(--surface);
+    border: 1px solid transparent;
+    color: var(--muted);
+    height: 33px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+  .f-pill.active {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px 15px;
+  }
+  @media (max-width: 960px) { .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 13px; } }
+  @media (max-width: 640px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 10px; } }
+
+  .prod-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    content-visibility: auto;
+    contain-intrinsic-size: 300px;
+  }
+
+  .prod-media {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 9px;
+    cursor: pointer;
+  }
+  @media (max-width: 640px) { .prod-media { border-radius: 15px; margin-bottom: 7px; } }
+  .prod-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s var(--spring);
+  }
+  .prod-card:hover .prod-media img { transform: scale(1.04); }
+
+  .zoom-icon-pill {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--ink);
+    font-size: 10.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .soldout-cover {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .soldout-cover span {
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+
+  .prod-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    min-height: 2.6em;
+    margin-bottom: 2px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .prod-spec {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .prod-status {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 9px;
+  }
+
+  .prod-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 6px;
+  }
+  .btn-card-order {
+    flex: 1;
+    height: 36px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background 0.18s, color 0.18s;
+  }
+  .btn-card-order:hover:not(:disabled) {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+  .btn-card-order:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-card-add {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .btn-card-add.added {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  /* ================= 5. GARANTÍA Y ENVÍOS ================= */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 840px) { .info-grid { grid-template-columns: 1fr; } }
+
+  .info-panel {
+    background: var(--glass-card);
+    border: 1px solid var(--line);
+    box-shadow: var(--crystal-shadow);
+    border-radius: 22px;
+    padding: 22px;
+  }
+  .info-panel h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 10px; }
+  .info-panel ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .info-panel b { color: var(--ink); font-weight: 700; }
+
+  /* ================= CARRITO Y MODALES CRYSTAL ================= */
+  .overlay-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 10500;
+    background: rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .overlay-bg.active { opacity: 1; pointer-events: auto; }
+
+  .cart-panel {
+    width: 100%;
+    max-width: 400px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    display: flex;
+    flex-direction: column;
+    transform: translate3d(100%, 0, 0);
+    transition: transform 0.28s var(--spring);
+  }
+  .overlay-bg.active .cart-panel { transform: translate3d(0, 0, 0); }
+
+  .cp-head {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cp-body { flex: 1; overflow-y: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .cp-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 10px;
+  }
+  .cp-item img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: #FFF; flex-shrink: 0; }
+  .cp-qty {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    border-radius: 999px;
+    padding: 3px 8px;
+  }
+  .cp-qty button { border: none; background: none; font-weight: 800; cursor: pointer; width: 18px; }
+
+  .del-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .del-opt {
+    background: var(--surface);
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: center;
+  }
+  .del-opt.selected { border-color: var(--ink); background: #FFFFFF; }
+  .del-opt strong { display: block; font-size: 12.5px; }
+  .del-opt small { font-size: 11px; color: var(--muted); }
+
+  .cp-foot {
+    padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .float-cart {
+    position: fixed;
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    z-index: 920;
+    background: rgba(20, 20, 22, 0.92);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    color: #FFFFFF;
+    padding: 12px 18px;
+    border-radius: 999px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.20);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transform: translate3d(0, 100px, 0);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s var(--spring), opacity 0.25s;
+  }
+  .float-cart.visible { transform: translate3d(0, 0, 0); opacity: 1; pointer-events: auto; }
+
+  .modal-center {
+    position: fixed;
+    inset: 0;
+    z-index: 10800;
+    background: rgba(0, 0, 0, 0.36);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .modal-center.active { opacity: 1; pointer-events: auto; }
+
+  .zoom-box {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 440px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+  }
+  .close-round {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .zoom-stage {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-height: 52dvh;
+    background: var(--surface);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    cursor: zoom-in;
+  }
+  .zoom-stage img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.16s ease-out; pointer-events: none; }
+  .zoom-stage.dragging img { transition: none; }
+
+  .skel-box { aspect-ratio: 1 / 1; background: var(--surface); border-radius: 18px; }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 26px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .toast-pill {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate3d(-50%, 80px, 0);
+    z-index: 13000;
+    background: rgba(20, 20, 22, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    opacity: 0;
+    transition: transform 0.24s var(--spring), opacity 0.24s;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast-pill.show { transform: translate3d(-50%, 0, 0); opacity: 1; }
+
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding: 26px 18px;
+    background: var(--bg);
+  }
+  .footer-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 9px 15px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .scroll-sentinel { grid-column: 1 / -1; height: 1px; }
+
+  @media (max-width: 768px) {
+    .spotlight-search input { font-size: 16px; }
+    .prod-name { font-size: 12.5px; }
+    .bodega-strip .btn-dark { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop preload="none"></audio>
+<div class="toast-pill" id="toastMsg">Agregado al carrito</div>
+
+<!-- HEADER APPLE CRYSTAL -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-left">
+      <div class="brand-btn" onclick="switchView('home')">
+        <div class="brand-logo-img">
+          <img src="logo.png"
+               onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w300';}else{this.parentElement.style.display='none';}"
+               alt="John Stiven">
+        </div>
+        <div class="brand-text">JOHN<span>STIVEN</span></div>
+      </div>
+      <button type="button" class="music-pill" id="musicToggleBtn" onclick="toggleBgMusic(event)" aria-label="Música">
+        <i class="fa-solid fa-music" id="musicIcon"></i>
+      </button>
+    </div>
+
+    <nav class="desktop-nav">
+      <button type="button" class="nav-item active" data-view="home" onclick="switchView('home')">Inicio</button>
+      <button type="button" class="nav-item" data-view="joyeria" onclick="switchView('joyeria')">Oro 18k</button>
+      <button type="button" class="nav-item" data-view="perfumes" onclick="switchView('perfumes')">Perfumería</button>
+      <button type="button" class="nav-item" data-view="sorteos" onclick="switchView('sorteos')">Dinámicas</button>
+      <button type="button" class="nav-item" data-view="info" onclick="switchView('info')">Garantía</button>
+    </nav>
+
+    <button type="button" class="cart-trigger" onclick="toggleCartDrawer(true)">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <span>Carrito</span>
+      <span class="cart-dot-count" id="headerCartCount">0</span>
+    </button>
+  </div>
+
+  <div class="mobile-tabs">
+    <button type="button" class="nav-item active" data-view="home" onclick="switchView('home')">Inicio</button>
+    <button type="button" class="nav-item" data-view="joyeria" onclick="switchView('joyeria')">Oro 18k</button>
+    <button type="button" class="nav-item" data-view="perfumes" onclick="switchView('perfumes')">Perfumería</button>
+    <button type="button" class="nav-item" data-view="sorteos" onclick="switchView('sorteos')">Dinámicas</button>
+    <button type="button" class="nav-item" data-view="info" onclick="switchView('info')">Garantía</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ================= 1. INICIO: DINÁMICA CON BUSCADOR DE NÚMEROS ================= -->
+  <section id="view-home" class="view-section active">
+
+    <div class="entry-stage">
+      <div class="stage-topbar">
+        <div class="live-pill">
+          <span class="pulse-green"></span>
+          <span><b id="activePeopleCount">192</b> personas activas</span>
+        </div>
+
+        <div class="ios-seg" aria-label="Cambiar dinámica">
+          <button type="button" class="ios-seg-btn active" data-raffle-sw="perfumes" onclick="switchSorteoType('perfumes')">Perfumería</button>
+          <button type="button" class="ios-seg-btn" data-raffle-sw="joyas" onclick="switchSorteoType('joyas')">Oro 18k</button>
+        </div>
+      </div>
+
+      <!-- ANUNCIO OFICIAL DE JUEGO -->
+      <div class="draw-announce-card">
+        <div class="dac-left">
+          <div class="dac-icon"><i class="fa-solid fa-trophy"></i></div>
+          <div class="dac-copy">
+            <span class="dac-status"><i class="fa-solid fa-circle-check"></i> Sorteo Vendido · 30 Puestos</span>
+            <div class="dac-headline">JUEGA HOY MIÉRCOLES 30 POR LA LOTERÍA DE MANIZALES</div>
+          </div>
+        </div>
+        <div class="dac-cifras-pill">
+          <i class="fa-solid fa-bullseye"></i> ÚLTIMAS 2 CIFRAS
+        </div>
+      </div>
+
+      <!-- Premio + Cuadro Buscador de Números (Sin Tablero) -->
+      <div id="home-dinamica-mount"></div>
+
+      <!-- Llamado para el Nuevo Sorteo -->
+      <div class="next-raffle-cta">
+        <span><b>¿Te quedaste sin puesto?</b> Ya viene el nuevo sorteo.</span>
+        <button type="button" class="btn-next-raffle" onclick="openWhatsApp('Hola John, vi que se vendió todo el sorteo de hoy. ¡Avísame o apártame puesto para el nuevo sorteo!')">
+          <i class="fa-brands fa-whatsapp"></i> Apartar en el nuevo sorteo
+        </button>
+      </div>
+    </div>
+
+    <!-- ACCESO RÁPIDO A CATÁLOGOS DEBAJO DE LA DINÁMICA -->
+    <div class="store-divider-head">
+      <h2>Explorar catálogos</h2>
+      <div class="spotlight-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="homeGlobalSearch" placeholder="Buscar perfume, cadena, dije o topo..." oninput="debouncedHomeSearch()">
+        <button type="button" class="clear-btn" id="clearHomeSearch" onclick="clearHomeQuickSearch()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <div class="quick-search-results" id="homeSearchResultsBox">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="font-size:13.5px;">Resultados en entrega inmediata</strong>
+        <span id="homeSearchCount" style="font-size:12px; color:var(--muted); font-weight:700;"></span>
+      </div>
+      <div class="product-grid" id="grid-home-search"></div>
+    </div>
+
+    <div class="collections-grid">
+      <div class="collection-card" onclick="switchView('joyeria')">
+        <img id="portalOroCover" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=80" decoding="async" alt="Oro Laminado 18k">
+        <div class="collection-glass-bar">
+          <div>
+            <span class="cgb-kicker">5 años de garantía</span>
+            <div class="cgb-title">Oro Laminado 18k</div>
+          </div>
+          <div class="cgb-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+      </div>
+
+      <div class="collection-card" onclick="switchView('perfumes')">
+        <img id="portalPerfumeCover" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=80" decoding="async" alt="Perfumería Original">
+        <div class="collection-glass-bar">
+          <div>
+            <span class="cgb-kicker">100 % Original · Medellín hoy</span>
+            <div class="cgb-title">Perfumería</div>
+          </div>
+          <div class="cgb-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bodega (+1.500 perfumes): Solo botón de WhatsApp -->
+    <div class="bodega-strip">
+      <div class="bs-text">
+        <strong>Bodega (+1.500 perfumes)</strong>
+        <span>Precios más económicos cotizando por envío en Interrapidísimo.</span>
+      </div>
+      <button type="button" class="btn-dark" onclick="openWhatsApp('Hola John, quiero cotizar perfumes de bodega a precio económico con envío por Interrapidísimo:\n- ')">
+        <i class="fa-brands fa-whatsapp" style="color:#4ADE80; font-size:15px;"></i> Cotizar en WhatsApp
+      </button>
+    </div>
+
+  </section>
+
+  <!-- ================= 2. ORO LAMINADO 18K ================= -->
+  <section id="view-joyeria" class="view-section">
+    <div class="page-head">
+      <div>
+        <h1>Oro Laminado 18k</h1>
+        <p>5 años de garantía · Domicilios en Medellín hasta las 10:00 p. m. y envíos por Interrapidísimo.</p>
+      </div>
+      <button type="button" class="btn-dark" onclick="openWhatsApp('Hola John, quiero asesoría para elegir una joya en Oro Laminado 18k.')">
+        <i class="fa-brands fa-whatsapp" style="color:#4ADE80;"></i> Asesoría
+      </button>
+    </div>
+
+    <div class="sticky-bar">
+      <div class="filter-pills" id="joyasQuickFilters">
+        <button type="button" class="f-pill active" onclick="setJoyaFilter('todos', this)">Todos <span id="count-todos">0</span></button>
+        <button type="button" class="f-pill" onclick="setJoyaFilter('cadenas', this)">Cadenas <span id="count-cadenas">0</span></button>
+        <button type="button" class="f-pill" onclick="setJoyaFilter('topos', this)">Topos <span id="count-topos">0</span></button>
+        <button type="button" class="f-pill" onclick="setJoyaFilter('dijes', this)">Dijes <span id="count-dijes">0</span></button>
+      </div>
+
+      <div class="spotlight-search" style="height:37px; max-width:300px;">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-joyas-catalogo" placeholder="Buscar joya o medida..." oninput="debouncedFilter('joyas-catalogo')">
+        <button type="button" class="clear-btn" id="clear-joyas-catalogo" onclick="limpiarBusqueda('joyas-catalogo')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="grid-joyas-catalogo"></div>
+    <div id="sentinel-joyas-catalogo" class="scroll-sentinel"></div>
+  </section>
+
+  <!-- ================= 3. PERFUMERÍA ================= -->
+  <section id="view-perfumes" class="view-section">
+    <div class="page-head">
+      <div>
+        <h1>Perfumería Original</h1>
+        <p>Stock para entrega inmediata en Medellín · Precios más económicos bajo pedido por Interrapidísimo.</p>
+      </div>
+      <button type="button" class="btn-dark" onclick="openWhatsApp('Hola John, quiero cotizar mejores precios con envío por Interrapidísimo:\n- ')">
+        <i class="fa-brands fa-whatsapp" style="color:#4ADE80;"></i> Cotizar envío
+      </button>
+    </div>
+
+    <div class="sticky-bar">
+      <div class="spotlight-search" style="height:37px; max-width:300px;">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-perfumes-inmediata" placeholder="Buscar perfume..." oninput="debouncedFilter('perfumes-inmediata')">
+        <button type="button" class="clear-btn" id="clear-perfumes-inmediata" onclick="limpiarBusqueda('perfumes-inmediata')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <button type="button" class="btn-white" id="btnAskPerfumeWa" style="display:none; height:36px;" onclick="preguntarDisponibilidadPerfume()">
+        <i class="fa-brands fa-whatsapp" style="color:#16A34A;"></i> Consultar en bodega (+1.500)
+      </button>
+    </div>
+
+    <div class="product-grid" id="grid-perfumes-inmediata"></div>
+    <div id="sentinel-perfumes-inmediata" class="scroll-sentinel"></div>
+  </section>
+
+  <!-- ================= 4. PESTAÑA DEDICADA DE DINÁMICAS ================= -->
+  <section id="view-sorteos" class="view-section">
+    <div class="entry-stage" style="margin-bottom:0;">
+      <div class="stage-topbar">
+        <h1 style="font-size:21px; font-weight:800; letter-spacing:-0.03em;">Dinámicas Oficiales</h1>
+        <div class="ios-seg">
+          <button type="button" class="ios-seg-btn active" data-raffle-sw="perfumes" onclick="switchSorteoType('perfumes')">Perfumería</button>
+          <button type="button" class="ios-seg-btn" data-raffle-sw="joyas" onclick="switchSorteoType('joyas')">Oro 18k</button>
+        </div>
+      </div>
+
+      <div class="draw-announce-card">
+        <div class="dac-left">
+          <div class="dac-icon"><i class="fa-solid fa-trophy"></i></div>
+          <div class="dac-copy">
+            <span class="dac-status"><i class="fa-solid fa-circle-check"></i> Sorteo Vendido · 30 Puestos</span>
+            <div class="dac-headline">JUEGA HOY MIÉRCOLES 30 POR LA LOTERÍA DE MANIZALES</div>
+          </div>
+        </div>
+        <div class="dac-cifras-pill">
+          <i class="fa-solid fa-bullseye"></i> ÚLTIMAS 2 CIFRAS
+        </div>
+      </div>
+
+      <div id="page-dinamica-mount"></div>
+    </div>
+  </section>
+
+  <!-- ================= 5. GARANTÍA Y ENVÍOS ================= -->
+  <section id="view-info" class="view-section">
+    <div class="page-head">
+      <div>
+        <h1>Garantía y Envíos</h1>
+        <p>Políticas claras antes de realizar tu pedido.</p>
+      </div>
+      <button type="button" class="btn-dark" onclick="openWhatsApp('Hola John, tengo una consulta sobre un pedido.')">
+        <i class="fa-brands fa-whatsapp" style="color:#4ADE80;"></i> Escribir a John
+      </button>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-panel">
+        <h3>Garantía de 5 años (Oro 18k)</h3>
+        <ul>
+          <li><b>Cubre:</b> Cambio de color anormal, defectos de fábrica, broches o caída de circones sin golpes.</li>
+          <li><b>No cubre:</b> Reventones por tirones, golpes o contacto directo con químicos fuertes.</li>
+          <li><b>Cuidado:</b> Aplica el perfume 5 minutos antes de ponerte la joya y retírala en mar o piscina.</li>
+        </ul>
+      </div>
+
+      <div class="info-panel">
+        <h3>Domicilios en Medellín</h3>
+        <ul>
+          <li><b>Horario:</b> Todos los días hasta las <b>10:00 p. m.</b></li>
+          <li><b>Perfumería en stock:</b> Domicilio gratis sujeto a disponibilidad del día.</li>
+          <li><b>Oro Laminado 18k:</b> Domicilio según tarifa de zona o recogida personal acordada por WhatsApp.</li>
+        </ul>
+      </div>
+
+      <div class="info-panel">
+        <h3>Envíos Interrapidísimo</h3>
+        <ul>
+          <li><b>Despacho el mismo día:</b> Pedidos confirmados antes de las <b>6:00 p. m.</b> salen ese mismo día hábil.</li>
+          <li><b>Precios de bodega:</b> Aplican únicamente enviando por transportadora, incluso dentro de Medellín.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- BOTÓN FLOTANTE CARRITO -->
+<div class="float-cart" id="floatingCartPill" onclick="toggleCartDrawer(true)">
+  <i class="fa-solid fa-bag-shopping"></i>
+  <span><span id="floatCartCount">0</span> en tu carrito · Ver</span>
+</div>
+
+<!-- CARRITO LATERAL -->
+<div class="overlay-bg" id="cartBackdrop" onclick="if(event.target===this)toggleCartDrawer(false)">
+  <div class="cart-panel">
+    <div class="cp-head">
+      <h3 style="font-size:17px; font-weight:800;">Tu Carrito</h3>
+      <button type="button" class="close-round" onclick="toggleCartDrawer(false)"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="cp-body">
+      <div id="cartItemsContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+      <div id="cartDeliveryBox" style="display:none; margin-top:8px;">
+        <span style="font-size:12px; font-weight:700; color:var(--muted);">Modalidad de entrega</span>
+        <div class="del-grid">
+          <button type="button" class="del-opt selected" id="dmEnvio" onclick="setCartDelivery('envio')">
+            <strong>Por Envío</strong>
+            <small>Interrapidísimo</small>
+          </button>
+          <button type="button" class="del-opt" id="dmDomicilio" onclick="setCartDelivery('domicilio')">
+            <strong>Domicilio</strong>
+            <small>Medellín</small>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cp-foot" id="cartFootBox" style="display:none;">
+      <button type="button" class="btn-dark" style="width:100%; height:46px;" onclick="checkoutCartToWhatsApp()">
+        <i class="fa-brands fa-whatsapp" style="color:#4ADE80; font-size:17px;"></i> Enviar pedido por WhatsApp
+      </button>
+      <button type="button" class="btn-white" style="width:100%; height:38px;" onclick="clearCart()">Vaciar carrito</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LUPA HD -->
+<div class="modal-center" id="zoomModalOverlay" onclick="closeZoomModal(event)">
+  <div class="zoom-box" onclick="event.stopPropagation()">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:12px; font-weight:700; color:var(--muted);">Pellizca o arrastra para acercar</span>
+      <button type="button" class="close-round" onclick="closeZoomModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="zoom-stage" id="zoomStage">
+      <img id="zoomModalImg" src="" alt="Vista HD">
+    </div>
+
+    <div style="display:flex; justify-content:center; gap:8px;">
+      <button type="button" class="f-pill" onclick="stepZoom(-1)"><i class="fa-solid fa-minus"></i></button>
+      <span class="f-pill" id="zoomLevelText">100%</span>
+      <button type="button" class="f-pill" onclick="stepZoom(1)"><i class="fa-solid fa-plus"></i> Zoom</button>
+      <button type="button" class="f-pill" onclick="resetZoom()"><i class="fa-solid fa-rotate-left"></i></button>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+      <strong id="zoomModalTitle" style="font-size:14px;"></strong>
+      <span id="zoomModalStatus" style="font-size:12px; color:var(--muted); white-space:nowrap;"></span>
+    </div>
+
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn-dark" style="flex:1;" onclick="askFromZoomModal()">
+        <i class="fa-brands fa-whatsapp" style="color:#4ADE80;"></i> <span id="zoomOrderBtnTxt">Pedir</span>
+      </button>
+      <button type="button" class="btn-white" id="zoomAddCartBtn" onclick="addZoomItemToCart()">
+        <i class="fa-solid fa-plus"></i> Carrito
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="brand-text">JOHN<span>STIVEN</span></div>
+      <p style="font-size:12.5px; color:var(--muted); margin-top:4px;">Medellín, Colombia · Oro Laminado 18k & Perfumería Original</p>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a href="https://wa.me/573245706274?text=Hola%20John%2C%20agr%C3%A9game%20para%20ver%20tus%20estados%20de%20WhatsApp." target="_blank" rel="noopener" class="social-link">
+        <i class="fa-brands fa-whatsapp" style="color:#16A34A; font-size:15px;"></i> Estados WhatsApp
+      </a>
+      <a href="https://www.tiktok.com/@soyjohnstiven" target="_blank" rel="noopener" class="social-link">
+        <i class="fa-brands fa-tiktok"></i> @soyjohnstiven
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const PHONE = "573245706274";
+  const DEF_IMG = 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80';
+  const DEF_GOLD_IMG = 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80';
+
+  const SHEET_PUB_BASE = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQlEU_5RcCDy9eUMUupjhGSTr1AwbN7ZxUTQOb9IiDZH8rbxayJ-o17nEXxGGwi7rgmUpCOoc9DlMel/pub';
+  const URL_PERFUMES_INM = `${SHEET_PUB_BASE}?gid=0&single=true&output=csv`;
+  const URL_PERFUMES_SORTEOS = `${SHEET_PUB_BASE}?gid=1378134320&single=true&output=csv`;
+  const URL_JOYAS_CAT = `${SHEET_PUB_BASE}?gid=1835000586&single=true&output=csv`;
+  const URL_JOYAS_SORTEOS = `${SHEET_PUB_BASE}?gid=1408527128&single=true&output=csv`;
+
+  const PAGE_CHUNK = 24;
+  let globalData = { 'perfumes-inmediata': [], 'joyas-catalogo': [] };
+  let filteredState = {
+    'perfumes-inmediata': { list: [], rendered: 0, tipo: 'perfumes' },
+    'joyas-catalogo': { list: [], rendered: 0, tipo: 'joyas' }
+  };
+  let rawSorteoCSVs = { perfumes: '', joyas: '' };
+  let parsedSorteoSlots = { perfumes: [], joyas: [] };
+  let sorteoActiveCheck = { perfumes: false, joyas: false };
+  let autoSelectedInitialRaffle = false;
+  let currentSorteoType = 'perfumes';
+  let activeJoyaFilter = 'todos';
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function normalizeText(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  function openWhatsApp(msg) {
+    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+  function showToast(txt) {
+    const t = document.getElementById('toastMsg');
+    if (!t) return;
+    t.textContent = txt;
+    t.classList.add('show');
+    clearTimeout(t._tid);
+    t._tid = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function startLivePeopleTicker() {
+    const el = document.getElementById('activePeopleCount');
+    if (!el) return;
+    let base = 192;
+    setInterval(() => {
+      const delta = Math.floor(Math.random() * 5) - 2;
+      base = Math.max(186, Math.min(204, base + delta));
+      el.textContent = base;
+    }, 6500);
+  }
+
+  function switchView(viewName) {
+    document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
+    });
+    const target = document.getElementById('view-' + viewName);
+    if (target) target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    if (viewName === 'sorteos' && typeof confetti === 'function') {
+      confetti({ particleCount: 40, spread: 55, origin: { y: 0.6 }, colors: ['#141416', '#F25F0C', '#E5E7EB'] });
+    }
+  }
+
+  // ================= BUSCADOR DE CATÁLOGO CON DEBOUNCE =================
+  let _homeTimer = null;
+  function debouncedHomeSearch() {
+    clearTimeout(_homeTimer);
+    _homeTimer = setTimeout(runHomeQuickSearch, 90);
+  }
+
+  let _catTimers = {};
+  function debouncedFilter(key) {
+    clearTimeout(_catTimers[key]);
+    _catTimers[key] = setTimeout(() => filtrarCatalogo(key), 90);
+  }
+
+  function runHomeQuickSearch() {
+    const inp = document.getElementById('homeGlobalSearch');
+    const clearBtn = document.getElementById('clearHomeSearch');
+    const box = document.getElementById('homeSearchResultsBox');
+    const term = normalizeText((inp?.value || '').trim());
+
+    if (clearBtn) clearBtn.classList.toggle('visible', term.length > 0);
+    if (!term) { box.classList.remove('visible'); return; }
+
+    const pHits = (globalData['perfumes-inmediata'] || []).filter(p => p.norm.includes(term));
+    const jHits = (globalData['joyas-catalogo'] || []).filter(j => j.norm.includes(term));
+    const combined = [...pHits, ...jHits].slice(0, 8);
+
+    box.classList.add('visible');
+    document.getElementById('homeSearchCount').textContent = `${combined.length} encontrados`;
+
+    const grid = document.getElementById('grid-home-search');
+    if (!combined.length) {
+      const raw = inp.value.trim();
+      grid.innerHTML = `
+        <div class="empty-state">
+          <span>"${esc(raw)}" no está en stock inmediato, pero te lo reviso en las +1.500 referencias de bodega.</span>
+          <button type="button" class="btn-dark" onclick="openWhatsApp('Hola John, busco \\'${esc(raw)}\\'. ¿Me lo cotizas?')">
+            <i class="fa-brands fa-whatsapp" style="color:#4ADE80;"></i> Consultar en WhatsApp
+          </button>
+        </div>`;
+      return;
+    }
+    grid.innerHTML = combined.map((p, i) => buildCardHTML(p, p._t, i < 4)).join('');
+  }
+
+  function clearHomeQuickSearch() {
+    const inp = document.getElementById('homeGlobalSearch');
+    if (inp) inp.value = '';
+    runHomeQuickSearch();
+  }
+
+  // ================= CARRITO INSTANTÁNEO =================
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem('js_store_cart_v1') || '[]'); } catch (e) {}
+  let cartDelivery = 'envio';
+
+  function saveCart() {
+    try { localStorage.setItem('js_store_cart_v1', JSON.stringify(cart)); } catch (e) {}
+    const total = cart.reduce((acc, i) => acc + i.qty, 0);
+    const badge = document.getElementById('headerCartCount');
+    badge.textContent = total;
+    badge.classList.toggle('has-items', total > 0);
+    document.getElementById('floatCartCount').textContent = total;
+    document.getElementById('floatingCartPill').classList.toggle('visible', total > 0);
+  }
+
+  function isInCart(nombre) { return cart.some(i => i.nombre === nombre); }
+
+  function syncCartButtonsInDOM(targetName) {
+    document.querySelectorAll('.btn-card-add').forEach(btn => {
+      const bName = btn.getAttribute('data-name');
+      if (targetName && bName !== targetName) return;
+      const added = isInCart(bName);
+      btn.classList.toggle('added', added);
+      btn.innerHTML = `<i class="fa-solid ${added ? 'fa-check' : 'fa-plus'}"></i>`;
+    });
+  }
+
+  function toggleCartItem(nombre, foto, estado) {
+    const idx = cart.findIndex(i => i.nombre === nombre);
+    if (idx > -1) {
+      cart.splice(idx, 1);
+      showToast('Quitado del carrito');
+    } else {
+      cart.push({ nombre, foto: foto || DEF_IMG, estado: estado || 'Disponible', qty: 1 });
+      showToast('Agregado al carrito');
+    }
+    saveCart();
+    syncCartButtonsInDOM(nombre);
+  }
+
+  function addItemToCart(nombre, foto, estado, openDrawer = false) {
+    const found = cart.find(i => i.nombre === nombre);
+    if (found) found.qty += 1;
+    else cart.push({ nombre, foto: foto || DEF_IMG, estado: estado || 'Disponible', qty: 1 });
+    saveCart();
+    syncCartButtonsInDOM(nombre);
+    if (openDrawer) toggleCartDrawer(true);
+    else showToast('Agregado al carrito');
+  }
+
+  function stepCartQty(idx, delta) {
+    if (!cart[idx]) return;
+    const itemName = cart[idx].nombre;
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    saveCart();
+    renderCartDrawer();
+    syncCartButtonsInDOM(itemName);
+  }
+
+  function clearCart() {
+    cart = [];
+    saveCart();
+    renderCartDrawer();
+    syncCartButtonsInDOM();
+  }
+
+  function toggleCartDrawer(open) {
+    if (open) renderCartDrawer();
+    document.getElementById('cartBackdrop').classList.toggle('active', open);
+    document.body.classList.toggle('modal-open', open);
+  }
+
+  function setCartDelivery(mode) {
+    cartDelivery = mode;
+    document.getElementById('dmEnvio').classList.toggle('selected', mode === 'envio');
+    document.getElementById('dmDomicilio').classList.toggle('selected', mode === 'domicilio');
+  }
+
+  function renderCartDrawer() {
+    const box = document.getElementById('cartItemsContainer');
+    const delBox = document.getElementById('cartDeliveryBox');
+    const footBox = document.getElementById('cartFootBox');
+    if (!cart.length) {
+      box.innerHTML = '<div class="empty-state">Tu carrito está vacío.<br>Toca <b>+</b> en cualquier producto para agregarlo.</div>';
+      delBox.style.display = 'none';
+      footBox.style.display = 'none';
+      return;
+    }
+    delBox.style.display = 'block';
+    footBox.style.display = 'flex';
+    box.innerHTML = cart.map((item, idx) => `
+      <div class="cp-item">
+        <img src="${esc(item.foto)}" onerror="this.src='${DEF_IMG}'" decoding="async" alt="${esc(item.nombre)}">
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:13px; font-weight:700;">${esc(splitJoyaTitle(item.nombre).title)}</div>
+          <div style="font-size:11.5px; color:var(--muted);">${esc(item.estado)}</div>
+        </div>
+        <div class="cp-qty">
+          <button type="button" onclick="stepCartQty(${idx}, -1)">−</button>
+          <span style="font-size:12px; font-weight:800;">${item.qty}</span>
+          <button type="button" onclick="stepCartQty(${idx}, 1)">+</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function checkoutCartToWhatsApp() {
+    if (!cart.length) return;
+    const lines = cart.map(i => `• ${i.qty}x ${i.nombre}`).join('\n');
+    const datos = cartDelivery === 'envio'
+      ? `Datos para envío por Interrapidísimo:\n- Nombre: \n- Cédula: \n- Celular: \n- Ciudad: \n- Dirección: \n- Barrio: `
+      : `Datos para domicilio en Medellín:\n- ¿Quién recibe?: \n- Dirección: \n- Barrio: \n- Celular: `;
+    toggleCartDrawer(false);
+    openWhatsApp(`Hola John, quiero hacer este pedido:\n${lines}\n\n${datos}`);
+  }
+
+  // ================= MÚSICA AUTO-ACTIVA =================
+  const MUSIC_START_SEC = 20, MUSIC_SOFT_VOL = 0.16;
+  let musicJumped = false, musicPlaying = false, userPausedMusic = false;
+  let musicSources = [], musicSourceIdx = 0;
+
+  function addTimeFragment(u) { return u ? `${u.split('#')[0]}#t=${MUSIC_START_SEC}` : u; }
+  function buildAudioCandidates(raw) {
+    const u = String(raw || '').replace(/"/g, '').trim();
+    if (!u) return [];
+    if (u.includes('drive.google.com')) {
+      const m = u.match(/\/d\/([a-zA-Z0-9_-]+)/) || u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m && m[1]) {
+        return [
+          addTimeFragment(`https://drive.google.com/uc?export=open&id=${m[1]}`),
+          addTimeFragment(`https://docs.google.com/uc?export=download&id=${m[1]}`)
+        ];
+      }
+    }
+    if (u.includes('dropbox.com')) {
+      return [addTimeFragment(u.replace('dl=0', 'dl=1'))];
+    }
+    return [addTimeFragment(u)];
+  }
+
+  function jumpToStartSecond(a) {
+    if (musicJumped) return;
+    try {
+      if (a.readyState >= 1) {
+        a.currentTime = MUSIC_START_SEC;
+        if (a.currentTime >= MUSIC_START_SEC - 1) musicJumped = true;
+      }
+    } catch (e) {}
+  }
+
+  function applyNextAudioSource(a) {
+    if (musicSourceIdx >= musicSources.length) return;
+    a.src = musicSources[musicSourceIdx];
+    a.volume = MUSIC_SOFT_VOL;
+  }
+
+  function tryForceAutoPlay() {
+    if (userPausedMusic || musicPlaying) return;
+    const a = document.getElementById('bgMusic');
+    if (!a) return;
+    if (!a.src && musicSources.length) applyNextAudioSource(a);
+    if (!a.src) return;
+
+    a.volume = MUSIC_SOFT_VOL;
+    a.play().then(() => {
+      jumpToStartSecond(a);
+      musicPlaying = true;
+      updateMusicUI();
+    }).catch(() => {});
+  }
+
+  ['pointerdown', 'touchstart', 'scroll', 'keydown', 'click'].forEach(evt => {
+    window.addEventListener(evt, (e) => {
+      if (e.target && e.target.closest && e.target.closest('#musicToggleBtn')) return;
+      if (!userPausedMusic && !musicPlaying) tryForceAutoPlay();
+    }, { passive: true });
+  });
+
+  function setupBgMusicFromCSV(rows) {
+    if (!rows || rows.length < 2) return;
+    let colIdx = 4;
+    const found = rows[0].map(h => normalizeText(h).trim()).findIndex(h => h === 'musica');
+    if (found !== -1) colIdx = found;
+    let rawLink = '';
+    for (let i = 1; i < rows.length; i++) { if (rows[i]?.[colIdx]?.trim()) { rawLink = rows[i][colIdx].trim(); break; } }
+    if (!rawLink) return;
+    const audio = document.getElementById('bgMusic');
+    if (!audio || audio.getAttribute('data-sheet-url') === rawLink) return;
+
+    audio.setAttribute('data-sheet-url', rawLink);
+    musicSources = buildAudioCandidates(rawLink);
+    musicSourceIdx = 0;
+    musicJumped = false;
+
+    audio.onerror = () => {
+      musicSourceIdx++;
+      if (musicSourceIdx < musicSources.length) {
+        applyNextAudioSource(audio);
+        if (!userPausedMusic) tryForceAutoPlay();
+      } else {
+        musicPlaying = false;
+        updateMusicUI();
+      }
+    };
+    audio.addEventListener('loadedmetadata', () => jumpToStartSecond(audio));
+    audio.addEventListener('canplay', () => jumpToStartSecond(audio));
+
+    setTimeout(() => {
+      applyNextAudioSource(audio);
+      tryForceAutoPlay();
+    }, 450);
+  }
+
+  function updateMusicUI() {
+    document.getElementById('musicToggleBtn')?.classList.toggle('playing', musicPlaying);
+    const ic = document.getElementById('musicIcon');
+    if (ic) ic.className = musicPlaying ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+  }
+
+  function toggleBgMusic(e) {
+    if (e) e.stopPropagation();
+    const a = document.getElementById('bgMusic');
+    if (!a) return;
+    if (!a.src && musicSources.length) applyNextAudioSource(a);
+    if (!a.src) return;
+
+    if (musicPlaying) {
+      userPausedMusic = true;
+      a.pause();
+      musicPlaying = false;
+      updateMusicUI();
+    } else {
+      userPausedMusic = false;
+      a.volume = MUSIC_SOFT_VOL;
+      a.play().then(() => {
+        jumpToStartSecond(a);
+        musicPlaying = true;
+        updateMusicUI();
+      }).catch(() => {
+        musicSourceIdx++;
+        if (musicSourceIdx < musicSources.length) { applyNextAudioSource(a); toggleBgMusic(); }
+      });
+    }
+  }
+
+  // ================= CATÁLOGOS NÍTIDOS Y VELOCES =================
+  function shuffleItems(arr) {
+    const c = [...arr];
+    for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+    return c;
+  }
+  function splitJoyaTitle(rawName) {
+    let title = String(rawName || '').trim(), details = [];
+    title = title.replace(/\(([^)]+)\)/g, (_, ins) => { if (ins.trim()) details.push(ins.trim()); return ''; });
+    title = title.replace(/\b\d+(?:[.,]\d+)?\s*(?:cm|mm)\b/gi, m => { details.push(m.trim()); return ''; });
+    const colorRegex = /(?:[-/|,]\s*|\b)(dorado|plateado|oro rosa|tricolor|blanco|negro|azul|verde|rojo|esmeralda|rosado|morado|tornasol|fucsia|turquesa)\b/gi;
+    title = title.replace(colorRegex, (_, color) => {
+      details.push(color.charAt(0).toUpperCase() + color.slice(1).toLowerCase());
+      return '';
+    });
+    title = title.replace(/[\s\-/|]+$/g, '').replace(/\s{2,}/g, ' ').trim();
+    return { title: title || rawName, subtitle: details.join(' · ') };
+  }
+  function formatImageLink(fotoStr, size = 500) {
+    const url = String(fotoStr || '').replace(/"/g, '').trim();
+    if (!url) return DEF_IMG;
+    if (url.includes('drive.google.com') || url.includes('docs.google.com')) {
+      const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m && m[1]) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w${size}`;
+    }
+    return url;
+  }
+  function parseCSV(t) {
+    const rows = []; let row = [], f = '', inQ = false;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (inQ) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else inQ = false; } else f += c; }
+      else { if (c === '"') inQ = true; else if (c === ',') { row.push(f); f = ''; } else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; } else if (c !== '\r') f += c; }
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  function matchesJoyaCategory(normName, filterKey) {
+    if (filterKey === 'todos') return true;
+    if (filterKey === 'cadenas') return normName.includes('cadena');
+    if (filterKey === 'topos') return normName.includes('topo') || normName.includes('arete');
+    if (filterKey === 'dijes') return normName.includes('dije');
+    return true;
+  }
+  function updateJoyaFilterCounts(lista) {
+    document.getElementById('count-todos').textContent = lista.length;
+    document.getElementById('count-cadenas').textContent = lista.filter(p => matchesJoyaCategory(p.norm, 'cadenas')).length;
+    document.getElementById('count-topos').textContent = lista.filter(p => matchesJoyaCategory(p.norm, 'topos')).length;
+    document.getElementById('count-dijes').textContent = lista.filter(p => matchesJoyaCategory(p.norm, 'dijes')).length;
+  }
+  function setJoyaFilter(filterKey, btnEl) {
+    activeJoyaFilter = filterKey;
+    document.querySelectorAll('#joyasQuickFilters .f-pill').forEach(el => el.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    filtrarCatalogo('joyas-catalogo');
+  }
+  function preguntarDisponibilidadPerfume() {
+    const q = (document.getElementById('search-perfumes-inmediata')?.value || '').trim();
+    openWhatsApp(q ? `Hola John, busqué "${q}" en tu página y no apareció en entrega inmediata. ¿Me lo consigues por bodega?` : 'Hola John, quiero consultar por un perfume.');
+  }
+
+  function buildCardHTML(p, tipo, eager = false) {
+    const itemTipo = p._t || tipo;
+    const isAgotado = p.isAgotado;
+    const added = isInCart(p.nombre);
+    const wspMsg = itemTipo === 'joyas'
+      ? `Hola John, ¿qué precio tiene esta joya?\n- ${p.nombre}`
+      : `Hola John, ¿qué precio tiene hoy el perfume ${p.nombre} y hay descuento?`;
+    const info = p.titleInfo;
+
+    return `
+      <article class="prod-card">
+        <div class="prod-media"
+             data-img="${esc(p.foto)}" data-img-hd="${esc(p.fotoHD)}"
+             data-title="${esc(p.nombre)}" data-estado="${esc(p.estado)}"
+             data-wa="${esc(wspMsg)}" onclick="${isAgotado ? '' : 'openZoomModal(this)'}">
+          ${isAgotado ? `<div class="soldout-cover"><span>Llegan pronto</span></div>` : `<span class="zoom-icon-pill"><i class="fa-solid fa-expand"></i></span>`}
+          <img src="${esc(p.foto)}" onerror="this.src='${DEF_IMG}'" ${eager ? '' : 'loading="lazy"'} decoding="async" alt="${esc(p.nombre)}">
+        </div>
+        <h3 class="prod-name">${esc(info.title)}</h3>
+        ${info.subtitle ? `<div class="prod-spec">${esc(info.subtitle)}</div>` : ''}
+        <div class="prod-status">${esc(p.estado)}</div>
+        <div class="prod-actions">
+          <button type="button" class="btn-card-order" ${isAgotado ? 'disabled' : `data-wa="${esc(wspMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))"`}>
+            ${isAgotado ? 'Agotado' : 'Pedir'}
+          </button>
+          ${isAgotado ? '' : `
+          <button type="button" class="btn-card-add${added ? ' added' : ''}"
+                  data-name="${esc(p.nombre)}" data-foto="${esc(p.foto)}" data-estado="${esc(p.estado)}"
+                  onclick="toggleCartItem(this.getAttribute('data-name'), this.getAttribute('data-foto'), this.getAttribute('data-estado'))">
+            <i class="fa-solid ${added ? 'fa-check' : 'fa-plus'}"></i>
+          </button>`}
+        </div>
+      </article>`;
+  }
+
+  function renderInitialChunk(dataKey) {
+    const state = filteredState[dataKey];
+    const grid = document.getElementById('grid-' + dataKey);
+    if (!grid || !state) return;
+
+    if (!state.list.length) {
+      grid.innerHTML = state.tipo === 'perfumes'
+        ? `<div class="empty-state"><span>No está hoy en stock inmediato, pero te lo reviso en las +1.500 referencias de bodega.</span><button type="button" class="btn-dark" onclick="preguntarDisponibilidadPerfume()"><i class="fa-brands fa-whatsapp" style="color:#4ADE80;"></i> Consultar en WhatsApp</button></div>`
+        : `<div class="empty-state">Sin resultados con ese filtro.</div>`;
+      state.rendered = 0;
+      return;
+    }
+
+    const slice = state.list.slice(0, PAGE_CHUNK);
+    state.rendered = slice.length;
+    grid.innerHTML = slice.map((p, idx) => buildCardHTML(p, state.tipo, idx < 6)).join('');
+  }
+
+  function appendNextChunk(dataKey) {
+    const state = filteredState[dataKey];
+    const grid = document.getElementById('grid-' + dataKey);
+    if (!grid || !state || state.rendered >= state.list.length) return;
+
+    const nextSlice = state.list.slice(state.rendered, state.rendered + PAGE_CHUNK);
+    state.rendered += nextSlice.length;
+    grid.insertAdjacentHTML('beforeend', nextSlice.map(p => buildCardHTML(p, state.tipo, false)).join(''));
+  }
+
+  function filtrarCatalogo(dataKey) {
+    const inputEl = document.getElementById('search-' + dataKey);
+    const clearBtn = document.getElementById('clear-' + dataKey);
+    const term = inputEl ? normalizeText(inputEl.value.trim()) : '';
+    if (clearBtn) clearBtn.classList.toggle('visible', term.length > 0);
+
+    const filtrados = (globalData[dataKey] || []).filter(p => {
+      const okText = !term || p.norm.includes(term);
+      const okCat = dataKey === 'joyas-catalogo' ? matchesJoyaCategory(p.norm, activeJoyaFilter) : true;
+      return okText && okCat;
+    });
+
+    if (dataKey === 'perfumes-inmediata') {
+      const askBtn = document.getElementById('btnAskPerfumeWa');
+      if (askBtn) askBtn.style.display = (term.length > 0 && filtrados.length === 0) ? 'inline-flex' : 'none';
+    }
+
+    filteredState[dataKey].list = filtrados;
+    renderInitialChunk(dataKey);
+  }
+
+  function limpiarBusqueda(dataKey) {
+    const el = document.getElementById('search-' + dataKey);
+    if (el) { el.value = ''; el.focus(); }
+    filtrarCatalogo(dataKey);
+  }
+
+  function isComboPublished(normName) {
+    return normName.startsWith('combo') || normName === 'duo perfecto' || normName.startsWith('duo ');
+  }
+
+  // ================= LUPA HD =================
+  const ZOOM_STEPS = [1, 1.8, 2.6, 3.5];
+  let zoomState = { scale: 1, panX: 0, panY: 0, isDragging: false, startX: 0, startY: 0, pinchStartDist: 0, pinchStartScale: 1, currentWaMsg: '', currentItem: null };
+
+  function applyZoomTransform() {
+    const img = document.getElementById('zoomModalImg'), stage = document.getElementById('zoomStage');
+    if (zoomState.scale <= 1) { zoomState.panX = 0; zoomState.panY = 0; }
+    else {
+      const mx = (stage.clientWidth * (zoomState.scale - 1)) / 2, my = (stage.clientHeight * (zoomState.scale - 1)) / 2;
+      zoomState.panX = Math.max(-mx, Math.min(mx, zoomState.panX));
+      zoomState.panY = Math.max(-my, Math.min(my, zoomState.panY));
+    }
+    img.style.transform = `translate3d(${zoomState.panX}px, ${zoomState.panY}px, 0) scale(${zoomState.scale})`;
+    document.getElementById('zoomLevelText').textContent = Math.round(zoomState.scale * 100) + '%';
+  }
+  function stepZoom(d) {
+    let idx = ZOOM_STEPS.findIndex(v => v >= zoomState.scale - 0.05);
+    if (idx === -1) idx = ZOOM_STEPS.length - 1;
+    zoomState.scale = ZOOM_STEPS[Math.max(0, Math.min(ZOOM_STEPS.length - 1, idx + d))];
+    applyZoomTransform();
+  }
+  function resetZoom() { zoomState.scale = 1; zoomState.panX = 0; zoomState.panY = 0; applyZoomTransform(); }
+  function openZoomModal(el) {
+    const hd = el.getAttribute('data-img-hd') || el.getAttribute('data-img'), fb = el.getAttribute('data-img');
+    const title = el.getAttribute('data-title') || '', estado = el.getAttribute('data-estado') || '';
+    const noCart = el.getAttribute('data-no-cart') === '1';
+
+    const imgEl = document.getElementById('zoomModalImg');
+    imgEl.onerror = function() { this.src = this.src !== fb ? fb : DEF_IMG; };
+    imgEl.src = hd;
+    document.getElementById('zoomModalTitle').textContent = splitJoyaTitle(title).title;
+    document.getElementById('zoomModalStatus').textContent = estado;
+
+    const zoomCartBtn = document.getElementById('zoomAddCartBtn');
+    if (zoomCartBtn) zoomCartBtn.style.display = noCart ? 'none' : 'inline-flex';
+    const zoomOrderTxt = document.getElementById('zoomOrderBtnTxt');
+    if (zoomOrderTxt) zoomOrderTxt.textContent = noCart ? 'Consultar por WhatsApp' : 'Pedir';
+
+    zoomState.currentWaMsg = el.getAttribute('data-wa') || '';
+    zoomState.currentItem = noCart ? null : { nombre: title, foto: fb, estado };
+    resetZoom();
+    document.getElementById('zoomModalOverlay').classList.add('active');
+    document.body.classList.add('modal-open');
+  }
+  function closeZoomModal(e) {
+    if (!e || e.target === document.getElementById('zoomModalOverlay')) {
+      document.getElementById('zoomModalOverlay').classList.remove('active');
+      document.body.classList.remove('modal-open');
+      resetZoom();
+    }
+  }
+  function askFromZoomModal() { if (zoomState.currentWaMsg) openWhatsApp(zoomState.currentWaMsg); }
+  function addZoomItemToCart() {
+    if (!zoomState.currentItem) return;
+    closeZoomModal();
+    addItemToCart(zoomState.currentItem.nombre, zoomState.currentItem.foto, zoomState.currentItem.estado, false);
+  }
+
+  // ================= CUADRO BUSCADOR INTELIGENTE DE PUESTO Y NÚMEROS =================
+  function buildStatusBadgeHTML(estado) {
+    if (estado === 'pendiente') return `<span class="slb-res-badge pen">Pendiente</span>`;
+    if (estado === 'libre') return `<span class="slb-res-badge free">Disponible</span>`;
+    return `<span class="slb-res-badge"><i class="fa-solid fa-circle-check"></i> Puesto confirmado · Juega hoy</span>`;
+  }
+
+  function lookupSpot(scope) {
+    const inp = document.getElementById(`spotLookupInput-${scope}`);
+    const clearBtn = document.getElementById(`spotLookupClear-${scope}`);
+    const idleBox = document.getElementById(`spotLookupIdle-${scope}`);
+    const resBox = document.getElementById(`spotLookupResult-${scope}`);
+    if (!inp || !resBox) return;
+
+    const raw = String(inp.value || '').replace(/[^0-9]/g, '').slice(0, 2);
+    if (inp.value !== raw && inp.value.trim() !== '') inp.value = raw;
+
+    if (clearBtn) clearBtn.classList.toggle('visible', raw.length > 0);
+
+    if (!raw) {
+      resBox.classList.remove('visible');
+      resBox.innerHTML = '';
+      if (idleBox) idleBox.style.display = 'flex';
+      return;
+    }
+
+    if (idleBox) idleBox.style.display = 'none';
+
+    const num = parseInt(raw, 10);
+    const cipher2 = raw.padStart(2, '0');
+    const slots = parsedSorteoSlots[currentSorteoType] || [];
+
+    // Construir lista completa de los 30 puestos
+    const all30 = [];
+    for (let i = 1; i <= 30; i++) {
+      const existing = slots.find(x => x.id === i);
+      all30.push(existing || { id: i, numeros: [], estado: 'libre' });
+    }
+
+    const isExplicitZeroZero = (raw === '00' || num === 0);
+    const spotMatch = (!isExplicitZeroZero && num >= 1 && num <= 30) ? all30.find(s => s.id === num) : null;
+    const cipherOwner = all30.find(s => s.numeros.includes(cipher2));
+
+    // Si escribe un número mayor a 30 o "00", busca directamente a qué puesto pertenece esa cifra de 2 dígitos
+    if (!spotMatch) {
+      if (cipherOwner) {
+        const padOwner = String(cipherOwner.id).padStart(2, '0');
+        const pills = cipherOwner.numeros.map(n =>
+          `<span class="lookup-num-pill ${n === cipher2 ? 'matched' : ''}">${esc(n)}</span>`
+        ).join('');
+        resBox.innerHTML = `
+          <div class="slb-res-top">
+            <span class="slb-res-spot">La cifra #${esc(cipher2)} está en el Puesto #${padOwner}</span>
+            ${buildStatusBadgeHTML(cipherOwner.estado)}
+          </div>
+          <div class="slb-nums-row">
+            <span class="slb-nums-lbl">Números del puesto:</span>
+            ${pills}
+          </div>`;
+      } else {
+        resBox.innerHTML = `
+          <div style="font-size:13px; font-weight:700; color:var(--muted);">
+            La cifra <b style="color:var(--ink);">${esc(cipher2)}</b> no aparece asignada (recuerda que los puestos van del 1 al 30).
+          </div>`;
+      }
+      resBox.classList.add('visible');
+      return;
+    }
+
+    // Coincidencia directa por Puesto (1 al 30)
+    const padSpot = String(spotMatch.id).padStart(2, '0');
+    const pillsHtml = spotMatch.numeros.length
+      ? spotMatch.numeros.map(n => `<span class="lookup-num-pill">${esc(n)}</span>`).join('')
+      : `<span style="font-size:12.5px; color:var(--muted); font-weight:600;">Números por asignar</span>`;
+
+    // Si además esa cifra de 2 dígitos pertenece a otro puesto distinto, lo informa abajo
+    let extraCipherNote = '';
+    if (cipherOwner && cipherOwner.id !== spotMatch.id) {
+      const padCipherOwner = String(cipherOwner.id).padStart(2, '0');
+      extraCipherNote = `
+        <div class="slb-secondary-note">
+          ¿Buscabas la cifra <b>${esc(cipher2)}</b>? Esa cifra pertenece al <b>Puesto #${padCipherOwner}</b> (${esc(cipherOwner.numeros.join(' · '))}).
+        </div>`;
+    }
+
+    let freeSpotAction = '';
+    if (spotMatch.estado === 'libre') {
+      const waNums = spotMatch.numeros.length ? spotMatch.numeros.join(' - ') : 'Por asignar';
+      const waMsg = `Hola John, quiero apartar este puesto:\n- Puesto: #${padSpot}\n- Números: ${waNums}`;
+      freeSpotAction = `
+        <div style="margin-top:10px;">
+          <button type="button" class="btn-dark" style="height:36px; font-size:12px;" data-wa="${esc(waMsg)}" onclick="openWhatsApp(this.getAttribute('data-wa'))">
+            <i class="fa-brands fa-whatsapp" style="color:#4ADE80;"></i> Apartar Puesto #${padSpot}
+          </button>
+        </div>`;
+    }
+
+    resBox.innerHTML = `
+      <div class="slb-res-top">
+        <span class="slb-res-spot">Puesto #${padSpot}</span>
+        ${buildStatusBadgeHTML(spotMatch.estado)}
+      </div>
+      <div class="slb-nums-row">
+        <span class="slb-nums-lbl">Tus números:</span>
+        ${pillsHtml}
+      </div>
+      ${freeSpotAction}
+      ${extraCipherNote}`;
+    resBox.classList.add('visible');
+  }
+
+  function clearSpotLookup(scope) {
+    const inp = document.getElementById(`spotLookupInput-${scope}`);
+    if (inp) {
+      inp.value = '';
+      inp.focus();
+    }
+    lookupSpot(scope);
+  }
+
+  // ================= MOTOR DE DINÁMICA (SIN TABLERO, SOLO BUSCADOR) =================
+  function switchSorteoType(tipo) {
+    currentSorteoType = tipo;
+    document.querySelectorAll('[data-raffle-sw]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-raffle-sw') === tipo);
+    });
+    mountActiveRaffleBoards();
+  }
+
+  function mountActiveRaffleBoards() {
+    const csv = rawSorteoCSVs[currentSorteoType];
+    const homeMount = document.getElementById('home-dinamica-mount');
+    const pageMount = document.getElementById('page-dinamica-mount');
+    if (homeMount) homeMount.innerHTML = buildSorteoFinderHTML(csv, currentSorteoType, 'home');
+    if (pageMount) pageMount.innerHTML = buildSorteoFinderHTML(csv, currentSorteoType, 'page');
+  }
+
+  function buildSorteoFinderHTML(csv, tipo, scope = 'home') {
+    if (!csv) return '<div class="empty-state">Cargando dinámica en vivo...</div>';
+    const rows = parseCSV(csv).slice(1);
+    if (!rows.length) return '<div class="empty-state">Organizando la próxima dinámica...</div>';
+
+    const rawTitle = rows[0]?.[3] ? rows[0][3].trim() : '';
+    const title = rawTitle || (tipo === 'joyas' ? 'Dinámica Oro Laminado 18k' : 'Dinámica Perfumería Original');
+    const desc = rows[0]?.[4] ? rows[0][4].trim() : '';
+    const price = rows[0]?.[6] ? rows[0][6].trim() : '';
+
+    let rawFoto = '';
+    for (let r = 1; r < Math.min(rows.length, 10); r++) {
+      const cellD = (rows[r] && rows[r][3]) ? rows[r][3].trim() : '';
+      if (cellD && (cellD.startsWith('http') || cellD.includes('drive.google.com') || cellD.includes('docs.google.com'))) {
+        rawFoto = cellD;
+        break;
+      }
+    }
+
+    const fallbackCover = tipo === 'joyas'
+      ? (document.getElementById('portalOroCover')?.src || DEF_GOLD_IMG)
+      : (document.getElementById('portalPerfumeCover')?.src || DEF_IMG);
+
+    const finalPhoto = rawFoto ? formatImageLink(rawFoto, 800) : fallbackCover;
+    const finalPhotoHD = rawFoto ? formatImageLink(rawFoto, 1600) : fallbackCover;
+    const prizeWaMsg = `Hola John, tengo una consulta sobre el sorteo de hoy (${title}).`;
+
+    const pData = rows.map(cols => {
+      const numId = parseInt(String(cols?.[0] || '').replace(/[^0-9]/g, ''), 10);
+      if (isNaN(numId) || numId <= 0 || numId > 30) return null;
+      const arr = String(cols[1] || '').replace(/[-;\s]+/g, ',').split(',').map(n => {
+        const v = n.replace(/[^0-9]/g, ''); return v.length === 1 ? '0' + v : v;
+      }).filter(Boolean);
+      const st = String(cols[2] || '').toUpperCase();
+      let estado = 'libre';
+      if (st.includes('PEN')) estado = 'pendiente';
+      else if (st.includes('OCU') || st.includes('VEN') || st.includes('PAG') || st.includes('X')) estado = 'ocupado';
+      return { id: numId, numeros: arr, estado };
+    }).filter(Boolean);
+
+    parsedSorteoSlots[tipo] = pData;
+
+    if (!pData.length && !rawTitle) {
+      return '<div class="empty-state">Organizando la próxima dinámica...</div>';
+    }
+
+    const total = 30;
+    let ocu = 0;
+    for (let i = 1; i <= total; i++) {
+      const p = pData.find(x => x.id === i);
+      if (p && p.estado === 'ocupado') ocu++;
+    }
+
+    const pct = Math.round((ocu / total) * 100);
+    const isSoldOut = (total - ocu) === 0;
+    const headLeftTxt = isSoldOut
+      ? `<span style="color:var(--green-ok);"><i class="fa-solid fa-circle-check"></i> ¡30 de 30 puestos vendidos!</span>`
+      : `<span>Quedan <b style="color:var(--accent);">${total - ocu}</b> de 30 puestos libres</span>`;
+
+    return `
+      <div class="raffle-split">
+        <div class="prize-crystal-box">
+          <div class="prize-header-layout">
+            <div class="prize-img-wrap"
+                 data-img="${esc(finalPhoto)}"
+                 data-img-hd="${esc(finalPhotoHD)}"
+                 data-title="${esc(title)}"
+                 data-estado="Juega hoy Miércoles 30 · Lotería de Manizales"
+                 data-wa="${esc(prizeWaMsg)}"
+                 data-no-cart="1"
+                 onclick="openZoomModal(this)">
+              <span class="zoom-icon-pill"><i class="fa-solid fa-expand"></i></span>
+              <img src="${esc(finalPhoto)}" onerror="this.src='${DEF_IMG}'" decoding="async" alt="${esc(title)}">
+            </div>
+            <div style="min-width:0; flex:1;">
+              <span class="prize-tag"><i class="fa-solid fa-star"></i> Premio Oficial</span>
+              <h2 class="prize-name">${esc(title)}</h2>
+              ${price ? `<div class="prize-price-tag">${esc(price)} <small>/ puesto</small></div>` : ''}
+            </div>
+          </div>
+
+          ${desc ? `<p style="font-size:12.5px; color:var(--muted); line-height:1.45;">${esc(desc)}</p>` : ''}
+
+          <div class="prize-rules-list">
+            <div><i class="fa-solid fa-calendar-check"></i><span><b>Juega hoy Miércoles 30</b> · Lotería de Manizales</span></div>
+            <div><i class="fa-solid fa-bullseye"></i><span>Ganador con las <b>últimas 2 cifras</b></span></div>
+            <div><i class="fa-solid fa-users"></i><span>Sorteo exclusivo de <b>30 puestos</b></span></div>
+          </div>
+        </div>
+
+        <div class="finder-crystal-box">
+          <div>
+            <div class="board-head-row">
+              ${headLeftTxt}
+              <span style="color:var(--muted); font-weight:600;">${pct}% completado</span>
+            </div>
+            <div class="thin-progress"><div class="thin-progress-fill ${isSoldOut ? 'soldout-bar' : ''}" style="width:${pct}%;"></div></div>
+          </div>
+
+          <div class="finder-main">
+            <div>
+              <span class="finder-kicker"><i class="fa-solid fa-ticket"></i> Buscador oficial</span>
+              <h3 class="finder-title">Recuerda tu puesto y números aquí</h3>
+              <p class="finder-sub">Escribe el número de puesto que compraste (del 1 al 30) o cualquier cifra (00 al 99) para ver tus números asignados.</p>
+            </div>
+
+            <div class="slb-controls">
+              <div class="slb-input-wrap">
+                <i class="fa-solid fa-magnifying-glass slb-search-ic"></i>
+                <input type="text"
+                       inputmode="numeric"
+                       maxlength="2"
+                       id="spotLookupInput-${scope}"
+                       placeholder="Escribe tu puesto (1 al 30) o número..."
+                       oninput="lookupSpot('${scope}')"
+                       onkeydown="if(event.key==='Enter'){event.preventDefault();lookupSpot('${scope}');}">
+                <button type="button" class="clear-btn" id="spotLookupClear-${scope}" onclick="clearSpotLookup('${scope}')"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+              <button type="button" class="slb-btn" onclick="lookupSpot('${scope}')">Ver mis números</button>
+            </div>
+
+            <div class="slb-idle" id="spotLookupIdle-${scope}">
+              <i class="fa-solid fa-shield-heart"></i>
+              <span>Ingresa tu puesto arriba y aquí aparecerán al instante tus cifras oficiales para el sorteo de hoy.</span>
+            </div>
+
+            <div class="slb-result" id="spotLookupResult-${scope}"></div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function checkHasActiveRows(csv) {
+    if (!csv) return false;
+    const rows = parseCSV(csv).slice(1);
+    if (!rows.length) return false;
+    const hasTitle = Boolean(rows[0]?.[3]?.trim());
+    const hasSlots = rows.some(c => !isNaN(parseInt(String(c?.[0] || '').replace(/[^0-9]/g, ''), 10)));
+    return hasTitle || hasSlots;
+  }
+
+  function cargarConCache(key, url, cb) {
+    let cached = null;
+    try {
+      cached = localStorage.getItem(key);
+      if (cached) cb(cached);
+    } catch (e) {}
+
+    fetch(url + '&t=' + Date.now(), { cache: 'no-store' })
+      .then(r => r.text())
+      .then(csv => {
+        if (!csv || csv.length < 10) return;
+        if (csv !== cached) {
+          try { localStorage.setItem(key, csv); } catch (e) {}
+          cb(csv);
+        }
+      })
+      .catch(() => {});
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    startLivePeopleTicker();
+    saveCart();
+    mountActiveRaffleBoards();
+
+    ['grid-perfumes-inmediata', 'grid-joyas-catalogo'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = Array.from({ length: 8 }).map(() => '<div class="skel-box"></div>').join('');
+    });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          if (entry.target.id === 'sentinel-perfumes-inmediata') appendNextChunk('perfumes-inmediata');
+          if (entry.target.id === 'sentinel-joyas-catalogo') appendNextChunk('joyas-catalogo');
+        });
+      }, { rootMargin: '450px' });
+
+      const s1 = document.getElementById('sentinel-perfumes-inmediata');
+      const s2 = document.getElementById('sentinel-joyas-catalogo');
+      if (s1) io.observe(s1);
+      if (s2) io.observe(s2);
+    }
+
+    const stage = document.getElementById('zoomStage');
+    stage.addEventListener('dblclick', () => { zoomState.scale = zoomState.scale > 1.2 ? 1 : 2.6; applyZoomTransform(); });
+    stage.addEventListener('mousedown', e => {
+      if (zoomState.scale <= 1) return;
+      zoomState.isDragging = true; zoomState.startX = e.clientX - zoomState.panX; zoomState.startY = e.clientY - zoomState.panY;
+      stage.classList.add('dragging');
+    });
+    window.addEventListener('mousemove', e => {
+      if (!zoomState.isDragging) return;
+      zoomState.panX = e.clientX - zoomState.startX; zoomState.panY = e.clientY - zoomState.startY; applyZoomTransform();
+    });
+    window.addEventListener('mouseup', () => { zoomState.isDragging = false; stage.classList.remove('dragging'); });
+    stage.addEventListener('touchstart', e => {
+      if (e.touches.length === 2) {
+        zoomState.isDragging = false;
+        zoomState.pinchStartDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        zoomState.pinchStartScale = zoomState.scale;
+      } else if (e.touches.length === 1 && zoomState.scale > 1) {
+        zoomState.isDragging = true; zoomState.startX = e.touches[0].clientX - zoomState.panX; zoomState.startY = e.touches[0].clientY - zoomState.panY;
+      }
+    }, { passive: true });
+    stage.addEventListener('touchmove', e => {
+      if (e.touches.length === 2 && zoomState.pinchStartDist > 0) {
+        e.preventDefault();
+        const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        zoomState.scale = Math.max(1, Math.min(3.5, zoomState.pinchStartScale * (d / zoomState.pinchStartDist)));
+        applyZoomTransform();
+      } else if (e.touches.length === 1 && zoomState.isDragging) {
+        e.preventDefault();
+        zoomState.panX = e.touches[0].clientX - zoomState.startX; zoomState.panY = e.touches[0].clientY - zoomState.startY; applyZoomTransform();
+      }
+    }, { passive: false });
+    stage.addEventListener('touchend', () => { zoomState.isDragging = false; zoomState.pinchStartDist = 0; });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeZoomModal(); toggleCartDrawer(false); }
+    });
+
+    cargarConCache('cache_perfumes_sorteos', URL_PERFUMES_SORTEOS, csv => {
+      rawSorteoCSVs.perfumes = csv;
+      sorteoActiveCheck.perfumes = checkHasActiveRows(csv);
+      if (currentSorteoType === 'perfumes') mountActiveRaffleBoards();
+    });
+
+    cargarConCache('cache_joyas_sorteos', URL_JOYAS_SORTEOS, csv => {
+      rawSorteoCSVs.joyas = csv;
+      sorteoActiveCheck.joyas = checkHasActiveRows(csv);
+      if (!autoSelectedInitialRaffle && !sorteoActiveCheck.perfumes && sorteoActiveCheck.joyas) {
+        autoSelectedInitialRaffle = true;
+        switchSorteoType('joyas');
+      } else if (currentSorteoType === 'joyas') {
+        mountActiveRaffleBoards();
+      }
+    });
+
+    cargarConCache('cache_perfumes_inm', URL_PERFUMES_INM, csv => {
+      const rows = parseCSV(csv);
+      setupBgMusicFromCSV(rows);
+      const list = rows.slice(1).map(c => {
+        const nombre = String(c?.[0] || '').replace(/"/g, '').trim();
+        if (!nombre) return null;
+        const estado = String(c?.[1] || '').replace(/"/g, '').trim();
+        return {
+          nombre,
+          norm: normalizeText(nombre),
+          estado,
+          isAgotado: estado.toLowerCase().includes('agotad'),
+          titleInfo: { title: nombre, subtitle: '' },
+          foto: formatImageLink(c?.[2], 500),
+          fotoHD: formatImageLink(c?.[2], 1600),
+          _t: 'perfumes'
+        };
+      }).filter(Boolean);
+
+      globalData['perfumes-inmediata'] = shuffleItems(list);
+      const avail = globalData['perfumes-inmediata'].find(p => !p.isAgotado);
+      if (avail) {
+        document.getElementById('portalPerfumeCover').src = formatImageLink(avail.fotoHD, 900);
+        if (currentSorteoType === 'perfumes') mountActiveRaffleBoards();
+      }
+      filtrarCatalogo('perfumes-inmediata');
+    });
+
+    cargarConCache('cache_joyas_cat', URL_JOYAS_CAT, csv => {
+      const list = parseCSV(csv).slice(1).map(c => {
+        const nombre = String(c?.[0] || '').replace(/"/g, '').trim();
+        if (!nombre) return null;
+        const norm = normalizeText(nombre).trim();
+        if (isComboPublished(norm)) return null;
+        const estado = String(c?.[1] || '').replace(/"/g, '').trim();
+        return {
+          nombre,
+          norm,
+          estado,
+          isAgotado: estado.toLowerCase().includes('agotad'),
+          titleInfo: splitJoyaTitle(nombre),
+          foto: formatImageLink(c?.[2], 500),
+          fotoHD: formatImageLink(c?.[2], 1600),
+          _t: 'joyas'
+        };
+      }).filter(Boolean);
+
+      globalData['joyas-catalogo'] = shuffleItems(list);
+      const avail = globalData['joyas-catalogo'].find(p => !p.isAgotado);
+      if (avail) {
+        document.getElementById('portalOroCover').src = formatImageLink(avail.fotoHD, 900);
+        if (currentSorteoType === 'joyas') mountActiveRaffleBoards();
+      }
+      updateJoyaFilterCounts(globalData['joyas-catalogo']);
+      filtrarCatalogo('joyas-catalogo');
+    });
+  });
+</script>
+</body>
+</html>
