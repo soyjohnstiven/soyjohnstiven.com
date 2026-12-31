@@ -52,7 +52,6 @@
   }
   body.modal-open { overflow: hidden; }
 
-  /* Header adaptable */
   .site-header {
     position: sticky; top: 0; z-index: 900;
     background: rgba(255, 255, 255, 0.92);
@@ -125,10 +124,19 @@
 
   .stage-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
   .live-tag {
-    display: inline-flex; align-items: center; gap: 6px; background: #FFF; border: 1px solid var(--line);
-    padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: var(--muted);
+    display: inline-flex; align-items: center; gap: 7px; background: #FFF; border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; color: var(--ink);
+    letter-spacing: 0.02em; text-transform: uppercase;
   }
-  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #22C55E;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+    animation: pulseLive 1.8s infinite;
+  }
+  @keyframes pulseLive {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.7; }
+  }
 
   .seg-row { display: inline-flex; background: var(--surface-2); padding: 3px; border-radius: 999px; gap: 2px; }
   .seg-btn {
@@ -206,11 +214,27 @@
   }
   .num-pill.hit { background: var(--accent); }
 
-  .cat-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-  @media (max-width: 680px) { .cat-cards { grid-template-columns: 1fr; } }
+  /* 2 tarjetas visuales en el inicio */
+  .cat-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  @media (max-width: 680px) { .cat-cards { grid-template-columns: 1fr; gap: 12px; } }
   .cat-card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer;
+    position: relative; height: 220px; border-radius: 22px; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--line); cursor: pointer;
+  }
+  @media (max-width: 680px) { .cat-card { height: 185px; border-radius: 18px; } }
+  .cat-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+  .cat-card:hover img { transform: scale(1.04); }
+  .cat-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(20,20,22,0.08) 25%, rgba(20,20,22,0.78) 100%);
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 16px 18px;
+    color: #FFF;
+  }
+  .cat-overlay small { color: #FFB38A; font-weight: 800; font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; display: block; }
+  .cat-overlay h3 { font-size: 19px; font-weight: 800; line-height: 1.15; }
+  .cat-go {
+    width: 36px; height: 36px; border-radius: 50%; background: #FFF; color: var(--ink);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px;
   }
 
   .toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
@@ -239,7 +263,6 @@
   .card-actions .btn-primary { flex: 1; min-height: 38px; border-radius: 11px; font-size: 12px; padding: 0 10px; }
   .card-actions .btn-secondary { width: 38px; min-height: 38px; padding: 0; border-radius: 11px; }
 
-  /* Botón flotante de carrito solo en móvil cuando hay items */
   .float-cart {
     display: none;
     position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 880;
@@ -317,7 +340,7 @@
   <section id="view-home" class="view active">
     <div class="stage-card">
       <div class="stage-top">
-        <span class="live-tag"><span class="live-dot"></span> Medellín · Sorteo Oficial</span>
+        <span class="live-tag"><span class="live-dot"></span> <span id="connectedCount">204</span> PERSONAS CONECTADAS</span>
         <div class="seg-row">
           <button type="button" class="seg-btn active" data-tipo="perfumes" onclick="setTipoSorteo('perfumes')">Perfumería</button>
           <button type="button" class="seg-btn" data-tipo="joyas" onclick="setTipoSorteo('joyas')">Oro 18k</button>
@@ -344,12 +367,24 @@
 
     <div class="cat-cards">
       <div class="cat-card" onclick="switchView('joyeria')">
-        <div><small style="color:var(--accent); font-weight:800;">5 AÑOS DE GARANTÍA</small><h3 style="font-size:18px; font-weight:800;">Oro Laminado 18k</h3></div>
-        <i class="fa-solid fa-arrow-right"></i>
+        <img id="homeCoverOro" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=80" alt="Catálogo Oro Laminado 18k">
+        <div class="cat-overlay">
+          <div>
+            <small>5 años de garantía</small>
+            <h3>Oro Laminado 18k</h3>
+          </div>
+          <span class="cat-go"><i class="fa-solid fa-arrow-right"></i></span>
+        </div>
       </div>
       <div class="cat-card" onclick="switchView('perfumes')">
-        <div><small style="color:var(--accent); font-weight:800;">100 % ORIGINAL</small><h3 style="font-size:18px; font-weight:800;">Perfumería</h3></div>
-        <i class="fa-solid fa-arrow-right"></i>
+        <img id="homeCoverPerfumes" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=80" alt="Catálogo Perfumería Original">
+        <div class="cat-overlay">
+          <div>
+            <small>100 % Original</small>
+            <h3>Perfumería</h3>
+          </div>
+          <span class="cat-go"><i class="fa-solid fa-arrow-right"></i></span>
+        </div>
       </div>
     </div>
   </section>
@@ -391,7 +426,7 @@
 
   <section id="view-info" class="view">
     <h1 style="font-size:24px; font-weight:800; margin-bottom:14px;">Garantía y Envíos</h1>
-    <div class="cat-cards">
+    <div class="cat-cards" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); height:auto;">
       <div class="panel"><b>Oro Laminado 18k:</b> 5 años de garantía por defectos de fábrica o cambio de color anormal.</div>
       <div class="panel"><b>Envíos y Domicilios:</b> Domicilios en Medellín hasta las 10:00 p. m.; envíos nacionales por Interrapidísimo.</div>
     </div>
@@ -461,6 +496,18 @@
     const el = document.getElementById('toast');
     el.textContent = msg; el.classList.add('show');
     clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function startConnectedTicker() {
+    const el = document.getElementById('connectedCount');
+    if (!el) return;
+    let current = 204;
+    el.textContent = current;
+    setInterval(() => {
+      const delta = Math.floor(Math.random() * 9) - 4; // -4 a +4
+      current = Math.max(188, Math.min(229, current + (delta === 0 ? 1 : delta)));
+      el.textContent = current;
+    }, 3800);
   }
 
   function switchView(v) {
@@ -686,6 +733,8 @@
       ]);
       state.perfumes = parseCSV(pCsv).slice(1).map(c => ({ nombre:(c[0]||'').trim(), estado:(c[1]||'').trim(), foto:imgUrl(c[2],500,DEF_IMG) })).filter(x => x.nombre);
       state.joyas = parseCSV(jCsv).slice(1).map(c => ({ nombre:(c[0]||'').trim(), estado:(c[1]||'').trim(), foto:imgUrl(c[2],500,DEF_GOLD) })).filter(x => x.nombre);
+      if (state.joyas[0]?.foto) document.getElementById('homeCoverOro').src = state.joyas[0].foto;
+      if (state.perfumes[0]?.foto) document.getElementById('homeCoverPerfumes').src = state.perfumes[0].foto;
       state.csvSorteo.perfumes = spCsv;
       state.csvSorteo.joyas = sjCsv;
       renderPerfumes(); renderJoyas(); mountSorteos();
@@ -694,7 +743,7 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => { syncCartUI(); mountSorteos(); loadAll(); });
+  document.addEventListener('DOMContentLoaded', () => { startConnectedTicker(); syncCartUI(); mountSorteos(); loadAll(); });
 </script>
 </body>
 </html>
