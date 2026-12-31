@@ -5,7 +5,7 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
-<title>John Stiven · Oro Laminado 18k, Perfumería & Dinámicas</title>
+<title>John Stiven · Ganador #16, Oro Laminado 18k & Perfumería</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,14 +14,15 @@
 <link rel="preconnect" href="https://drive.google.com" crossorigin>
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 
-<meta property="og:title" content="John Stiven · Oro Laminado 18k & Perfumería Original">
-<meta property="og:description" content="Consulta tu puesto del sorteo y explora Oro Laminado 18k (5 años de garantía) y Perfumería 100 % Original.">
+<meta property="og:title" content="John Stiven · Resultado Oficial #16 · Oro 18k & Perfumería">
+<meta property="og:description" content="Resultado oficial Lotería de Manizales: Ganó el #16 (últimas 2 cifras). Consulta tu puesto y explora Oro Laminado 18k y Perfumería Original.">
 <meta property="og:url" content="https://soyjohnstiven.com">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://drive.google.com/thumbnail?id=1JAuP5o53yBZ0sZBnDoKY7E1pIA0Xw7mZ&sz=w800">
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 
 <style>
   :root {
@@ -36,6 +37,7 @@
     --accent-soft: rgba(242, 95, 12, 0.10);
     --accent-border: rgba(242, 95, 12, 0.28);
     --green-ok: #16A34A;
+    --green-soft: rgba(22, 163, 74, 0.11);
     --max-w: 1120px;
   }
 
@@ -52,6 +54,7 @@
   }
   body.modal-open { overflow: hidden; }
 
+  /* ================= HEADER ================= */
   .site-header {
     position: sticky; top: 0; z-index: 900;
     background: rgba(255, 255, 255, 0.92);
@@ -116,6 +119,7 @@
   .view { display: none; }
   .view.active { display: block; }
 
+  /* ================= ESCENARIO SORTEO & GANADOR #16 ================= */
   .stage-card {
     background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
     padding: 14px; margin-bottom: 18px;
@@ -145,20 +149,73 @@
   }
   .seg-btn.active { background: #FFF; color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
 
-  .banner-draw {
-    background: #FFF; border: 1.5px solid var(--accent-border); border-radius: 18px;
-    padding: 14px; margin-bottom: 14px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  /* Banner Ganador Visible de Entrada (Ideal para Pantallazo) */
+  .winner-showcase {
+    background: #FFFFFF;
+    border: 2px solid var(--accent-border);
+    box-shadow: 0 12px 30px -12px rgba(242, 95, 12, 0.22);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
   }
-  .banner-draw small { font-size: 10.5px; font-weight: 800; color: var(--green-ok); text-transform: uppercase; display: block; margin-bottom: 2px; }
-  .banner-draw strong { font-size: 15.5px; font-weight: 800; line-height: 1.25; display: block; }
-  @media (min-width: 769px) { .banner-draw strong { font-size: 18px; } }
-  .chip-dark {
-    background: var(--ink); color: #FFF; padding: 8px 13px; border-radius: 12px;
-    font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px;
+  .ws-info { flex: 1; min-width: 210px; }
+  .ws-kicker {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--green-soft); color: var(--green-ok);
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+    margin-bottom: 6px;
   }
-  .chip-dark i { color: var(--accent); }
-  @media (max-width: 600px) { .chip-dark { width: 100%; justify-content: center; } }
+  .ws-title {
+    font-size: 18px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; color: var(--ink);
+  }
+  .ws-sub {
+    font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 4px;
+  }
+  .ws-sub b { color: var(--ink); font-weight: 800; }
+
+  .ws-ball-card {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .ws-ball-lbl {
+    font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.72); line-height: 1.2;
+  }
+  .ws-ball-lbl span { display: block; color: #FFB38A; font-size: 11px; }
+  .ws-ball-num {
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    min-width: 58px;
+    height: 52px;
+    padding: 0 12px;
+    border-radius: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(242, 95, 12, 0.4);
+  }
+
+  @media (max-width: 640px) {
+    .winner-showcase { padding: 14px; gap: 12px; }
+    .ws-title { font-size: 16px; }
+    .ws-ball-card { width: 100%; justify-content: space-between; padding: 10px 15px; }
+    .ws-ball-num { font-size: 26px; height: 48px; min-width: 54px; }
+  }
 
   .split-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px; }
   @media (max-width: 860px) { .split-grid { grid-template-columns: 1fr; gap: 12px; } }
@@ -174,7 +231,7 @@
   .prize-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   @media (max-width: 860px) {
     .prize-row-mobile { flex-direction: row; align-items: center; gap: 12px; }
-    .prize-img { width: 86px; height: 86px; border-radius: 12px; }
+    .prize-img { width: 88px; height: 88px; border-radius: 12px; }
   }
 
   .lookup-row { display: flex; gap: 8px; margin-top: 12px; }
@@ -188,7 +245,12 @@
     border: none; background: transparent; width: 100%; min-width: 0;
     font-family: inherit; font-size: 16px; font-weight: 700; color: var(--ink); outline: none;
   }
-  .helper-italic { font-size: 12px; font-style: italic; color: var(--muted); margin-top: 7px; }
+  .clear-x {
+    border: none; background: rgba(0,0,0,0.08); color: var(--ink);
+    width: 22px; height: 22px; border-radius: 50%; font-size: 11px;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+  }
+  .helper-italic { font-size: 12px; font-style: italic; color: var(--muted); margin-top: 6px; }
 
   .btn-primary {
     min-height: 44px; padding: 0 18px; border-radius: 12px; border: none;
@@ -202,20 +264,46 @@
     display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer;
     white-space: nowrap;
   }
+  .btn-accent {
+    min-height: 42px; padding: 0 16px; border-radius: 999px; border: none;
+    background: var(--accent); color: #FFF; font-family: inherit; font-size: 12.5px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer;
+    white-space: nowrap;
+  }
 
   .result-box {
     display: none; margin-top: 12px; background: var(--surface);
     border: 1.5px solid var(--accent-border); border-radius: 15px; padding: 13px;
   }
   .result-box.visible { display: block; }
-  .num-pill {
-    background: var(--ink); color: #FFF; padding: 6px 12px; border-radius: 10px;
-    font-size: 15px; font-weight: 800; display: inline-block; margin: 6px 6px 0 0;
+  .win-pill-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--accent); color: #FFF; font-size: 10.5px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px; text-transform: uppercase; margin-left: 6px;
   }
-  .num-pill.hit { background: var(--accent); }
+  .num-pill {
+    background: var(--ink); color: #FFF; padding: 6px 13px; border-radius: 10px;
+    font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px;
+    margin: 7px 6px 0 0;
+  }
+  .num-pill.hit {
+    background: var(--accent);
+    box-shadow: 0 4px 12px rgba(242, 95, 12, 0.32);
+  }
 
-  /* 2 tarjetas visuales en el inicio */
-  .cat-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .next-sorteo-bar {
+    margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  @media (max-width: 560px) {
+    .next-sorteo-bar .btn-accent { width: 100%; }
+  }
+
+  /* ================= 2 TARJETAS EN EL INICIO ================= */
+  .section-subhead {
+    font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 12px;
+  }
+  .cat-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   @media (max-width: 680px) { .cat-cards { grid-template-columns: 1fr; gap: 12px; } }
   .cat-card {
     position: relative; height: 220px; border-radius: 22px; overflow: hidden;
@@ -226,17 +314,18 @@
   .cat-card:hover img { transform: scale(1.04); }
   .cat-overlay {
     position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(20,20,22,0.08) 25%, rgba(20,20,22,0.78) 100%);
+    background: linear-gradient(180deg, rgba(20,20,22,0.08) 25%, rgba(20,20,22,0.80) 100%);
     display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 16px 18px;
     color: #FFF;
   }
-  .cat-overlay small { color: #FFB38A; font-weight: 800; font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; display: block; }
+  .cat-overlay small { color: #FFB38A; font-weight: 800; font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; display: block; margin-bottom: 2px; }
   .cat-overlay h3 { font-size: 19px; font-weight: 800; line-height: 1.15; }
   .cat-go {
     width: 36px; height: 36px; border-radius: 50%; background: #FFF; color: var(--ink);
     display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px;
   }
 
+  /* ================= CATÁLOGOS ================= */
   .toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
   .filter-pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; margin-bottom: 12px; }
   .filter-pills::-webkit-scrollbar { display: none; }
@@ -337,6 +426,7 @@
 </header>
 
 <main class="container">
+  <!-- ================= INICIO ================= -->
   <section id="view-home" class="view active">
     <div class="stage-card">
       <div class="stage-top">
@@ -347,24 +437,31 @@
         </div>
       </div>
 
-      <div class="banner-draw">
-        <div>
-          <small><i class="fa-solid fa-circle-check"></i> Sorteo Vendido · 30 Puestos</small>
-          <strong>JUEGA HOY MIÉRCOLES 30 POR LA LOTERÍA DE MANIZALES</strong>
+      <!-- RESULTADO OFICIAL #16 VISIBLE DE INMEDIATO -->
+      <div class="winner-showcase">
+        <div class="ws-info">
+          <span class="ws-kicker"><i class="fa-solid fa-trophy"></i> Resultado Oficial · Miércoles 30</span>
+          <div class="ws-title">LOTERÍA DE MANIZALES · ÚLTIMAS 2 CIFRAS</div>
+          <div class="ws-sub" id="winnerSpotHeadline-home">¡Felicitaciones al ganador con el número <b>16</b>!</div>
         </div>
-        <div class="chip-dark"><i class="fa-solid fa-bullseye"></i> ÚLTIMAS 2 CIFRAS</div>
+        <div class="ws-ball-card">
+          <div class="ws-ball-lbl">NÚMERO<span>GANADOR</span></div>
+          <div class="ws-ball-num">16</div>
+        </div>
       </div>
 
       <div id="home-sorteo-mount"></div>
 
-      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span style="font-size:12.5px; color:var(--muted);"><b>¿Te quedaste sin puesto?</b> Aparta cupo para el próximo sorteo.</span>
-        <button type="button" class="btn-secondary" data-wa="Hola John, quiero apartar cupo para el próximo sorteo." onclick="openWA(this.dataset.wa)">
-          <i class="fa-brands fa-whatsapp" style="color:#16A34A;"></i> Nuevo sorteo
+      <div class="next-sorteo-bar">
+        <span style="font-size:13px; color:var(--muted);"><b>¡Nuevo sorteo muy pronto!</b> Aparta tu puesto desde ya por WhatsApp.</span>
+        <button type="button" class="btn-accent" data-wa="Hola John, vi que ganó el 16 en la Lotería de Manizales. ¡Quiero apartar puesto para el nuevo sorteo!" onclick="openWA(this.dataset.wa)">
+          <i class="fa-brands fa-whatsapp" style="font-size:15px;"></i> Apartar en el nuevo sorteo
         </button>
       </div>
     </div>
 
+    <!-- 2 TARJETAS DE CATÁLOGO EN EL INICIO -->
+    <h2 class="section-subhead">Explorar catálogos</h2>
     <div class="cat-cards">
       <div class="cat-card" onclick="switchView('joyeria')">
         <img id="homeCoverOro" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=80" alt="Catálogo Oro Laminado 18k">
@@ -389,6 +486,7 @@
     </div>
   </section>
 
+  <!-- ================= ORO LAMINADO 18K ================= -->
   <section id="view-joyeria" class="view">
     <div class="toolbar">
       <div><h1 style="font-size:24px; font-weight:800;">Oro Laminado 18k</h1><p style="font-size:13px; color:var(--muted);">5 años de garantía · Domicilios Medellín hasta 10:00 p. m.</p></div>
@@ -403,14 +501,16 @@
     <div class="product-grid" id="grid-joyas"></div>
   </section>
 
+  <!-- ================= PERFUMERÍA ================= -->
   <section id="view-perfumes" class="view">
     <div class="toolbar">
-      <div><h1 style="font-size:24px; font-weight:800;">Perfumería Original</h1><p style="font-size:13px; color:var(--muted);">Stock en Medellín y cotización por Interrapidísimo.</p></div>
+      <div><h1 style="font-size:24px; font-weight:800;">Perfumería Original</h1><p style="font-size:13px; color:var(--muted);">Stock en Medellín y cotización en bodega por Interrapidísimo.</p></div>
       <div class="input-wrap" style="max-width:300px; width:100%;"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="q-perfumes" placeholder="Buscar perfume..." oninput="renderPerfumes()"></div>
     </div>
     <div class="product-grid" id="grid-perfumes"></div>
   </section>
 
+  <!-- ================= DINÁMICAS ================= -->
   <section id="view-sorteos" class="view">
     <div class="stage-card">
       <div class="stage-top">
@@ -420,13 +520,27 @@
           <button type="button" class="seg-btn" data-tipo="joyas" onclick="setTipoSorteo('joyas')">Oro 18k</button>
         </div>
       </div>
+
+      <div class="winner-showcase">
+        <div class="ws-info">
+          <span class="ws-kicker"><i class="fa-solid fa-trophy"></i> Resultado Oficial · Miércoles 30</span>
+          <div class="ws-title">LOTERÍA DE MANIZALES · ÚLTIMAS 2 CIFRAS</div>
+          <div class="ws-sub" id="winnerSpotHeadline-page">¡Felicitaciones al ganador con el número <b>16</b>!</div>
+        </div>
+        <div class="ws-ball-card">
+          <div class="ws-ball-lbl">NÚMERO<span>GANADOR</span></div>
+          <div class="ws-ball-num">16</div>
+        </div>
+      </div>
+
       <div id="page-sorteo-mount"></div>
     </div>
   </section>
 
+  <!-- ================= GARANTÍA ================= -->
   <section id="view-info" class="view">
     <h1 style="font-size:24px; font-weight:800; margin-bottom:14px;">Garantía y Envíos</h1>
-    <div class="cat-cards" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); height:auto;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px;">
       <div class="panel"><b>Oro Laminado 18k:</b> 5 años de garantía por defectos de fábrica o cambio de color anormal.</div>
       <div class="panel"><b>Envíos y Domicilios:</b> Domicilios en Medellín hasta las 10:00 p. m.; envíos nacionales por Interrapidísimo.</div>
     </div>
@@ -471,10 +585,12 @@
 </footer>
 
 <script>
+  // Eliminar cualquier Service Worker viejo para que nunca bloquee actualizaciones
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
   }
 
+  const WINNING_NUMBER = '16';
   const PHONE = '573245706274';
   const DEF_IMG = 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80';
   const DEF_GOLD = 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80';
@@ -486,28 +602,40 @@
     sorteoJoyas: `${SHEET_BASE}?gid=1408527128&single=true&output=csv`
   };
 
-  let state = { tipoSorteo: 'perfumes', joyaCat: 'todos', perfumes: [], joyas: [], csvSorteo: { perfumes: '', joyas: '' }, cart: [] };
+  let state = {
+    tipoSorteo: 'perfumes',
+    joyaCat: 'todos',
+    perfumes: [],
+    joyas: [],
+    csvSorteo: { perfumes: '', joyas: '' },
+    cart: [],
+    userEditedLookup: { home: false, page: false }
+  };
   let musicOn = false;
 
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const openWA = msg => window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+
   function toast(msg) {
     const el = document.getElementById('toast');
-    el.textContent = msg; el.classList.add('show');
-    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2200);
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 2200);
   }
 
+  // 204 PERSONAS CONECTADAS variando siempre en vivo
   function startConnectedTicker() {
     const el = document.getElementById('connectedCount');
     if (!el) return;
     let current = 204;
     el.textContent = current;
     setInterval(() => {
-      const delta = Math.floor(Math.random() * 9) - 4; // -4 a +4
-      current = Math.max(188, Math.min(229, current + (delta === 0 ? 1 : delta)));
+      const delta = Math.floor(Math.random() * 9) - 4;
+      current = Math.max(189, Math.min(234, current + (delta === 0 ? 2 : delta)));
       el.textContent = current;
-    }, 3800);
+    }, 3500);
   }
 
   function switchView(v) {
@@ -518,6 +646,7 @@
 
   function setTipoSorteo(t) {
     state.tipoSorteo = t;
+    state.userEditedLookup = { home: false, page: false };
     document.querySelectorAll('[data-tipo]').forEach(b => b.classList.toggle('active', b.dataset.tipo === t));
     mountSorteos();
   }
@@ -569,14 +698,31 @@
     return { title, price, photo, slots };
   }
 
+  function updateWinnerHeadlines(slots) {
+    const winnerOwner = slots.find(s => s.nums.includes(WINNING_NUMBER));
+    const msg = winnerOwner
+      ? `¡Felicitaciones al <b>Puesto #${String(winnerOwner.id).padStart(2, '0')}</b>, ganador con el número <b>#${WINNING_NUMBER}</b>!`
+      : `¡Felicitaciones al ganador con el número oficial <b>#${WINNING_NUMBER}</b>!`;
+    const hHome = document.getElementById('winnerSpotHeadline-home');
+    const hPage = document.getElementById('winnerSpotHeadline-page');
+    if (hHome) hHome.innerHTML = msg;
+    if (hPage) hPage.innerHTML = msg;
+  }
+
   function buildSorteoHTML(scope) {
     const tipo = state.tipoSorteo;
     const csv = state.csvSorteo[tipo];
-    if (!csv) return '<div class="panel">Cargando sorteo...</div>';
+    if (!csv) {
+      return `
+        <div class="panel">
+          <b>Ganador Oficial: #${WINNING_NUMBER}</b> · Cargando puestos del sorteo...
+        </div>`;
+    }
     const { title, price, photo, slots } = parseSlots(csv);
+    updateWinnerHeadlines(slots);
+
     const fallback = tipo === 'joyas' ? DEF_GOLD : DEF_IMG;
     const finalPhoto = photo ? imgUrl(photo, 800, fallback) : fallback;
-    const occupied = slots.filter(s => s.estado === 'ocupado').length;
 
     return `
       <div class="split-grid">
@@ -586,22 +732,24 @@
               <img src="${esc(finalPhoto)}" onerror="this.src='${fallback}'" alt="${esc(title)}">
             </div>
             <div style="min-width:0;">
-              <small style="color:var(--accent); font-weight:800;">PREMIO OFICIAL</small>
+              <small style="color:var(--accent); font-weight:800;">SORTEO FINALIZADO · 30/30</small>
               <h2 style="font-size:17.5px; font-weight:800; margin:2px 0; line-height:1.2;">${esc(title)}</h2>
-              ${price ? `<div style="font-size:19.5px; font-weight:800;">${esc(price)} <small style="font-size:12px; color:var(--muted);">/ puesto</small></div>` : ''}
-              <p style="font-size:12px; color:var(--muted); margin-top:4px;">${occupied} de 30 puestos ocupados · Lotería de Manizales</p>
+              ${price ? `<div style="font-size:19px; font-weight:800;">${esc(price)} <small style="font-size:12px; color:var(--muted);">/ puesto</small></div>` : ''}
+              <p style="font-size:12px; color:var(--green-ok); font-weight:700; margin-top:5px;"><i class="fa-solid fa-circle-check"></i> Ganó el #${WINNING_NUMBER} · Lotería de Manizales</p>
             </div>
           </div>
         </div>
+
         <div class="panel">
-          <h3 style="font-size:17.5px; font-weight:800;">Recuerda tu puesto y números aquí</h3>
-          <p class="helper-italic">Escribe tu puesto (1 al 30) o cualquier cifra (00 al 99) para consultar al instante.</p>
+          <h3 style="font-size:17.5px; font-weight:800;">Consulta el número ganador o tu puesto</h3>
+          <p class="helper-italic">Aquí ves de entrada el #16 ganador. Borra o escribe tu puesto (1 al 30) para revisar tus números.</p>
           <div class="lookup-row">
             <div class="input-wrap">
               <i class="fa-solid fa-magnifying-glass" style="color:var(--accent);"></i>
-              <input type="text" inputmode="numeric" maxlength="2" id="spot-${scope}" placeholder="Ej: 07 o 42" oninput="searchSpot('${scope}')">
+              <input type="text" inputmode="numeric" maxlength="2" id="spot-${scope}" placeholder="Escribe tu puesto (1-30) o cifra..." oninput="onUserInputSpot('${scope}')">
+              <button type="button" class="clear-x" onclick="clearSpot('${scope}')" aria-label="Limpiar"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <button type="button" class="btn-primary" onclick="searchSpot('${scope}')">Consultar</button>
+            <button type="button" class="btn-primary" onclick="searchSpot('${scope}', 'spot')">Ver puesto</button>
           </div>
           <div class="result-box" id="res-${scope}"></div>
         </div>
@@ -611,31 +759,97 @@
   function mountSorteos() {
     document.getElementById('home-sorteo-mount').innerHTML = buildSorteoHTML('home');
     document.getElementById('page-sorteo-mount').innerHTML = buildSorteoHTML('page');
+    showWinnerByDefault('home');
+    showWinnerByDefault('page');
   }
 
-  function searchSpot(scope) {
+  // Muestra el número ganador #16 abierto de inmediato sin que el cliente tenga que escribir
+  function showWinnerByDefault(scope) {
+    if (!state.csvSorteo[state.tipoSorteo]) return;
+    if (state.userEditedLookup[scope]) return;
+    const inp = document.getElementById('spot-' + scope);
+    if (inp) {
+      inp.value = WINNING_NUMBER;
+      searchSpot(scope, 'cipher');
+    }
+  }
+
+  function onUserInputSpot(scope) {
+    state.userEditedLookup[scope] = true;
+    searchSpot(scope, 'auto');
+  }
+
+  function clearSpot(scope) {
+    state.userEditedLookup[scope] = true;
+    const inp = document.getElementById('spot-' + scope);
+    const box = document.getElementById('res-' + scope);
+    if (inp) { inp.value = ''; inp.focus(); }
+    if (box) box.classList.remove('visible');
+  }
+
+  // mode: 'cipher' prioriza buscar a qué puesto cayó la cifra (ej: 16); 'auto'/'spot' permite ver el puesto 1-30 y avisa también de la cifra
+  function searchSpot(scope, mode = 'auto') {
     const inp = document.getElementById('spot-' + scope);
     const box = document.getElementById('res-' + scope);
     const raw = (inp?.value || '').replace(/[^0-9]/g, '').slice(0, 2);
     if (!raw) { box.classList.remove('visible'); return; }
+
     const { slots } = parseSlots(state.csvSorteo[state.tipoSorteo] || '');
     const num = parseInt(raw, 10);
     const c2 = raw.padStart(2, '0');
     const spotMatch = (raw !== '00' && num >= 1 && num <= 30) ? slots.find(s => s.id === num) : null;
-    const numMatch = slots.find(s => s.nums.includes(c2));
+    const cipherOwner = slots.find(s => s.nums.includes(c2));
+
+    // Si estamos mostrando el ganador #16 al cargar (o si escriben un número > 30 / 00), mostrar el puesto dueño de esa cifra
+    if ((mode === 'cipher' && cipherOwner) || (!spotMatch && cipherOwner)) {
+      const isWin = c2 === WINNING_NUMBER;
+      const padId = String(cipherOwner.id).padStart(2, '0');
+      const pills = cipherOwner.nums.map(n =>
+        `<span class="num-pill ${n === c2 ? 'hit' : ''}">${n === WINNING_NUMBER ? '<i class="fa-solid fa-crown"></i> ' : ''}${esc(n)}</span>`
+      ).join('');
+      box.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+          <span>La cifra <b>#${esc(c2)}</b> pertenece al <b>Puesto #${padId}</b></span>
+          ${isWin ? '<span class="win-pill-tag"><i class="fa-solid fa-trophy"></i> Puesto Ganador</span>' : ''}
+        </div>
+        <div>${pills}</div>`;
+      box.classList.add('visible');
+      return;
+    }
 
     if (spotMatch) {
-      const pills = (spotMatch.nums.length ? spotMatch.nums : ['Por asignar']).map(n => `<span class="num-pill">${esc(n)}</span>`).join('');
-      box.innerHTML = `<b>Puesto #${String(spotMatch.id).padStart(2,'0')}</b> · Estado: <b>${esc(spotMatch.estado)}</b><div>${pills}</div>`;
-    } else if (numMatch) {
-      const pills = numMatch.nums.map(n => `<span class="num-pill ${n===c2?'hit':''}">${esc(n)}</span>`).join('');
-      box.innerHTML = `La cifra <b>${esc(c2)}</b> pertenece al <b>Puesto #${String(numMatch.id).padStart(2,'0')}</b><div>${pills}</div>`;
-    } else {
-      box.innerHTML = `Sin coincidencia para <b>${esc(c2)}</b>.`;
+      const hasWin = spotMatch.nums.includes(WINNING_NUMBER);
+      const padId = String(spotMatch.id).padStart(2, '0');
+      const pills = (spotMatch.nums.length ? spotMatch.nums : ['Por asignar']).map(n =>
+        `<span class="num-pill ${n === WINNING_NUMBER ? 'hit' : ''}">${n === WINNING_NUMBER ? '<i class="fa-solid fa-crown"></i> ' : ''}${esc(n)}</span>`
+      ).join('');
+
+      let extraNote = '';
+      if (cipherOwner && cipherOwner.id !== spotMatch.id) {
+        const padOwner = String(cipherOwner.id).padStart(2, '0');
+        extraNote = `<div style="margin-top:9px; padding-top:8px; border-top:1px solid var(--line); font-size:12px; color:var(--muted);">
+          ${c2 === WINNING_NUMBER ? '<b style="color:var(--accent);">¡Dato ganador!</b> ' : ''}La cifra <b>#${esc(c2)}</b> la tenía el <b>Puesto #${padOwner}</b> (${esc(cipherOwner.nums.join(' · '))}).
+        </div>`;
+      }
+
+      box.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+          <span><b>Puesto #${padId}</b> · Estado: <b>${esc(spotMatch.estado)}</b></span>
+          ${hasWin ? '<span class="win-pill-tag"><i class="fa-solid fa-trophy"></i> ¡Ganador #16!</span>' : ''}
+        </div>
+        <div>${pills}</div>
+        ${extraNote}`;
+      box.classList.add('visible');
+      return;
     }
+
+    box.innerHTML = c2 === WINNING_NUMBER
+      ? `<b>Número Ganador Oficial: #16</b> · Lotería de Manizales (Últimas 2 cifras).`
+      : `Sin coincidencia para <b>${esc(c2)}</b>.`;
     box.classList.add('visible');
   }
 
+  // ================= CARRITO =================
   function syncCartUI() {
     const total = state.cart.reduce((a, b) => a + b.qty, 0);
     document.getElementById('cartCount').textContent = total;
@@ -674,6 +888,7 @@
     document.body.classList.remove('modal-open');
   }
 
+  // ================= CATÁLOGOS =================
   function setJoyaCat(cat, btn) {
     state.joyaCat = cat;
     document.querySelectorAll('#view-joyeria .f-pill').forEach(b => b.classList.remove('active'));
@@ -721,8 +936,11 @@
     const btn = document.getElementById('musicBtn');
     if (!a.src) a.src = 'musica.mp3#t=20';
     a.volume = 0.16;
-    if (musicOn) { a.pause(); musicOn = false; btn.classList.remove('playing'); }
-    else { a.play().then(() => { musicOn = true; btn.classList.add('playing'); }).catch(() => toast('Activa el audio en el navegador')); }
+    if (musicOn) {
+      a.pause(); musicOn = false; btn.classList.remove('playing');
+    } else {
+      a.play().then(() => { musicOn = true; btn.classList.add('playing'); }).catch(() => toast('Activa el audio en el navegador'));
+    }
   }
 
   async function loadAll() {
@@ -735,15 +953,27 @@
       state.joyas = parseCSV(jCsv).slice(1).map(c => ({ nombre:(c[0]||'').trim(), estado:(c[1]||'').trim(), foto:imgUrl(c[2],500,DEF_GOLD) })).filter(x => x.nombre);
       if (state.joyas[0]?.foto) document.getElementById('homeCoverOro').src = state.joyas[0].foto;
       if (state.perfumes[0]?.foto) document.getElementById('homeCoverPerfumes').src = state.perfumes[0].foto;
+
       state.csvSorteo.perfumes = spCsv;
       state.csvSorteo.joyas = sjCsv;
-      renderPerfumes(); renderJoyas(); mountSorteos();
+      renderPerfumes();
+      renderJoyas();
+      mountSorteos();
+
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 45, spread: 60, origin: { y: 0.55 }, colors: ['#141416', '#F25F0C', '#16A34A'] });
+      }
     } catch (e) {
       toast('Error cargando datos');
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => { startConnectedTicker(); syncCartUI(); mountSorteos(); loadAll(); });
+  document.addEventListener('DOMContentLoaded', () => {
+    startConnectedTicker();
+    syncCartUI();
+    mountSorteos();
+    loadAll();
+  });
 </script>
 </body>
 </html>
